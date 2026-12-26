@@ -1,7 +1,7 @@
 {
-  "name": "문법 한 걸음 학습 리포트",
-  "short_name": "학습 리포트",
-  "description": "아이의 문법 한 걸음 학습 기록을 보는 보호자용 화면",
+  "name": "레벨업 선생님",
+  "short_name": "레벨업 선생님",
+  "description": "숙제를 내고 아이의 학습 기록을 보는 선생님용 화면",
   "lang": "ko",
   "id": "./parent.html",
   "start_url": "./parent.html",
