@@ -234,6 +234,15 @@ img{max-width:100%}
 .choice:disabled{cursor:default}
 .q-prompt{white-space:pre-line;font-size:18px;line-height:1.6;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
 
+/* 종합 레벨 테스트 */
+.answerbar.two .in{flex-direction:row}
+.answerbar.two .btn{flex:1}
+.choice{white-space:pre-line}
+.urow.place{grid-template-columns:84px 1fr 44px;width:100%;text-align:left}
+.result .urows{width:100%}
+.w details{font-size:14px}
+.w .qq,.w .mine,.w .right{white-space:pre-line}
+
 /* 숙제 */
 .hw{border:2px solid var(--flame)}
 .hw-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
@@ -1287,9 +1296,127 @@ t16:[[
 };
 TOPICS.forEach(t=>{const h=HARD[t.id];if(h){t.p[2].q=h[0];t.p[3].q=h[1]}});
 
+/* ---------- 종합 레벨 테스트 (40문항, 직접 만든 문제) ----------
+   a: 영역(v 어휘, g 문법, r 대화·독해, w 영작), lv: 1 중1 복습 / 2 중2 / 3 중3, k: 확인하는 내용, t: 이어서 공부할 주제, p: 지문
+   순서를 바꾸거나 문제를 끼워 넣으면 예전 결과(S.place의 r)와 어긋나니 문장만 고치세요. */
+const PLACE_AREAS={v:"어휘",g:"문법",r:"대화·독해",w:"영작"};
+const PLACE_LV={1:"중1 복습",2:"중2 수준",3:"중3 수준"};
+const PSG={
+swap:`Every Friday, Ms. Lee's class has a "Swap Day." Students bring things they no longer need, such as books, toys, and clothes, and trade them with each other. Nobody uses money. Last week, Hana brought an old jigsaw puzzle and took home a mystery novel. The event started because the classroom trash can was always full of useful things. Now there is much less trash, and students get something new for free.`,
+bake:`Leo wanted to win the school baking contest, so he read his grandmother's cookie recipe carefully. ( ⓐ ) He mixed the flour, the eggs, and the butter. ( ⓑ ) When he tasted the first cookie, his face turned pale. ( ⓒ ) He had used salt instead of sugar! ( ⓓ ) There was no time to bake again, so he broke the cookies into tiny pieces and put a few on top of sweet vanilla ice cream. The judges loved the sweet and salty taste, and Leo won second prize.`,
+multi:`Many people think that multitasking saves time. However, our brains cannot really do two difficult things at once. Instead, they switch quickly from one task to the other. Each switch takes a little time and energy, so we end up working more slowly and making more mistakes. If you want to finish your homework early, put your phone in another room and ___.`,
+};
+const PLACE=[
+ {a:"v",lv:1,k:"영영풀이",q:["m","단어의 영어 뜻풀이가 알맞은 것은?","lend: to give something to someone for a short time","arrive는 '도착하다', empty는 '비어 있는', guest는 '초대받은 손님'이라 풀이가 모두 반대예요.",["lend: to give something to someone for a short time","arrive: to leave a place and start a trip","empty: having a lot of things inside","guest: a person who invites people to their home"]]},
+ {a:"v",lv:1,k:"문맥에 맞는 단어",q:["b","The museum is free, so you don't have to ___ for a ticket. (돈을 내다)","pay","pay for ~: ~의 값을 내다. have to 뒤라서 동사원형이에요."]},
+ {a:"v",lv:1,k:"구동사",q:["b","Please turn ___ the music a little. The baby is sleeping. (소리를 줄이다)","down","turn down: 소리를 줄이다 ↔ turn up: 소리를 키우다."]},
+ {a:"v",lv:2,k:"다의어",q:["m","My aunt runs a small bakery.\n\n위 문장의 run과 같은 뜻으로 쓰인 것은?","They run a hotel by the beach.","여기서 run은 '운영하다'예요. 나머지는 '달리다', '(강이) 흐르다', '(버스가) 다니다'예요.",["They run a hotel by the beach.","He can run faster than me.","The river runs through the city.","This bus runs every ten minutes."]]},
+ {a:"v",lv:2,k:"영영풀이 (개수)",q:["m","영어 뜻풀이가 알맞은 것의 개수는?\n\nⓐ forgive: to stop being angry with someone\nⓑ ancient: very new and modern\nⓒ refuse: to say yes to an offer\nⓓ rescue: to save someone from danger","2개","ⓐ, ⓓ가 맞아요. ancient는 very old, refuse는 say no예요. 뜻풀이는 끝까지 읽고 반대말로 바뀐 곳이 없는지 확인하세요.",["1개","2개","3개","4개"]]},
+ {a:"v",lv:2,k:"문맥에 맞는 단어",q:["b","My doctor gave me some good ___ about my health. (조언)","advice","advice(조언)는 셀 수 없는 명사라 -s를 붙이지 않아요. advise는 동사예요."]},
+ {a:"v",lv:2,k:"혼동하기 쉬운 단어",q:["m","The loud noise had a bad ___ on my sleep.","effect","have an effect on ~: ~에 영향을 주다. affect는 '영향을 주다'라는 동사예요.",["effect","affect","effort","offer"]]},
+ {a:"v",lv:2,k:"파생어",q:["b","He needs more ___ to lift that heavy box. (strong의 명사형)","strength","strong(강한) → strength(힘)."]},
+ {a:"v",lv:3,k:"문맥 추론",q:["m","The twins look the same, but their personalities are quite ___. One is shy, and the other is outgoing.","distinct","but이 있고 두 사람의 성격이 반대이므로 distinct(뚜렷이 다른)예요. identical은 '똑같은', familiar는 '익숙한'이에요.",["distinct","identical","similar","familiar"]]},
+ {a:"v",lv:3,k:"숙어의 뜻",q:["m","They had to put off the picnic until next Sunday because of the heavy rain.\n\nput off와 뜻이 가장 가까운 것은?","delay","put off는 '미루다'예요. 다음 일요일로 옮긴 것이지 취소(cancel)한 것이 아니에요.",["delay","cancel","prepare","enjoy"]]},
+
+ {a:"g",lv:1,k:"수일치 (-thing)",t:"t16",q:["b","There ___ something wrong with my phone, so I can't call you now. (be동사)","is","something은 단수 취급 → There is something ~."]},
+ {a:"g",lv:1,k:"과거시제",t:"t5",q:["m","어법상 옳은 문장은?","She didn't bring her lunch today.","didn't + 동사원형이 맞아요. 나머지는 Did you go, He made, Did they enjoy로 고쳐야 해요.",["She didn't bring her lunch today.","Did you went to the market yesterday?","He maked a card for his mom.","Were they enjoy the concert last night?"]]},
+ {a:"g",lv:1,k:"동명사",t:"t4",q:["b","My brother gave up ___ soda for his health. (drink)","drinking","give up + 동명사."]},
+ {a:"g",lv:1,k:"감탄문",t:"t15",q:["m","빈칸에 들어갈 말이 나머지와 다른 것은?","___ fast the cheetah runs!","명사 없이 부사 fast만 있으므로 How예요. 나머지는 뒤에 명사(boy, flowers, game)가 있어서 What이에요.",["___ fast the cheetah runs!","___ a brave boy he is!","___ lovely flowers these are!","___ an exciting game it was!"]]},
+ {a:"g",lv:1,k:"감각동사 + 형용사",t:"t11",q:["m","어법상 어색한 문장은?","The soup smells deliciously.","감각동사 smell 뒤에는 형용사 → smells delicious.",["The soup smells deliciously.","This pillow feels soft.","Your idea sounds great.","He looked angry at first."]]},
+ {a:"g",lv:2,k:"4형식 → 3형식",q:["b","Grandpa bought a new bike ___ me on my birthday. (전치사)","for","buy는 3형식으로 바꿀 때 for를 써요. give, send, show는 to예요."]},
+ {a:"g",lv:2,k:"수일치 (개수)",t:"t16",q:["m","어법상 옳은 문장의 개수는?\n\nⓐ Is there anything fun to watch tonight?\nⓑ Everyone in my class like the new teacher.\nⓒ We decided to try something different.\nⓓ If someone call me, please take a message.\nⓔ He wants to meet famous someone.","2개","ⓐ, ⓒ가 맞아요. ⓑ Everyone은 단수 → likes, ⓓ someone도 단수 → calls, ⓔ someone famous. -one, -thing이 주어면 동사도 꼭 확인하세요.",["1개","2개","3개","4개","5개"]]},
+ {a:"g",lv:2,k:"현재완료",t:"t5",q:["b","Have you ever ___ a horse? (ride)","ridden","경험을 묻는 현재완료: have + 과거분사. ride - rode - ridden."]},
+ {a:"g",lv:2,k:"수동태",q:["b","This bridge ___ in 1998. (build, 두 단어로)","was built","다리는 '지어지는' 대상이고 1998년은 과거 → was + 과거분사(built)."]},
+ {a:"g",lv:2,k:"관계대명사",q:["m","The man ___ lives upstairs is a famous chef.","who","선행사가 사람(The man)이고 뒤에 동사(lives)가 바로 오므로 주격 who예요.",["who","which","whose","whom"]]},
+ {a:"g",lv:2,k:"비교급",q:["b","This question is much ___ than the last one. (difficult, 두 단어로)","more difficult","긴 형용사의 비교급은 more + 형용사. much는 비교급을 강조해요."]},
+ {a:"g",lv:2,k:"5형식 (to부정사)",t:"t13",q:["m","My parents want me ___ a nurse someday.","to become","want + 목적어 + to부정사.",["to become","become","becoming","became"]]},
+ {a:"g",lv:3,k:"사역·지각동사",t:"t13",q:["m","어법상 어색한 문장은?","The teacher let us going home early.","let + 목적어 + 동사원형 → let us go. get은 목적어 뒤에 to부정사를 써요.",["The teacher let us going home early.","She had her brother carry the box.","I heard someone calling my name.","He got his friend to help him."]]},
+ {a:"g",lv:3,k:"분사의 수식",q:["b","The letter ___ in French was hard to understand. (write)","written","편지는 '쓰인' 것이므로 과거분사 → written in French."]},
+ {a:"g",lv:3,k:"간접의문문",q:["m","Do you know ___?","where she lives","다른 문장 속에 들어간 의문문은 의문사 + 주어 + 동사 순서예요.",["where she lives","where does she live","where is she live","where lives she"]]},
+
+ {a:"r",lv:1,k:"자연스러운 대화",q:["m","대화가 자연스러운 것은?","A: I can't find my umbrella.\nB: Why don't you check the car?","콘서트가 좋았는지 물었는데 시작 시각을 답하면 어색해요. 같은 단어가 나와도 질문에 맞는 답인지 확인하세요.",["A: I can't find my umbrella.\nB: Why don't you check the car?","A: Did you enjoy the concert?\nB: The concert starts at seven.","A: How long does it take to get there?\nB: I'll take the red one.","A: Would you like some more cake?\nB: Yes, I made it yesterday."]]},
+ {a:"r",lv:1,k:"대화 빈칸",q:["m","Mina: What are you going to do this Saturday?\nJun: I'm going to help at the animal shelter. ___\nMina: I'd love to! What should I bring?\nJun: Nothing. Just wear comfortable clothes.","Do you want to come with me?","Mina가 I'd love to!(정말 그러고 싶어!)라고 답했으므로 함께 가자는 제안이 와야 해요.",["Do you want to come with me?","Did you have a good time there?","How did you find the shelter?","Why do you like Saturdays?"]]},
+ {a:"r",lv:1,k:"내용 일치",p:"swap",q:["m","글의 내용과 일치하는 것은?","Hana got a novel on Swap Day.","Hana는 퍼즐을 가져와서 추리 소설을 가져갔어요. 돈은 쓰지 않고, 매주 금요일에 열려요.",["Hana got a novel on Swap Day.","Students buy things with a little money.","Swap Day happens once a month.","Hana brought a mystery novel to school."]]},
+ {a:"r",lv:2,k:"세부 정보 (이유)",p:"swap",q:["m","Swap Day를 시작한 이유는?","쓸 만한 물건이 많이 버려져서","The event started because ~ 뒤에 이유가 나와요. 쓰레기통이 늘 쓸 만한 물건으로 가득했기 때문이에요.",["쓸 만한 물건이 많이 버려져서","학급에 필요한 돈을 모으려고","책 읽는 습관을 기르려고","새 친구를 사귀게 하려고"]]},
+ {a:"r",lv:2,k:"문장 넣기",p:"bake",q:["m","다음 문장이 들어가기에 가장 알맞은 곳은?\n\nThen he put the cookies in the oven and waited for fifteen minutes.","ⓑ","재료를 섞은 뒤, 첫 쿠키를 맛보기 전에 구워야 하므로 ⓑ예요.",["ⓐ","ⓑ","ⓒ","ⓓ"]]},
+ {a:"r",lv:2,k:"교훈",p:"bake",q:["m","이 글에서 얻을 수 있는 교훈은?","A mistake can turn into a new chance.","소금을 잘못 넣었지만 새로운 방법으로 상을 받았어요.",["A mistake can turn into a new chance.","Too many cooks spoil the soup.","Never change an old recipe.","Winning first prize is everything."]]},
+ {a:"r",lv:2,k:"글의 순서",q:["m","이어질 순서로 가장 알맞은 것은?\n\nHave you ever seen a bee \"dance\"?\n\n(A) Other bees watch this dance and learn which way to fly.\n(B) When a bee finds good flowers, it goes back to its home.\n(C) There, it moves its body in a special pattern.\n\nThis is how bees share information without any words.","(B) - (C) - (A)","집으로 돌아가서(B), 그곳에서(There) 춤을 추고(C), 다른 벌들이 이 춤(this dance)을 봐요(A).",["(B) - (C) - (A)","(A) - (B) - (C)","(B) - (A) - (C)","(C) - (A) - (B)"]]},
+ {a:"r",lv:2,k:"안내문 이해",q:["m","Library Notice\n• The library will be closed from January 5 to January 9 for repairs.\n• Books due during this time can be returned by January 12.\n• Study rooms will open again on January 15.\n\n안내문의 내용과 일치하는 것은?","A book due on January 7 can be returned on January 11.","1월 5~9일이 반납일인 책은 12일까지 돌려주면 돼요. due는 '~하기로 되어 있는(기한인)'이에요.",["A book due on January 7 can be returned on January 11.","You can visit the library on January 8.","Study rooms will open again on January 10.","All books must be returned before January 5."]]},
+ {a:"r",lv:3,k:"빈칸 추론",p:"multi",q:["m","빈칸에 들어갈 말로 가장 알맞은 것은?","focus on one thing at a time","두 가지를 번갈아 하면 느려지고 실수가 늘어난다고 했으므로 한 번에 하나에 집중하라는 말이 와요.",["focus on one thing at a time","study several subjects together","switch tasks more often","watch the news while you study"]]},
+ {a:"r",lv:3,k:"요지",p:"multi",q:["m","글쓴이의 주장으로 가장 알맞은 것은?","Multitasking does not really save time.","However 뒤에 글쓴이의 진짜 생각이 나와요. 첫 문장은 반박하려고 꺼낸 다른 사람들의 생각이에요.",["Multitasking does not really save time.","Multitasking makes our brains stronger.","Phones are helpful when we do homework.","Difficult work needs more than one person."]]},
+
+ {a:"w",lv:1,k:"to부정사 보어",t:"t7",q:["a","그녀의 꿈은 유명한 요리사가 되는 것이다.","Her dream is to become a famous chef.","be동사 + to부정사: ~하는 것이다."]},
+ {a:"w",lv:2,k:"make + 목적어 + 형용사",t:"t13",q:["a","그 소식은 우리 모두를 행복하게 만들었다.","The news made all of us happy.","make + 목적어(all of us) + 형용사(happy)."]},
+ {a:"w",lv:2,k:"-thing + to부정사",t:"t16",q:["a","나는 너에게 보여 줄 것이 있다.","I have something to show you.","something + to부정사: ~할 것."]},
+ {a:"w",lv:2,k:"관계대명사",q:["a","이것은 내가 지난주에 산 책이다.","This is the book that I bought last week.","명사(the book) 뒤에 that + 주어 + 동사가 와서 꾸며요."]},
+ {a:"w",lv:3,k:"to부정사의 부정",t:"t7",q:["a","엄마는 나에게 늦게까지 깨어 있지 말라고 말씀하셨다.","My mom told me not to stay up late.","tell + 목적어 + not to + 동사원형."]}
+];
+const placeQ=i=>{const x=PLACE[i];return {q:x.q,p:x.p?PSG[x.p]:null,k:PLACE_AREAS[x.a]+" · "+x.k,t:x.t?topicOf(x.t):null}};
+/* 결과 r은 "1011..."처럼 문항별 맞음(1)/틀림(0) */
+function placeStat(r){
+  const area={},lv={}; let ok=0;
+  PLACE.forEach((x,i)=>{const o=r[i]==="1"?1:0; ok+=o;
+    for(const [m,k] of [[area,x.a],[lv,x.lv]]){(m[k]=m[k]||[0,0])[0]+=o;m[k][1]++}});
+  const pc=k=>lv[k][0]/lv[k][1];
+  const [name,tip]=pc(1)<.75?["중1 복습부터","중1 문법에서 빈틈을 먼저 채운 뒤 중2로 넘어가는 게 좋아요."]
+    :pc(2)<.5?["중2 기초부터","중1 내용은 알고 있어요. 중2 새 문법을 기초 개념부터 차근차근 시작하면 돼요."]
+    :pc(2)<.8?["중2 실력 다지기","중2 내용을 절반 넘게 알고 있어요. 틀린 주제를 골라 채우면 돼요."]
+    :["중2 심화","중2 내용이 탄탄해요. 심화 문제와 중3 예습까지 해 볼 만해요."];
+  return {ok,area,lv,name,tip};
+}
+const placeWrong=r=>PLACE.map((x,i)=>i).filter(i=>r[i]!=="1");
+const placeLast=R=>Array.isArray(R.place)&&R.place.length?R.place[R.place.length-1]:null;
+function placeBars(st){
+  const row=(n,[a,b])=>`<div class="urow place"><span class="un">${n}</span><span class="ubar"><i style="width:${Math.round(a/b*100)}%"></i></span><span class="uv">${a}/${b}</span></div>`;
+  return `<div class="urows">${Object.keys(PLACE_AREAS).map(k=>row(PLACE_AREAS[k],st.area[k])).join("")}</div>
+    <div class="urows">${[1,2,3].map(k=>row(PLACE_LV[k],st.lv[k])).join("")}</div>`;
+}
+function placeReport(R){
+  const p=placeLast(R); if(!p||typeof p.r!=="string")return "";
+  const st=placeStat(p.r), w=placeWrong(p.r);
+  return `<section class="card"><h2>종합 레벨 테스트</h2><p><b class="big2">${st.ok}/${PLACE.length}</b> <span class="sub">${fmtDay(p.d)} · ${Math.max(1,Math.round(p.ms/60000))}분</span></p>
+    <p><b>추천 수준: ${st.name}</b></p><p class="sub">${st.tip}</p>${placeBars(st)}
+    ${w.length?`<p class="sub">틀린 문제: ${w.map(i=>`${i+1}번 ${esc(PLACE[i].k)}`).join(", ")}</p>`:""}</section>`;
+}
+function placeCard(){
+  if(placeLast(S)&&!S.pt)return "";
+  const n=S.pt?S.pt.a.length:0;
+  return `<section class="card"><h2>종합 레벨 테스트</h2><p class="sub">${n?`${n}번까지 풀었어요. 이어서 풀 수 있어요.`:"어휘, 문법, 대화·독해, 영작 40문제로 시작할 수준을 찾아요. 약 40분 걸려요."}</p>
+    <button class="btn" id="go-place">${n?"이어서 풀기":"종합 레벨 테스트 보기"}</button></section>`;
+}
+function placeIntro(){
+  abar.hidden=true;
+  const n=S.pt?S.pt.a.length:0;
+  app.innerHTML=`<div class="lesson-top"><button class="x" id="close" aria-label="홈으로">${ICON.back}</button></div>
+  <section class="card"><h1>종합 레벨 테스트</h1>
+    <p>${Object.keys(PLACE_AREAS).map(k=>PLACE_AREAS[k]+" "+PLACE.filter(x=>x.a===k).length).join(", ")}문제, 모두 ${PLACE.length}문제예요. 약 40분 걸려요.</p>
+    <p class="sub">정답과 해설은 다 푼 뒤에 한꺼번에 나와요. 아직 안 배운 중2·중3 문제도 있으니, 모르면 찍지 말고 '모르겠어요'를 누르세요. 중간에 나가도 푼 데까지 저장돼요.</p>
+    <button class="btn" id="pl-go">${n?`${n+1}번부터 이어서 풀기`:"시작하기"}</button>
+    ${n?'<button class="btn ghost" id="pl-new">처음부터 다시 풀기</button>':""}</section>`;
+  $("#close").onclick=home;
+  $("#pl-go").onclick=startPlace;
+  $("#pl-new")&&($("#pl-new").onclick=()=>{S.pt=null;startPlace()});
+  window.scrollTo(0,0);
+}
+function startPlace(){
+  if(!S.pt||!Array.isArray(S.pt.a))S.pt={a:[],ms:0};
+  const items=PLACE.map((x,i)=>{const r=placeQ(i);return {id:"lt."+i,no:i+1,q:r.q,p:r.p,t:x.t,tag:`${i+1}/${PLACE.length} · ${PLACE_AREAS[x.a]}`}});
+  const n=S.pt.a.length;
+  SS=newSession("place",items.slice(n)); SS.total=PLACE.length; SS.doneN=n;
+  SS.log=S.pt.a.map(([mine,ok],i)=>({it:items[i],ok:!!ok,mine})); SS.firstTry=SS.log.filter(x=>x.ok).length;
+  next();
+}
+/* 답을 저장하고 정답 표시 없이 다음 문제로. 자리를 비운 시간은 한 문제에 5분까지만 셈해요. */
+function placeAnswer(mine,ok){
+  const it=SS.cur;
+  S.pt.a.push([mine,ok?1:0]); S.pt.ms+=Math.min(Date.now()-SS.t0,300000);
+  SS.log.push({it,ok,mine}); if(ok)SS.firstTry++;
+  SS.doneN++; SS.queue.shift(); save(); next();
+}
+
 /* ---------- 저장 ---------- */
 const KEY="grammar-step-v3";
-const fresh=()=>({placed:false,allOpen:false,rec:[],done:{},wrong:{},streak:0,last:null,days:[],hist:[],hw:[]});
+const fresh=()=>({placed:false,allOpen:false,rec:[],done:{},wrong:{},streak:0,last:null,days:[],hist:[],hw:[],place:[],pt:null});
 let S;
 function load(){try{S=Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){S=fresh()}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
@@ -1377,6 +1504,7 @@ const topicDone=tp=>partsDone(tp)===tp.p.length;
 function qById(id){
   const k=id.split(".");
   if(k[0]==="test"){const t=TEST[+k[1]];return t?{q:t.q,t:topicOf(t.t),pi:null}:null}
+  if(k[0]==="lt"){const x=PLACE[+k[1]]&&placeQ(+k[1]);return x?{q:x.q,p:x.p,k:"종합 · "+x.k,t:x.t,pi:null}:null}
   const t=topicOf(k[0]); const p=t&&t.p[+k[1]]; const q=p&&p.q[+k[2]];
   return q?{q,t,pi:+k[1]}:null;
 }
@@ -1386,9 +1514,9 @@ const unitOpen=u=>true; // 모든 단원 열림 (잠금 해제)
 /* ---------- 숙제 ----------
    서버 없이 링크로 주고받아요. 선생님이 고른 숙제를 링크에 담아 보내고,
    아이 앱은 S.hw에 저장해요. 결과는 학습 리포트 코드에 함께 담겨 돌아가요.
-   숙제 항목: "주제id.스텝번호", "rv"(오답 복습), "test"(레벨 테스트) */
+   숙제 항목: "주제id.스텝번호", "rv"(오답 복습), "test"(레벨 테스트), "place"(종합 레벨 테스트) */
 const HW_RE=/LH1-[A-Za-z0-9_-]+/;
-const HW_EXTRA={rv:"오답 복습",test:"레벨 테스트"};
+const HW_EXTRA={rv:"오답 복습",test:"레벨 테스트",place:"종합 레벨 테스트"};
 function hwName(k){
   if(Object.hasOwn(HW_EXTRA,k))return HW_EXTRA[k];
   const [tid,pi]=String(k).split("."), t=topicOf(tid);
@@ -1427,6 +1555,7 @@ function hwCards(){
 }
 function openHw(k){
   if(k==="test")return startTest();
+  if(k==="place")return placeIntro();
   if(k==="rv"){
     if(!Object.keys(S.wrong).some(id=>qById(id))){markHw("rv",0,0);save();home();toast("복습할 오답이 없어서 완료로 표시했어요.");return}
     return startReview();
@@ -1465,7 +1594,7 @@ function assign(back){
   abar.hidden=true;
   const box=(k,label)=>`<label><input type="checkbox" value="${k}"><span>${esc(label)}</span></label>`;
   app.innerHTML=`<div class="lesson-top"><button class="x" id="close" aria-label="뒤로">${ICON.back}</button><h1 style="font-size:26px">숙제 내기</h1></div>
-  <section class="card"><h2>1. 숙제 고르기</h2><div class="pick">${box("rv","오답 복습 (최대 10문제)")}${box("test","레벨 테스트")}
+  <section class="card"><h2>1. 숙제 고르기</h2><div class="pick">${box("rv","오답 복습 (최대 10문제)")}${box("test","레벨 테스트 (문법 16문제)")}${box("place","종합 레벨 테스트 (40문제, 약 40분)")}
     ${UNITS.map(u=>`<details><summary>${u.n}단원 · ${esc(u.title)}</summary>${TOPICS.filter(t=>t.u===u.n).map(t=>`<h3>${esc(t.name)}</h3>${t.p.map((p,i)=>box(partKey(t,i),`스텝 ${i+1} ${p.h} (${p.q.length}문제)`)).join("")}`).join("")}</details>`).join("")}</div></section>
   <section class="card"><h2>2. 언제까지, 한마디</h2><label class="sub" for="hw-d">마감일</label><input class="field" type="date" id="hw-d" value="${today()}" min="${today()}">
     <label class="sub" for="hw-n">아이에게 한마디 (안 써도 돼요)</label><input class="field" id="hw-n" maxlength="200" placeholder="예: 개념 먼저 읽고 풀기!"></section>
@@ -1535,9 +1664,10 @@ function home(){
       <div class="row"><button class="btn" id="go-test">레벨 테스트 시작</button><button class="btn ghost" id="skip-test">1단원부터 차례로</button></div></section>`;
   }else if(recLeft.length){
     html+=`<section class="card"><h2>추천 주제 ${recLeft.length}개</h2>
-      <p class="sub">레벨 테스트에서 틀린 주제예요: ${recLeft.map(id=>esc(topicOf(id).name)).join(", ")}</p>
+      <p class="sub">레벨 테스트에서 틀린 문제와 이어진 주제예요: ${recLeft.map(id=>esc(topicOf(id).name)).join(", ")}</p>
       <button class="btn flame" id="go-rec">추천 주제 공부하기</button></section>`;
   }
+  html+=placeCard();
   if(wrongN>0){
     html+=`<section class="card review-card"><div class="num">${wrongN}</div><div class="txt"><h2>오답 복습</h2>
       <p class="sub">처음 시도에 맞히면 목록에서 빠져요.</p></div><button class="btn flame" id="go-review">복습</button></section>`;
@@ -1557,12 +1687,14 @@ function home(){
     html+=`</div></section>`;
   }
   html+=`</div><section class="card"><h2>숙제 받기</h2><p class="sub">카톡으로 받은 숙제 메시지를 붙여넣으세요.</p>
-    <textarea class="field" id="hw-in" rows="2" aria-label="숙제 메시지 붙여넣기" placeholder="숙제 메시지 전체를 붙여넣기"></textarea><button class="btn flame" id="hw-add">숙제 받기</button><p class="sub" id="hw-err" role="status"></p></section>${backupBox("bk-home")}<footer class="foot">${S.placed?'<button class="link" id="retest">레벨 테스트 다시 보기</button>':""}<button class="link" id="go-report">내 학습 리포트 보기</button><button class="link" id="go-reset">기록 초기화</button></footer>`;
+    <textarea class="field" id="hw-in" rows="2" aria-label="숙제 메시지 붙여넣기" placeholder="숙제 메시지 전체를 붙여넣기"></textarea><button class="btn flame" id="hw-add">숙제 받기</button><p class="sub" id="hw-err" role="status"></p></section>${backupBox("bk-home")}<footer class="foot">${S.placed?'<button class="link" id="retest">레벨 테스트 다시 보기</button>':""}${placeLast(S)?'<button class="link" id="replace">종합 레벨 테스트 다시 보기</button>':""}<button class="link" id="go-report">내 학습 리포트 보기</button><button class="link" id="go-reset">기록 초기화</button></footer>`;
   app.innerHTML=html;
   window.scrollTo(0,0);
   const b=id=>document.getElementById(id);
   b("go-test")&&(b("go-test").onclick=startTest);
   b("retest")&&(b("retest").onclick=startTest);
+  b("go-place")&&(b("go-place").onclick=placeIntro);
+  b("replace")&&(b("replace").onclick=placeIntro);
   b("skip-test")&&(b("skip-test").onclick=()=>{S.placed=true;S.allOpen=false;save();home()});
   b("go-rec")&&(b("go-rec").onclick=()=>topicPage(topicOf(recLeft[0])));
   b("go-review")&&(b("go-review").onclick=startReview);
@@ -1619,7 +1751,7 @@ function startLesson(tp,pi){
 function startReview(){
   const ids=shuffle(Object.keys(S.wrong).filter(id=>qById(id))).slice(0,10);
   if(!ids.length){S.wrong={};save();home();return}
-  SS=newSession("review",ids.map((id,k)=>{const r=qById(id);return {id,no:k+1,q:r.q,tag:"오답 복습 · "+r.t.name}}));
+  SS=newSession("review",ids.map((id,k)=>{const r=qById(id);return {id,no:k+1,q:r.q,p:r.p,tag:"오답 복습 · "+(r.k||r.t.name)}}));
   next();
 }
 function startTest(){
@@ -1630,7 +1762,7 @@ function leave(){if(SS&&SS.mode==="lesson")topicPage(SS.tp,SS.pi);else home()}
 
 function next(){
   if(!SS.queue.length){finish();return}
-  const it=SS.queue[0]; SS.cur=it; SS.picked=[]; SS.lock=false;
+  const it=SS.queue[0], place=SS.mode==="place"; SS.cur=it; SS.picked=[]; SS.lock=false; SS.t0=Date.now();
   const pct=Math.round(SS.doneN/SS.total*100);
   let body="";
   if(it.q[0]==="b"){
@@ -1640,7 +1772,7 @@ function next(){
     <input class="answer-input" id="ans" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="여기에 입력">
     <p class="note">두 단어 이상이 들어갈 수도 있어요.</p>`;
   }else if(it.q[0]==="m"){
-    SS.opts=it.q[4].every(o=>/^[ⓐ-ⓩ]$/.test(o))?it.q[4].slice():shuffle(it.q[4]); SS.choice=null;
+    SS.opts=it.q[4].every(o=>/^([ⓐ-ⓩ]|\d개)$/.test(o))?it.q[4].slice():shuffle(it.q[4]); SS.choice=null;
     body=`<p class="q-guide">알맞은 것을 고르세요</p>
     <p class="q-prompt en">${esc(it.q[1])}</p>
     <div class="choices">${SS.opts.map((o,i)=>`<button class="choice en" data-ci="${i}">${esc(o)}</button>`).join("")}</div>`;
@@ -1656,9 +1788,10 @@ function next(){
     <p class="note">단어를 눌러 넣고 빼거나, 끌어서 원하는 자리로 옮길 수 있어요.</p>`;
   }
   app.innerHTML=`<div class="lesson-top"><button class="x" id="close" aria-label="그만하기">${ICON.x}</button><div class="bar"><i style="width:${pct}%"></i></div></div>
-  <span class="tag ${SS.mode==="review"?"review":""}">${esc(it.tag)}</span><div class="pop" style="display:flex;flex-direction:column;gap:16px">${body}</div>`;
+  <span class="tag ${SS.mode==="review"?"review":""}">${esc(it.tag)}</span><div class="pop" style="display:flex;flex-direction:column;gap:16px">${it.p?`<p class="q-prompt en">${esc(it.p)}</p>`:""}${body}</div>`;
   $("#close").onclick=leave;
-  showBar(`<button class="btn" id="check" disabled>확인</button>`);
+  showBar(`${place?'<button class="btn ghost" id="skip">모르겠어요</button>':""}<button class="btn" id="check" disabled>${place?"다음":"확인"}</button>`,place?"two":"");
+  if(place)$("#skip").onclick=()=>placeAnswer("",false);
   const chk=$("#check");
   if(it.q[0]==="b"){
     const inp=$("#ans"); inp.oninput=()=>chk.disabled=!inp.value.trim();
@@ -1754,6 +1887,7 @@ function check(){
     ok=got.join(" ")===words.join(" "); shown=q[2];
     SS.lock=true;
   }
+  if(SS.mode==="place"){placeAnswer(mine,ok);return}
   const first=!SS.seen[it.id]; SS.seen[it.id]=true;
   if(first)SS.log.push({it,ok,mine});
   if(ok){
@@ -1780,11 +1914,11 @@ function wrongList(){
   if(!w.length)return `<div class="allgood">틀린 문제 없이 모두 맞혔어요!</div>`;
   return `<section class="wrongs"><h2>틀린 문제 ${w.length}개</h2>${w.map(x=>{
     const q=x.it.q, r=qById(x.it.id), t=r.t;
-    const where=r.pi!=null?`${esc(t.name)} · 스텝 ${r.pi+1}`:`${t.u}단원 · ${esc(t.name)}`;
+    const where=r.k?esc(r.k):r.pi!=null?`${esc(t.name)} · 스텝 ${r.pi+1}`:`${t.u}단원 · ${esc(t.name)}`;
     const prompt=q[0]!=="a"?`<span class="en">${esc(q[1])}</span>`:esc(q[1]);
     return `<div class="w"><div class="h">${x.it.no}번<span>${where}</span></div>
-      <p class="qq">${prompt}</p>
-      <p>내 답: <span class="mine en">${esc(x.mine||"(빈칸)")}</span></p>
+      ${x.it.p?`<details><summary>지문 보기</summary><p class="en">${esc(x.it.p)}</p></details>`:""}<p class="qq">${prompt}</p>
+      <p>내 답: <span class="mine en">${esc(x.mine||(SS.mode==="place"?"모르겠어요":"(빈칸)"))}</span></p>
       <p>정답: <span class="right en">${esc([].concat(q[2]).join(" / "))}</span></p>
       <p class="sub">${esc(q[3])}</p></div>`}).join("")}
     <p class="sub">틀린 문제는 오답 노트에 저장됐어요.</p></section>`;
@@ -1799,6 +1933,14 @@ function finish(){
     S.placed=true; S.allOpen=true; S.rec=TOPICS.map(t=>t.id).filter(id=>wrongTopics.includes(id));
     title=wrongTopics.length?"레벨 테스트 결과":"전부 맞혔어요!";
     extra=`<p class="sub">모든 단원이 열렸어요. ${wrongTopics.length?"틀린 "+wrongTopics.length+"개 주제는 홈에서 주황색 '추천'으로 표시돼요.":"원하는 주제를 골라 중2·중3 스텝까지 도전해 보세요."}</p>`;
+  }else if(SS.mode==="place"){
+    const res=SS.log.map(x=>x.ok?"1":"0").join(""), st=placeStat(res);
+    S.place=(Array.isArray(S.place)?S.place:[]).concat([{d:Date.now(),ms:S.pt.ms,r:res}]).slice(-10); S.pt=null;
+    SS.log.filter(x=>!x.ok).forEach(x=>{S.wrong[x.it.id]={n:((S.wrong[x.it.id]||{}).n||0)+1}});
+    const ts=new Set(S.rec.concat(SS.log.filter(x=>!x.ok&&x.it.t).map(x=>x.it.t)));
+    S.placed=true; S.rec=TOPICS.map(t=>t.id).filter(id=>ts.has(id));
+    title="추천 수준: "+st.name;
+    extra=`<p class="sub">${st.tip}</p>${placeBars(st)}`;
   }else if(SS.mode==="lesson"){
     const tp=SS.tp; S.done[partKey(tp,SS.pi)]=true;
     title=`스텝 ${SS.pi+1} 완료!`;
@@ -1808,8 +1950,8 @@ function finish(){
              :`<div class="row"><button class="btn" id="home">${esc(tp.name)} 완료! 홈으로</button></div>`;
     SS.np=np;
   }else title="복습 완료!";
-  S.hist=(S.hist||[]).concat([[Date.now(),SS.mode==="test"?"t":SS.mode==="lesson"?"l":"r",SS.mode==="lesson"?partKey(SS.tp,SS.pi):SS.mode==="test"?(SS.log.filter(x=>!x.ok).map(x=>x.it.t).join(",")):"",SS.firstTry,SS.total]]).slice(-200);
-  markHw(SS.mode==="lesson"?partKey(SS.tp,SS.pi):SS.mode==="test"?"test":"rv",SS.firstTry,SS.total);
+  S.hist=(S.hist||[]).concat([[Date.now(),SS.mode==="test"?"t":SS.mode==="place"?"p":SS.mode==="lesson"?"l":"r",SS.mode==="lesson"?partKey(SS.tp,SS.pi):SS.mode==="test"?(SS.log.filter(x=>!x.ok).map(x=>x.it.t).join(",")):"",SS.firstTry,SS.total]]).slice(-200);
+  markHw(SS.mode==="lesson"?partKey(SS.tp,SS.pi):SS.mode==="test"?"test":SS.mode==="place"?"place":"rv",SS.firstTry,SS.total);
   save();
   const left=Object.keys(S.wrong).length;
   app.innerHTML=`<section class="card result pop"><p class="big">${SS.firstTry}/${SS.total}</p><h2>${esc(title)}</h2>${extra}
@@ -1832,6 +1974,7 @@ function parent(){
     html+=`<section><h3>${tp.u}단원 · ${esc(tp.name)}</h3>${tp.p.map((p,pi)=>`<p style="font-weight:700;font-size:14px">스텝 ${pi+1} ${lvTag(p.lv)} ${esc(p.h)}</p><ol>${p.q.map(q=>`<li>${q[0]==="b"?`<span class="en">${esc(q[1])}</span> → <span class="a">${esc([].concat(q[2]).join(" / "))}</span>`:`${esc(q[1])} → <span class="a en">${esc(q[2])}</span>`}</li>`).join("")}</ol>`).join("")}</section>`;
   }
   html+=`<section><h3>레벨 테스트</h3><ol>${TEST.map(t=>`<li>${topicOf(t.t).u}단원 ${esc(topicOf(t.t).name)}: <span class="en">${esc(t.q[1])}</span> → <span class="a">${esc(t.q[2])}</span></li>`).join("")}</ol></section>
+  <section><h3>종합 레벨 테스트</h3>${Object.values(PSG).map(p=>`<p class="en" style="font-size:14px">${esc(p)}</p>`).join("")}<ol>${PLACE.map(x=>`<li>${PLACE_AREAS[x.a]} · ${PLACE_LV[x.lv]} · ${esc(x.k)}: <span class="en" style="white-space:pre-line">${esc(x.q[1])}</span> → <span class="a en" style="white-space:pre-line">${esc([].concat(x.q[2]).join(" / "))}</span></li>`).join("")}</ol></section>
 </div>`;
   app.innerHTML=html;
   $("#close").onclick=()=>report(true);
@@ -1858,7 +2001,7 @@ function reportHTML(R,label){
   const totalSteps=TOPICS.reduce((a,t)=>a+t.p.length,0);
   const doneSteps=Object.keys(R.done||{}).filter(k=>R.done[k]).length;
   const hist=R.hist||[];
-  const sumS=hist.filter(h=>h[1]!=="t").reduce((a,h)=>a+h[3],0), sumN=hist.filter(h=>h[1]!=="t").reduce((a,h)=>a+h[4],0);
+  const sumS=hist.filter(h=>h[1]!=="t"&&h[1]!=="p").reduce((a,h)=>a+h[3],0), sumN=hist.filter(h=>h[1]!=="t"&&h[1]!=="p").reduce((a,h)=>a+h[4],0);
   const acc=sumN?Math.round(sumS/sumN*100):null;
   const st=(R.last===today()||R.last===daysAgo(1))?R.streak:0;
   const labels=["일","월","화","수","목","금","토"]; let week="";
@@ -1867,13 +2010,14 @@ function reportHTML(R,label){
   const tests=hist.filter(h=>h[1]==="t"); const lt=tests[tests.length-1];
   const ltWrong=lt?lt[2].split(",").filter(Boolean).map(id=>topicOf(id)).filter(Boolean):[];
   // 약한 주제: 오답 노트를 주제별로
-  const weak={}; Object.keys(R.wrong||{}).forEach(id=>{const k=id.split(".")[0];const t=k==="test"?(TEST[+id.split(".")[1]]||{}).t:k;if(t)weak[t]=(weak[t]||0)+1});
+  const weak={}; Object.keys(R.wrong||{}).forEach(id=>{const k=id.split(".")[0];const t=k==="test"?(TEST[+id.split(".")[1]]||{}).t:k==="lt"?(PLACE[+id.split(".")[1]]||{}).t:k;if(t)weak[t]=(weak[t]||0)+1});
   const weakList=Object.entries(weak).sort((a,b)=>b[1]-a[1]).slice(0,5);
   const unitRows=UNITS.map(u=>{const ts=TOPICS.filter(t=>t.u===u.n);const tot=ts.reduce((a,t)=>a+t.p.length,0);const dn=ts.reduce((a,t)=>a+t.p.filter((_,i)=>R.done&&R.done[partKey(t,i)]).length,0);
     return `<div class="urow"><span class="un">${u.n}단원</span><span class="ubar"><i style="width:${Math.round(dn/tot*100)}%"></i></span><span class="uv">${dn}/${tot}</span></div>`}).join("");
   const recent=hist.slice(-15).reverse().map(h=>{
     let what="오답 복습";
     if(h[1]==="t")what="레벨 테스트";
+    else if(h[1]==="p")what="종합 레벨 테스트";
     else if(h[1]==="l"){const [tid,pi]=h[2].split(".");const t=topicOf(tid);what=t?`${esc(t.name)} · 스텝 ${+pi+1}`:"레슨"}
     const pct=Math.round(h[3]/h[4]*100), c=pct>=80?"good":pct>=50?"mid":"low";
     return `<li><span class="rd">${fmtDay(h[0])}</span><span class="rw">${what}</span><span class="rs ${c}">${h[3]}/${h[4]}</span></li>`}).join("");
@@ -1886,6 +2030,7 @@ function reportHTML(R,label){
     <p class="sub">마지막 공부: ${R.last||"아직 없음"}</p></section>
   ${hwList(R).length?`<section class="card"><h2>숙제</h2>${hwList(R).slice(-5).reverse().map(h=>`<div class="hw-top"><b>${h.k.filter(k=>h.done[k]).length}/${h.k.length} 완료</b>${hwDue(h)}</div>
     <ul class="recent">${h.k.map(k=>`<li><span class="rd">${h.done[k]?fmtDay(h.done[k][0]):"아직"}</span><span class="rw">${esc(hwName(k)||"")}</span><span class="rs">${hwScore(h.done[k])}</span></li>`).join("")}</ul>`).join("")}</section>`:""}
+  ${placeReport(R)}
   <section class="card"><h2>레벨 테스트</h2>${lt?`<p><b class="big2">${lt[3]}/${lt[4]}</b> <span class="sub">${fmtDay(lt[0])}</span></p><p class="sub">${ltWrong.length?"틀린 주제: "+ltWrong.map(t=>t.u+"단원 "+esc(t.name)).join(", "):"모두 맞혔어요."}</p>`:`<p class="sub">${R.placed?"레벨 테스트 기록이 없어요. (이번 업데이트 전에 본 테스트는 점수가 남지 않아요)":"아직 레벨 테스트를 보지 않았어요."}</p>`}</section>
   <section class="card"><h2>단원별 진도</h2><div class="urows">${unitRows}</div></section>
   <section class="card"><h2>약한 주제</h2>${weakList.length?`<ol class="weak">${weakList.map(([t,n])=>`<li>${topicOf(t).u}단원 ${esc(topicOf(t).name)} <span class="sub">오답 ${n}문제</span></li>`).join("")}</ol>`:`<p class="sub">오답 노트가 비어 있어요.</p>`}<p class="sub">오답 노트에 남은 문제: ${Object.keys(R.wrong||{}).length}개</p></section>
