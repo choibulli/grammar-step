@@ -1,0 +1,15 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 연결 코드를 정확히 아는 폰만 읽고 써요. 목록 보기와 삭제는 막아요.
+    match /rooms/{room}/box/{box} {
+      function okRoom() { return room.matches('^[A-Za-z0-9_-]{22,40}$') && box in ['hw', 'rp']; }
+      allow get: if okRoom();
+      allow create, update: if okRoom()
+        && request.resource.data.keys().hasOnly(['v', 't'])
+        && request.resource.data.v is string
+        && request.resource.data.v.size() < 200000
+        && request.resource.data.t is int;
+    }
+  }
+}
