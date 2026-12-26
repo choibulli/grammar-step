@@ -14,4 +14,5 @@
 
 - `parent.html`은 `index.html`에서 만들어요. `index.html`을 고친 뒤 `node build-parent.mjs`를 실행하세요.
 - 배포할 때 `sw.js`의 `CACHE` 번호를 하나 올리세요.
+- 종합 레벨 테스트(`PLACE`)는 문제 순서를 바꾸거나 끼워 넣지 말고 문장만 고치세요. 예전 결과가 어긋나요.
 - `localStorage` 키 `grammar-step-v3`와 주제 id(`t1` 등)를 바꾸면 기존 기록이 사라져요.
