@@ -1,5 +1,5 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#EF6A1A"><link rel="manifest" href="parent.webmanifest"><link rel="icon" href="report-192.png"><link rel="apple-touch-icon" href="report-192.png">
-<title>학습 리포트</title>
+<title>레벨업 선생님</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Nunito:wght@600;800&display=swap">
 <style>
@@ -233,6 +233,25 @@ img{max-width:100%}
 .choice.wrong{border-color:var(--bad);background:var(--bad-soft)}
 .choice:disabled{cursor:default}
 .q-prompt{white-space:pre-line;font-size:18px;line-height:1.6;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+
+/* 숙제 */
+.hw{border:2px solid var(--flame)}
+.hw-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.hw-due{font-size:14px;font-weight:700;color:var(--flame);white-space:nowrap}
+.hw-due.late{color:var(--bad)}
+.hw-note{font-size:15px;white-space:pre-line}
+.hw-items{display:flex;flex-direction:column;gap:8px}
+.hw-item{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;min-height:52px;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:15px}
+.hw-item .mk{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;color:#fff}
+.hw-item .mk svg{width:14px;height:14px}
+.hw-item.done .mk{background:var(--good);border-color:var(--good)}
+.hw-item .nm{flex:1;min-width:0}
+.hw-item .sc{font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap}
+.field{width:100%;box-sizing:border-box;font:inherit;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.pick summary{cursor:pointer;font-weight:700;padding:10px 0}
+.pick h3{font-size:16px;margin-top:8px}
+.pick label{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px}
+.pick input{width:20px;height:20px;flex:none;accent-color:var(--accent)}
 </style></head><body>
 
 <div class="wrap" id="app"></div>
@@ -939,7 +958,29 @@ const TOPICS=[
      ["m","문장의 형식이 다른 하나는?","She looks happy.","She looks happy.는 2형식(주어 + 감각동사 + 형용사)이고, 나머지는 목적어 + 목적격보어가 있는 5형식이에요.",["She looks happy.","Snow makes me happy.","I want him to study.","We call him Eco King."]],
      ["b","I found the window ___. (break, 깨진 상태)","broken","창문이 '깨진' 상태(당한 것) → 과거분사 broken이에요. (중3)"],
      ["a","그 소식은 우리를 놀라게 했다.","The news made us surprised.","make + 목적어 + 형용사, 우리가 놀란 감정 → surprised예요."],
-     ["a","엄마는 내가 친구 집에서 자는 것을 허락하셨다.","My mom let me sleep at my friend's house.","let + 목적어 + 동사원형이에요."]]}]},
+     ["a","엄마는 내가 친구 집에서 자는 것을 허락하셨다.","My mom let me sleep at my friend's house.","let + 목적어 + 동사원형이에요."]]},
+ {h:"자주 틀리는 유형 · -ing/-ed · 형용사/부사",lv:2,
+  c:["<b>make + 목적어 + 감정 형용사</b>는 <b>목적어</b>를 보고 골라요!","목적어가 <b>감정을 느끼는 사람</b> → <b>-ed</b>: The movie made <b>me bored</b>.","목적어가 <b>감정을 일으키는 사물·일</b> → <b>-ing</b>: The teacher made <b>the lesson interesting</b>.","boring/bored · interesting/interested · exciting/excited · surprising/surprised · tiring/tired","목적격보어 자리는 <b>형용사</b>(부사 X): Keep the room <b>quiet</b>. ↔ 동사를 꾸밀 땐 <b>부사</b>: Talk <b>quietly</b>.","<b>-ly인데 형용사</b>: friendly, lovely, lonely → made him <b>lonely</b> (lonelily X)","<b>뜻이 다른 쌍</b>: hard 열심히 / hardly 거의 ~않다 · late 늦게 / lately 최근에"],
+  ex:[["The boring lesson made <span class=mark>the students bored</span>.","그 지루한 수업은 학생들을 지루하게 만들었다. (학생들이 느낌 → bored)"],["Music makes <span class=mark>a long trip fun</span>. / Good pictures make <span class=mark>the book interesting</span>.","음악은 긴 여행을 즐겁게 만든다. / 좋은 그림은 책을 흥미롭게 만든다. (사물 → -ing)"],["Keep your room <span class=mark>clean</span>. / Clean your room <span class=mark>carefully</span>.","방을 깨끗하게 유지해라. (보어 → 형용사) / 방을 꼼꼼하게 청소해라. (동사 수식 → 부사)"]],
+  q:[["b","The long speech made the audience ___. (boring / bored)","bored","목적어 the audience(사람)가 지루함을 느낌 → bored예요."],
+     ["b","The teacher's funny jokes made the lesson ___. (interesting / interested)","interesting","목적어 the lesson(사물)이 흥미를 주는 쪽 → interesting이에요."],
+     ["b","The scary movie made my little brother ___. (frightening / frightened)","frightened","목적어 my little brother(사람)가 겁을 느낌 → frightened예요."],
+     ["b","The new rules made the soccer game more ___. (exciting / excited)","exciting","목적어 the soccer game(사물)이 신나게 하는 쪽 → exciting이에요."],
+     ["b","The news about the melting ice made everyone ___. (surprising / surprised)","surprised","목적어 everyone(사람)이 놀람을 느낌 → surprised예요."],
+     ["m","The story made ___ excited.","the children","excited(감정을 느끼는)는 사람 목적어와 어울려요. 사물이면 exciting이 와야 해요.",["the children","the book","the movie","the game"]],
+     ["m","다음 중 어법상 틀린 것은?","The movie made me boring.","내가 지루함을 느낀 것 → made me bored가 맞아요. (made me boring은 '나를 지루한 사람으로 만들었다'는 뜻)",["The movie made me boring.","The movie made me bored.","The music made the party exciting.","The gift made her surprised."]],
+     ["b","Please keep the classroom ___. (quiet / quietly)","quiet","keep + 목적어 + 형용사 → quiet예요."],
+     ["b","The students talked ___ in the library. (quiet / quietly)","quietly","동사 talked를 꾸밈 → 부사 quietly예요."],
+     ["b","Wearing a helmet makes riding a bike ___. (safe / safely)","safe","make + 목적어(riding a bike) + 형용사 → safe예요."],
+     ["b","You should ride your bike ___. (safe / safely)","safely","동사 ride를 꾸밈 → 부사 safely예요."],
+     ["b","Living alone made the old man ___. (lonely / lonelily)","lonely","lonely는 -ly로 끝나지만 형용사예요. lonelily라는 말은 없어요."],
+     ["m","다음 중 형용사가 아닌 것은?","slowly","slowly는 부사예요. friendly, lovely, lonely는 -ly로 끝나지만 형용사예요.",["friendly","lovely","lonely","slowly"]],
+     ["b","He studied ___ to pass the exam. (hard / hardly)","hard","hard = 열심히예요. hardly는 '거의 ~않다'예요."],
+     ["b","It was so noisy that I could ___ hear my friend. (hard / hardly)","hardly","거의 들을 수 없었다 → hardly예요."],
+     ["b","She came home ___ last night. (late / lately)","late","late = 늦게예요. lately는 '최근에'예요."],
+     ["m","다음 중 어법상 옳은 것은?","The heavy rain made the road dangerous.","made the road dangerous(형용사) ✔. Keep your room clean, The movie made me bored, She sings beautifully가 맞아요.",["Keep your room cleanly.","The heavy rain made the road dangerous.","The movie made me boring.","She sings beautiful."]],
+     ["a","그 지루한 수업은 학생들을 지루하게 만들었다.","The boring lesson made the students bored.","수업(사물) → boring, 학생들(사람)이 느낌 → bored예요."],
+     ["a","선생님은 수업을 재미있게 만드셨다.","The teacher made the lesson interesting.","목적어 the lesson(사물) → interesting이에요."]]}]},
 
 {id:"t14",u:7,name:"접속사 that",p:[
  {h:"목적어절 that",lv:1,
@@ -1248,7 +1289,7 @@ TOPICS.forEach(t=>{const h=HARD[t.id];if(h){t.p[2].q=h[0];t.p[3].q=h[1]}});
 
 /* ---------- 저장 ---------- */
 const KEY="grammar-step-v3";
-const fresh=()=>({placed:false,allOpen:false,rec:[],done:{},wrong:{},streak:0,last:null,days:[],hist:[]});
+const fresh=()=>({placed:false,allOpen:false,rec:[],done:{},wrong:{},streak:0,last:null,days:[],hist:[],hw:[]});
 let S;
 function load(){try{S=Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){S=fresh()}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
@@ -1272,7 +1313,7 @@ function backupBox(id){
   return `<section class="card backup" id="${id}"><h2>진도 코드</h2>
     <p class="sub">${STORE_OK?"진도는 이 폰에 자동 저장돼요. 혹시 몰라 공부가 끝나면 진도 코드를 복사해서 카톡 '나와의 채팅' 같은 곳에 보관해 두세요.":"이 화면에서는 진도가 자동 저장되지 않을 수 있어요. 공부가 끝나면 꼭 진도 코드를 복사해서 카톡 '나와의 채팅' 같은 곳에 보관해 두세요."}</p>
     <div class="row"><button class="btn" data-act="copy">진도 코드 복사</button><button class="btn ghost" data-act="open">진도 코드 불러오기</button></div>
-    <button class="btn flame" data-act="share">엄마·아빠에게 학습 리포트 보내기</button>
+    <button class="btn flame" data-act="share">선생님에게 학습 리포트 보내기</button>
     <textarea class="code" readonly hidden aria-label="진도 코드"></textarea>
     <p class="msg" hidden></p>
     <div class="restore" hidden><textarea class="code in" placeholder="복사해 둔 진도 코드를 여기에 붙여넣으세요" aria-label="불러올 진도 코드"></textarea>
@@ -1289,10 +1330,10 @@ function wireBackup(id){
   };
   box.querySelector('[data-act="share"]').onclick=()=>{
     const code=makeCode();
-    const text="[문법 한 걸음] 학습 리포트 코드예요. 보호자 리포트 화면에 붙여넣어 주세요.\n"+code;
+    const text="[레벨업] 학습 리포트 코드예요. 레벨업 선생님 앱에 붙여넣어 주세요.\n"+code;
     const copy=()=>{out.value=code;out.hidden=false;
-      try{navigator.clipboard.writeText(text).then(()=>say("복사했어요! 카톡으로 엄마·아빠에게 붙여넣어 보내 주세요."),()=>{out.focus();out.select();say("코드를 길게 눌러 복사해서 보내 주세요.")})}catch(e){out.focus();out.select()}};
-    if(navigator.share){navigator.share({title:"문법 한 걸음 학습 리포트",text}).then(()=>say("보냈어요!"),()=>{})}else copy();
+      try{navigator.clipboard.writeText(text).then(()=>say("복사했어요! 카톡으로 선생님에게 붙여넣어 보내 주세요."),()=>{out.focus();out.select();say("코드를 길게 눌러 복사해서 보내 주세요.")})}catch(e){out.focus();out.select()}};
+    if(navigator.share){navigator.share({title:"레벨업 학습 리포트",text}).then(()=>say("보냈어요!"),()=>{})}else copy();
   };
   box.querySelector('[data-act="open"]').onclick=()=>{rs.hidden=!rs.hidden;if(!rs.hidden)inp.focus()};
   box.querySelector('[data-act="load"]').onclick=()=>{
@@ -1342,6 +1383,125 @@ function qById(id){
 const unitDone=u=>TOPICS.filter(t=>t.u===u).every(topicDone);
 const unitOpen=u=>true; // 모든 단원 열림 (잠금 해제)
 
+/* ---------- 숙제 ----------
+   서버 없이 링크로 주고받아요. 선생님이 고른 숙제를 링크에 담아 보내고,
+   아이 앱은 S.hw에 저장해요. 결과는 학습 리포트 코드에 함께 담겨 돌아가요.
+   숙제 항목: "주제id.스텝번호", "rv"(오답 복습), "test"(레벨 테스트) */
+const HW_RE=/LH1-[A-Za-z0-9_-]+/;
+const HW_EXTRA={rv:"오답 복습",test:"레벨 테스트"};
+function hwName(k){
+  if(Object.hasOwn(HW_EXTRA,k))return HW_EXTRA[k];
+  const [tid,pi]=String(k).split("."), t=topicOf(tid);
+  return t&&t.p[+pi]&&partKey(t,+pi)===k?`${t.name} · 스텝 ${+pi+1}`:null;
+}
+function makeHw(h){return "LH1-"+btoa(unescape(encodeURIComponent(JSON.stringify(h)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function readHw(text){
+  const m=String(text).match(HW_RE); if(!m)throw new Error("form");
+  const o=JSON.parse(decodeURIComponent(escape(atob(m[0].slice(4).replace(/-/g,"+").replace(/_/g,"/")))));
+  const k=Array.isArray(o.k)?[...new Set(o.k)].filter(x=>typeof x==="string"&&hwName(x)):[];
+  if(!k.length||typeof o.id!=="string")throw new Error("shape");
+  return {id:o.id.slice(0,20),k,d:/^\d{4}-\d{2}-\d{2}$/.test(o.d)?o.d:"",n:typeof o.n==="string"?o.n.slice(0,200):"",done:{}};
+}
+const hwList=R=>Array.isArray(R.hw)?R.hw:[];
+const hwDone=h=>h.k.every(k=>h.done[k]);
+function hwDue(h){
+  if(!h.d)return "";
+  const [y,m,d]=h.d.split("-").map(Number), late=!hwDone(h)&&h.d<today();
+  return `<span class="hw-due ${late?"late":""}">${m}/${d}(${"일월화수목금토"[new Date(y,m-1,d).getDay()]})까지${late?" · 지났어요":""}</span>`;
+}
+const hwScore=x=>x?(x[2]?x[1]+"/"+x[2]:"완료"):"";
+function addHw(text){
+  const h=readHw(text);
+  if(hwList(S).some(x=>x.id===h.id))return "이미 받은 숙제예요.";
+  S.hw=hwList(S).concat([h]).slice(-30); save(); return "새 숙제를 받았어요!";
+}
+function markHw(key,first,total){
+  for(const h of hwList(S))if(h.k.includes(key)&&!h.done[key])h.done[key]=[Date.now(),first,total];
+}
+function hwCards(){
+  const show=hwList(S).filter(h=>!hwDone(h)||Object.values(h.done).some(x=>ymd(new Date(x[0]))===today()));
+  return show.map(h=>`<section class="card hw"><div class="hw-top"><h2>${hwDone(h)?"숙제 끝!":"오늘의 숙제"}</h2>${hwDue(h)}</div>
+    ${h.n?`<p class="hw-note">${esc(h.n)}</p>`:""}
+    <div class="hw-items">${h.k.map(k=>`<button class="hw-item ${h.done[k]?"done":""}" data-hw="${esc(k)}"><span class="mk">${h.done[k]?ICON.check:""}</span><span class="nm">${esc(hwName(k)||"")}</span><span class="sc">${hwScore(h.done[k])||"풀기"}</span></button>`).join("")}</div>
+    ${hwDone(h)?`<p class="sub">맨 아래 '선생님에게 학습 리포트 보내기'로 결과를 알려 주세요.</p>`:""}</section>`).join("");
+}
+function openHw(k){
+  if(k==="test")return startTest();
+  if(k==="rv"){
+    if(!Object.keys(S.wrong).some(id=>qById(id))){markHw("rv",0,0);save();home();toast("복습할 오답이 없어서 완료로 표시했어요.");return}
+    return startReview();
+  }
+  const [tid,pi]=k.split("."); topicPage(topicOf(tid),+pi);
+}
+function toast(t){const el=$("#toast");if(!el)return;el.textContent=t;el.hidden=false;setTimeout(()=>el.hidden=true,3500)}
+/* 숙제 링크로 열렸을 때. 카톡 안의 화면과 아이폰 Safari는 설치한 앱과 저장 공간이 달라서, 앱에 붙여넣도록 안내해요. */
+function takeHwLink(){
+  const m=location.hash.match(HW_RE); if(!m)return false;
+  const kakao=/KAKAOTALK/i.test(navigator.userAgent);
+  if(kakao||(isIOS&&!isApp())){hwElsewhere(m[0],kakao);return true}
+  return saveHwLink(m[0]);
+}
+function saveHwLink(code){
+  history.replaceState(null,"",location.pathname+location.search);
+  let msg; try{msg=addHw(code)}catch(e){msg="숙제를 읽지 못했어요. 링크를 다시 받아 주세요."}
+  SS=null; home(); toast(msg); return true;
+}
+function hwElsewhere(code,kakao){
+  abar.hidden=true;
+  app.innerHTML=`<header class="top"><div class="brand">레벨업</div></header>
+  <section class="card hw"><h2>숙제가 도착했어요!</h2><p>${kakao?"여기는 카톡 안의 화면이에요.":"여기는 인터넷 화면이에요."} 홈 화면에 설치한 레벨업 앱에는 숙제를 붙여넣어야 해요.</p>
+    <ol class="weak"><li>아래 버튼으로 숙제를 복사해요.</li><li>홈 화면에서 레벨업 앱을 열어요.</li><li>'숙제 받기'에 붙여넣어요.</li></ol>
+    <button class="btn" id="hk-copy">숙제 복사</button>${kakao?"":`<button class="btn ghost" id="hk-here">앱을 설치하지 않았어요. 여기서 풀기</button>`}
+    <textarea class="field" id="hk-code" readonly hidden rows="3" aria-label="숙제 코드"></textarea><p class="sub" id="hk-msg" role="status"></p></section>`;
+  if(!kakao)$("#hk-here").onclick=()=>saveHwLink(code);
+  $("#hk-copy").onclick=()=>copyText(code,$("#hk-code"),$("#hk-msg"),"복사했어요! 이제 레벨업 앱을 열어 주세요.");
+}
+function copyText(text,area,msg,okMsg){
+  const manual=()=>{area.value=text;area.hidden=false;area.focus();area.select();msg.textContent="글자를 길게 눌러 복사해 주세요."};
+  try{navigator.clipboard.writeText(text).then(()=>{msg.textContent=okMsg},manual)}catch(e){manual()}
+}
+/* 선생님용: 숙제 만들기 */
+function assign(back){
+  abar.hidden=true;
+  const box=(k,label)=>`<label><input type="checkbox" value="${k}"><span>${esc(label)}</span></label>`;
+  app.innerHTML=`<div class="lesson-top"><button class="x" id="close" aria-label="뒤로">${ICON.back}</button><h1 style="font-size:26px">숙제 내기</h1></div>
+  <section class="card"><h2>1. 숙제 고르기</h2><div class="pick">${box("rv","오답 복습 (최대 10문제)")}${box("test","레벨 테스트")}
+    ${UNITS.map(u=>`<details><summary>${u.n}단원 · ${esc(u.title)}</summary>${TOPICS.filter(t=>t.u===u.n).map(t=>`<h3>${esc(t.name)}</h3>${t.p.map((p,i)=>box(partKey(t,i),`스텝 ${i+1} ${p.h} (${p.q.length}문제)`)).join("")}`).join("")}</details>`).join("")}</div></section>
+  <section class="card"><h2>2. 언제까지, 한마디</h2><label class="sub" for="hw-d">마감일</label><input class="field" type="date" id="hw-d" value="${today()}" min="${today()}">
+    <label class="sub" for="hw-n">아이에게 한마디 (안 써도 돼요)</label><input class="field" id="hw-n" maxlength="200" placeholder="예: 개념 먼저 읽고 풀기!"></section>
+  <section class="card"><h2>3. 보내기</h2><p class="sub" id="hw-count">숙제를 하나 이상 골라 주세요.</p>
+    <button class="btn flame" id="hw-send" disabled>숙제 보내기</button><button class="btn ghost" id="hw-copy" disabled>숙제 복사</button>
+    <textarea class="field" id="hw-out" readonly hidden rows="4" aria-label="숙제 메시지"></textarea><p class="sub" id="hw-msg" role="status"></p></section>`;
+  $("#close").onclick=back;
+  const picked=()=>[...app.querySelectorAll(".pick input:checked")].map(x=>x.value);
+  const refresh=()=>{const n=picked().length;$("#hw-count").textContent=n?`${n}개를 골랐어요.`:"숙제를 하나 이상 골라 주세요.";$("#hw-send").disabled=$("#hw-copy").disabled=!n};
+  app.querySelector(".pick").onchange=refresh;
+  const id=Date.now().toString(36);
+  const message=()=>{
+    const h={id,k:picked(),d:$("#hw-d").value,n:$("#hw-n").value.trim()};
+    // 고른 내용이 바뀌면 다른 숙제로 받도록 내용까지 id에 담아요
+    let x=0; for(const c of JSON.stringify(h))x=(x*31+c.charCodeAt(0))>>>0; h.id=id+x.toString(36);
+    return `[레벨업] 숙제가 도착했어요!\n${h.k.map(k=>"- "+hwName(k)).join("\n")}\n이 메시지 전체를 복사해서 레벨업 앱의 '숙제 받기'에 붙여넣어 주세요.\n${new URL("./",location.href).href}#${makeHw(h)}`;
+  };
+  const copy=()=>copyText(message(),$("#hw-out"),$("#hw-msg"),"복사했어요! 아이 카톡에 붙여넣어 보내 주세요.");
+  $("#hw-copy").onclick=copy;
+  $("#hw-send").onclick=()=>{if(navigator.share)navigator.share({text:message()}).then(()=>{$("#hw-msg").textContent="보냈어요!"},e=>{if(e.name!=="AbortError")copy()});else copy()};
+  window.scrollTo(0,0);
+}
+
+/* ---------- 홈 화면에 설치 ---------- */
+let installEvt=null;
+const isApp=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent);
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvt=e;const c=$("#install");if(c)c.hidden=false});
+window.addEventListener("appinstalled",()=>{installEvt=null;const c=$("#install");if(c)c.hidden=true});
+function wireInstall(){const g=$("#install-go");if(g)g.onclick=()=>{const e=installEvt;if(!e)return;installEvt=null;e.prompt();$("#install").hidden=true}}
+function installCard(){
+  if(isApp())return "";
+  if(isIOS)return `<section class="card" id="install"><h2>앱으로 설치하기</h2><p class="sub">Safari 아래쪽 공유 버튼을 누르고 '홈 화면에 추가'를 고르세요. 아이폰은 설치한 앱에 기록이 따로 저장돼요. ${window.PARENT_MODE?"":"이미 공부한 기록이 있으면 먼저 맨 아래 '진도 코드 복사'를 누르고, 설치한 앱에서 불러와 주세요."}</p></section>`;
+  return `<section class="card" id="install" ${installEvt?"":"hidden"}><h2>앱으로 설치하기</h2><p class="sub">홈 화면에 아이콘이 생겨요. 지금까지의 기록은 그대로 이어져요.</p><button class="btn" id="install-go">설치</button></section>`;
+}
+
 /* ---------- 홈 ---------- */
 function home(){
   abar.hidden=true;
@@ -1355,13 +1515,14 @@ function home(){
   let nextId=recLeft[0]||null;
   if(!nextId)for(const tp of TOPICS){if(unitOpen(tp.u)&&!topicDone(tp)){nextId=tp.id;break}}
 
-  let html=`<header class="top"><div class="brand">문법 한 걸음</div>
+  let html=`<header class="top"><div class="brand">레벨업</div>
     <span class="pill flame" aria-label="연속 학습 ${st}일">${ICON.flame}${st}</span></header>
   <section class="streak"><div class="streak-head"><div class="streak-num">${st}일</div>
     <p class="streak-msg">${studiedToday?"오늘 공부 완료! 내일도 이어가요.":st>0?"오늘 스텝 하나만 풀면 연속 기록이 이어져요.":"스텝 하나를 끝내면 연속 학습이 시작돼요."}</p></div>
     <div class="week">${week}</div></section>`;
 
   html+=`<div class="toast" id="toast" hidden role="status">진도를 불러왔어요!</div>`;
+  html+=hwCards()+installCard();
   if(!STORE_OK){
     html+=`<section class="card warn"><h2>자동 저장이 안 되는 화면이에요</h2><p class="sub">공부가 끝나면 맨 아래 '진도 코드 복사'로 기록을 보관해 주세요. 다음에 '진도 코드 불러오기'로 이어서 할 수 있어요.</p></section>`;
   }
@@ -1395,7 +1556,8 @@ function home(){
     }
     html+=`</div></section>`;
   }
-  html+=`</div>${backupBox("bk-home")}<footer class="foot">${S.placed?'<button class="link" id="retest">레벨 테스트 다시 보기</button>':""}<button class="link" id="go-report">보호자용: 학습 리포트 보기</button><button class="link" id="go-parent">보호자용: 전체 문제와 정답 보기</button></footer>`;
+  html+=`</div><section class="card"><h2>숙제 받기</h2><p class="sub">카톡으로 받은 숙제 메시지를 붙여넣으세요.</p>
+    <textarea class="field" id="hw-in" rows="2" aria-label="숙제 메시지 붙여넣기" placeholder="숙제 메시지 전체를 붙여넣기"></textarea><button class="btn flame" id="hw-add">숙제 받기</button><p class="sub" id="hw-err" role="status"></p></section>${backupBox("bk-home")}<footer class="foot">${S.placed?'<button class="link" id="retest">레벨 테스트 다시 보기</button>':""}<button class="link" id="go-report">내 학습 리포트 보기</button><button class="link" id="go-reset">기록 초기화</button></footer>`;
   app.innerHTML=html;
   window.scrollTo(0,0);
   const b=id=>document.getElementById(id);
@@ -1404,7 +1566,10 @@ function home(){
   b("skip-test")&&(b("skip-test").onclick=()=>{S.placed=true;S.allOpen=false;save();home()});
   b("go-rec")&&(b("go-rec").onclick=()=>topicPage(topicOf(recLeft[0])));
   b("go-review")&&(b("go-review").onclick=startReview);
-  b("go-parent").onclick=parent;
+  b("hw-add").onclick=()=>{try{const m=addHw(b("hw-in").value);home();toast(m)}catch(e){b("hw-err").textContent="숙제를 읽지 못했어요. 카톡 메시지 전체를 복사했는지 확인해 주세요."}};
+  app.querySelectorAll("[data-hw]").forEach(el=>el.onclick=()=>openHw(el.dataset.hw));
+  wireInstall();
+  b("go-reset").onclick=resetPage;
   b("go-report").onclick=()=>report(false);
   wireBackup("bk-home");
   b("bk-top")&&(b("bk-top").onclick=()=>document.getElementById("bk-home").scrollIntoView({block:"center"}));
@@ -1644,6 +1809,7 @@ function finish(){
     SS.np=np;
   }else title="복습 완료!";
   S.hist=(S.hist||[]).concat([[Date.now(),SS.mode==="test"?"t":SS.mode==="lesson"?"l":"r",SS.mode==="lesson"?partKey(SS.tp,SS.pi):SS.mode==="test"?(SS.log.filter(x=>!x.ok).map(x=>x.it.t).join(",")):"",SS.firstTry,SS.total]]).slice(-200);
+  markHw(SS.mode==="lesson"?partKey(SS.tp,SS.pi):SS.mode==="test"?"test":"rv",SS.firstTry,SS.total);
   save();
   const left=Object.keys(S.wrong).length;
   app.innerHTML=`<section class="card result pop"><p class="big">${SS.firstTry}/${SS.total}</p><h2>${esc(title)}</h2>${extra}
@@ -1657,7 +1823,7 @@ function finish(){
   window.scrollTo(0,0);
 }
 
-/* ---------- 보호자용 ---------- */
+/* ---------- 선생님용: 전체 문제와 정답 ---------- */
 function parent(){
   abar.hidden=true;
   let html=`<div class="lesson-top"><button class="x" id="close" aria-label="닫기">${ICON.x}</button><h2 style="font-size:22px">전체 문제와 정답</h2></div>
@@ -1666,10 +1832,18 @@ function parent(){
     html+=`<section><h3>${tp.u}단원 · ${esc(tp.name)}</h3>${tp.p.map((p,pi)=>`<p style="font-weight:700;font-size:14px">스텝 ${pi+1} ${lvTag(p.lv)} ${esc(p.h)}</p><ol>${p.q.map(q=>`<li>${q[0]==="b"?`<span class="en">${esc(q[1])}</span> → <span class="a">${esc([].concat(q[2]).join(" / "))}</span>`:`${esc(q[1])} → <span class="a en">${esc(q[2])}</span>`}</li>`).join("")}</ol>`).join("")}</section>`;
   }
   html+=`<section><h3>레벨 테스트</h3><ol>${TEST.map(t=>`<li>${topicOf(t.t).u}단원 ${esc(topicOf(t.t).name)}: <span class="en">${esc(t.q[1])}</span> → <span class="a">${esc(t.q[2])}</span></li>`).join("")}</ol></section>
+</div>`;
+  app.innerHTML=html;
+  $("#close").onclick=()=>report(true);
+  window.scrollTo(0,0);
+}
+/* 학생용: 기록 초기화 */
+function resetPage(){
+  abar.hidden=true;
+  app.innerHTML=`<div class="lesson-top"><button class="x" id="close" aria-label="닫기">${ICON.x}</button></div><div class="plist">
   <section><h3>기록 초기화</h3><p style="font-size:14px">연속 학습일, 진도, 오답 노트를 모두 지우고 레벨 테스트부터 다시 시작해요.</p>
   <button class="btn ghost" id="reset1">기록 초기화</button><div class="confirm" id="conf" hidden><b>정말 모두 지울까요? 되돌릴 수 없어요.</b>
   <div class="row"><button class="btn" id="reset2" style="background:var(--bad);color:#fff;box-shadow:none">모두 지우기</button><button class="btn ghost" id="reset0">취소</button></div></div></section></div>`;
-  app.innerHTML=html;
   $("#close").onclick=home;
   $("#reset1").onclick=()=>$("#conf").hidden=false;
   $("#reset0").onclick=()=>$("#conf").hidden=true;
@@ -1677,7 +1851,7 @@ function parent(){
   window.scrollTo(0,0);
 }
 
-/* ---------- 보호자 학습 리포트 ---------- */
+/* ---------- 학습 리포트와 선생님용 첫 화면 ---------- */
 const PKEY="grammar-step-parent";
 const fmtDay=ms=>{const d=new Date(ms);return (d.getMonth()+1)+"/"+d.getDate()+" "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")};
 function reportHTML(R,label){
@@ -1710,6 +1884,8 @@ function reportHTML(R,label){
     <div class="stat"><b style="color:${acc==null?"var(--muted)":acc>=80?"var(--good)":acc>=50?"var(--flame)":"var(--bad)"}">${acc==null?"-":acc+"%"}</b><span>첫 시도 정답률</span></div></div>
     <div class="week">${week}</div>
     <p class="sub">마지막 공부: ${R.last||"아직 없음"}</p></section>
+  ${hwList(R).length?`<section class="card"><h2>숙제</h2>${hwList(R).slice(-5).reverse().map(h=>`<div class="hw-top"><b>${h.k.filter(k=>h.done[k]).length}/${h.k.length} 완료</b>${hwDue(h)}</div>
+    <ul class="recent">${h.k.map(k=>`<li><span class="rd">${h.done[k]?fmtDay(h.done[k][0]):"아직"}</span><span class="rw">${esc(hwName(k)||"")}</span><span class="rs">${hwScore(h.done[k])}</span></li>`).join("")}</ul>`).join("")}</section>`:""}
   <section class="card"><h2>레벨 테스트</h2>${lt?`<p><b class="big2">${lt[3]}/${lt[4]}</b> <span class="sub">${fmtDay(lt[0])}</span></p><p class="sub">${ltWrong.length?"틀린 주제: "+ltWrong.map(t=>t.u+"단원 "+esc(t.name)).join(", "):"모두 맞혔어요."}</p>`:`<p class="sub">${R.placed?"레벨 테스트 기록이 없어요. (이번 업데이트 전에 본 테스트는 점수가 남지 않아요)":"아직 레벨 테스트를 보지 않았어요."}</p>`}</section>
   <section class="card"><h2>단원별 진도</h2><div class="urows">${unitRows}</div></section>
   <section class="card"><h2>약한 주제</h2>${weakList.length?`<ol class="weak">${weakList.map(([t,n])=>`<li>${topicOf(t).u}단원 ${esc(topicOf(t).name)} <span class="sub">오답 ${n}문제</span></li>`).join("")}</ol>`:`<p class="sub">오답 노트가 비어 있어요.</p>`}<p class="sub">오답 노트에 남은 문제: ${Object.keys(R.wrong||{}).length}개</p></section>
@@ -1721,13 +1897,15 @@ function report(parentOnly){
   let R=null,label="";
   if(saved){try{R=readCode(saved);label="아이가 보낸 코드 기준 · "+(R.ex?fmtDay(R.ex)+"에 만든 리포트":"")}catch(e){R=null}}
   if(!R&&!parentOnly){R=S;label="이 폰에 저장된 기록 기준"}
-  app.innerHTML=`<div class="lesson-top">${parentOnly?"":`<button class="x" id="close" aria-label="닫기">${ICON.x}</button>`}<h1 style="font-size:26px">학습 리포트</h1></div>
-    ${R?reportHTML(R,label):`<section class="card"><h2>아이의 학습 리포트 코드를 붙여넣어 주세요</h2><p class="sub">아이 폰의 앱에서 맨 아래 '엄마·아빠에게 학습 리포트 보내기'를 누르면 카톡으로 코드를 보낼 수 있어요. 받은 메시지 전체를 복사해서 아래에 붙여넣으면 돼요.</p></section>`}
+  app.innerHTML=`<div class="lesson-top">${parentOnly?"":`<button class="x" id="close" aria-label="닫기">${ICON.x}</button>`}<h1 style="font-size:26px">${parentOnly?"레벨업 선생님":"내 학습 리포트"}</h1></div>
+    ${parentOnly?`${installCard()}<div class="row"><button class="btn flame" id="rp-hw">숙제 내기</button><button class="btn ghost" id="rp-all">전체 문제와 정답</button></div>`:""}
+    ${R?reportHTML(R,label):`<section class="card"><h2>아이의 학습 리포트 코드를 붙여넣어 주세요</h2><p class="sub">아이 폰의 앱에서 맨 아래 '선생님에게 학습 리포트 보내기'를 누르면 카톡으로 코드를 보낼 수 있어요. 받은 메시지 전체를 복사해서 아래에 붙여넣으면 돼요.</p></section>`}
     <section class="card"><h2>${R&&saved?"새 리포트 불러오기":"리포트 코드 붙여넣기"}</h2>
     <textarea class="code in" id="rp-in" placeholder="아이가 보낸 메시지나 GS1-로 시작하는 코드를 붙여넣으세요" aria-label="리포트 코드" style="width:100%;box-sizing:border-box;min-height:84px;font:13px/1.4 ui-monospace,Menlo,monospace;padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)"></textarea>
     <button class="btn" id="rp-go">리포트 보기</button><p class="msg" id="rp-msg" hidden style="color:var(--bad);font-weight:700;font-size:14px"></p>
     ${saved&&!parentOnly?`<button class="link" id="rp-mine">이 폰의 기록으로 보기</button>`:""}</section>`;
   const c=$("#close"); if(c)c.onclick=home;
+  if(parentOnly){$("#rp-hw").onclick=()=>assign(()=>report(true));$("#rp-all").onclick=parent;wireInstall()}
   $("#rp-go").onclick=()=>{
     const m=$("#rp-in").value.match(/GS1-[A-Za-z0-9+\/=\s]+/);
     try{if(!m)throw 0;const r=readCode(m[0]);try{localStorage.setItem(PKEY,m[0].replace(/\s+/g,""))}catch(e){}report(parentOnly)}
@@ -1738,7 +1916,8 @@ function report(parentOnly){
 }
 
 load();
-if(window.PARENT_MODE)report(true); else home();
+if(window.PARENT_MODE)report(true);
+else{if(!takeHwLink())home();window.addEventListener("hashchange",takeHwLink)}
 
 /* 앱 설치(PWA)와 저장 공간 보호 */
 if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})})}
