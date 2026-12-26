@@ -6,7 +6,9 @@
 - 선생님용: https://choibulli.github.io/grammar-step/parent.html (`parent.html`)
 
 숙제는 선생님용에서 골라 카톡으로 보내고, 학생용의 '숙제 받기'에 붙여넣어요. 결과는 학습 리포트 코드로 돌아와요.
-학습 기록은 각 기기에만 저장되고, 이 저장소에는 올라가지 않아요.
+학습 기록은 이 저장소에 올라가지 않아요.
+
+두 폰 자동 연결은 `index.html`의 `SYNC`에 Firebase 프로젝트 정보를 넣으면 켜져요. 비워 두면 카톡 방식만 써요. 보안 규칙은 `firestore.rules`에 있어요.
 
 ## 고칠 때
 
