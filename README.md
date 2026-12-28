@@ -10,6 +10,8 @@
 
 두 폰 자동 연결은 `index.html`의 `SYNC`에 Firebase 프로젝트 정보를 넣으면 켜져요. 비워 두면 카톡 방식만 써요. 보안 규칙은 `firestore.rules`에 있어요.
 
+'매일 단어 숙제'는 책 이름, 시작 번호, 하루 개수, 쉬는 요일을 한 번 보내면 아이 앱이 날짜를 보고 그날 분량을 보여줘요. 시판 교재의 단어 목록은 저작권 때문에 이 저장소에 넣지 않아요.
+
 ## 고칠 때
 
 - `parent.html`은 `index.html`에서 만들어요. `index.html`을 고친 뒤 `node build-parent.mjs`를 실행하세요.
