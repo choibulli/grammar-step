@@ -346,6 +346,39 @@ img{max-width:100%}
 const SUBJ={v:"단어",g:"문법"};
 const GRAMMAR="문장의 형식,시제,부정사(1),부정사(2),동명사,분사,조동사,관계사,수동태와 능동태,가정법,비교구문,대명사와 수일치,형용사와 명사의 수량표현,접속사(1),접속사(2),부가의문문과 간접의문문".split(",");
 const TOPICS=[
+{id:"g1a",s:"g",no:1,name:"문장의 형식",intro:"개념을 읽고 스텝마다 5문제씩, 모두 15문제를 풀어요.",relT:"문장의 5가지 형식",rel:[
+ ["1형식: 주어 + 동사","The baby smiled."],
+ ["2형식: 주어 + 동사 + 주격보어 (주어 = 보어)","The baby is cute."],
+ ["3형식: 주어 + 동사 + 목적어","The baby drinks milk."],
+ ["4형식: 주어 + 동사 + 간접목적어(~에게) + 직접목적어(~을)","I gave the baby a toy."],
+ ["5형식: 주어 + 동사 + 목적어 + 목적격보어 (목적어 = 보어)","The toy made the baby happy."]],p:[
+ {h:"1·2·3형식과 감각동사",lv:2,
+  c:["<b>자동사</b>는 목적어가 필요 없어요(1·2형식). <b>타동사</b>는 '~을/를'에 해당하는 목적어가 필요해요(3·4·5형식)","같은 동사가 둘 다로 쓰이기도 해요: grow 자라다(자동사) / 기르다(타동사)","형식을 셀 때 <b>부사와 전치사구는 빼요</b>: sleep <s>on the sofa</s> → 1형식","감각동사 look, sound, smell, taste, feel + <b>형용사</b>. 우리말이 '~하게'라도 부사를 쓰지 않아요","감각동사 + <b>like + 명사</b>: ~처럼 보이다, 들리다, 느껴지다"],
+  ex:[["Tomatoes <span class=mark>grow</span> fast in summer.","1형식: 토마토는 여름에 빨리 자란다."],["We <span class=mark>grow tomatoes</span> in the garden.","3형식: 우리는 정원에서 토마토를 기른다."],["This scarf feels <span class=mark>soft</span>.","2형식: 이 목도리는 부드럽게 느껴진다."],["This scarf feels <span class=mark>like a cloud</span>.","이 목도리는 구름처럼 느껴진다."]],
+  q:[["m","동사가 타동사로 쓰인 문장은?","My grandmother grows roses in her yard.","'장미를'이라는 목적어 roses가 있어서 타동사예요(기르다). 나머지는 '자라다, 커지다'라는 자동사예요.",["My grandmother grows roses in her yard.","Bamboo grows very quickly in spring.","The little boy grew tall.","The town grew into a big city."]],
+     ["m","문장의 형식이 나머지와 다른 것은?","The train arrived late last night.","late는 '늦게'라는 부사라서 빼면 주어 + 동사, 1형식이에요. 나머지는 red, true, bad가 주어를 설명하는 보어라서 2형식이에요.",["The train arrived late last night.","The leaves turned red in October.","His dream came true at last.","The milk went bad in the heat."]],
+     ["b","The old violin sounded ___. (beautiful / beautifully)","beautiful","우리말은 '아름답게 들렸다'지만 감각동사 sound 뒤에는 형용사를 써요."],
+     ["m","어법상 어색한 문장은?","The cloud looks a white rabbit.","명사(a white rabbit) 앞에는 like가 필요해요 → looks like a white rabbit.",["The cloud looks a white rabbit.","Your idea sounds like a good plan.","The stone felt cold in my hand.","This candle smells like fresh bread."]],
+     ["a","그의 새 별명은 영화 제목처럼 들린다.","His new nickname sounds like a movie title.","sound like + 명사: ~처럼 들리다."]]},
+ {h:"4형식을 3형식으로 바꾸기",lv:2,
+  c:["4형식: 동사 + <b>~에게</b> + <b>~을</b>","3형식: 동사 + <b>~을</b> + <b>전치사 + ~에게</b> (두 목적어의 순서가 바뀌어요)","<b>to</b>: give, send, show, tell, teach, bring, write, lend","<b>for</b>: buy, make, cook, get, find (상대를 위해 마련해 주는 느낌)","<b>of</b>: ask, inquire"],
+  ex:[["She wrote <span class=mark>me a card</span>. = She wrote <span class=mark>a card to me</span>.","그녀는 나에게 카드를 써 주었다."],["He got <span class=mark>us some water</span>. = He got <span class=mark>some water for us</span>.","그는 우리에게 물을 가져다주었다."]],
+  q:[["m","빈칸에 들어갈 전치사가 나머지와 다른 것은?","Yuna lent her umbrella ___ him.","lend는 to를 써요. cook, find, get은 for를 써요.",["Yuna lent her umbrella ___ him.","Grandma cooked noodles ___ us.","Dad found a cheap hotel ___ them.","I got a blanket ___ the baby."]],
+     ["b","The students asked many questions ___ the scientist. (전치사)","of","ask는 3형식으로 바꿀 때 of를 써요."],
+     ["b","Jisu showed me her science project. = Jisu showed her science project ___. (두 단어)","to me","show + ~을 + to + ~에게."],
+     ["m","어법상 옳은 문장의 개수는?\n\nⓐ He told his secret to me.\nⓑ She made a birthday card to her friend.\nⓒ They sent us a thank-you letter.\nⓓ My uncle bought a toy robot of me.","2개","ⓐ, ⓒ가 맞아요. ⓑ make는 for her friend, ⓓ buy는 for me로 고쳐야 해요.",["1개","2개","3개","4개"]],
+     ["a","엄마는 우리에게 뜨거운 코코아를 만들어 주셨다.","Mom made hot cocoa for us.","for가 있으니 3형식 순서예요: made + ~을(hot cocoa) + for + ~에게(us)."]]},
+ {h:"5형식, 사역동사와 지각동사",lv:3,
+  c:["make, keep, find, call + 목적어 + <b>형용사/명사</b> (부사는 안 돼요)","want, ask, tell, allow, expect, order + 목적어 + <b>to부정사</b>. '~하지 말라고'는 <b>not to</b>","사역동사 <b>make, have, let</b> + 목적어 + <b>동사원형</b>","<b>help</b> + 목적어 + 동사원형 또는 to부정사, 둘 다 돼요","지각동사 <b>see, watch, hear, feel, smell</b> + 목적어 + <b>동사원형 또는 -ing</b> (-ing는 하고 있는 순간을 강조)"],
+  ex:[["Hot soup keeps us <span class=mark>warm</span>.","뜨거운 수프는 우리를 따뜻하게 유지해 준다."],["Dad asked me <span class=mark>to feed</span> the cat.","아빠는 나에게 고양이 밥을 주라고 부탁하셨다."],["She let me <span class=mark>use</span> her tablet.","그녀는 내가 태블릿을 쓰게 해 주었다."],["I saw him <span class=mark>cross / crossing</span> the street.","나는 그가 길을 건너는 것을 보았다."]],
+  q:[["m","5형식 문장은?","The news made my parents proud.","my parents = proud라서 5형식이에요. me a paper plane은 '나에게 종이비행기를'이라 4형식, 나머지는 목적어가 하나인 3형식이에요.",["The news made my parents proud.","My brother made me a paper plane.","She made a big mistake.","He made some tea for his guests."]],
+     ["b","My coach told me ___ give up so easily. (~하지 말라고, 두 단어)","not to","tell + 목적어 + to부정사. 부정은 to 바로 앞에 not을 써요."],
+     ["m","빈칸 (A), (B), (C)에 알맞은 말은?\n\nThe teacher had us (A) the windows.\nI heard a dog (B) outside.\nMy parents allowed me (C) a part in the play.","clean - barking - to take","사역동사 have는 동사원형, 지각동사 hear는 동사원형이나 -ing, allow는 to부정사를 써요.",["clean - barking - to take","to clean - barking - take","clean - to bark - to take","cleaning - bark - take"]],
+     ["m","어법상 어색한 문장은?","The loud noise made the baby to cry.","make는 사역동사라서 made the baby cry가 맞아요. help는 to부정사도 쓸 수 있어요.",["The loud noise made the baby to cry.","Let me introduce my best friend.","She helped him to find his wallet.","We watched the sun rise over the sea."]],
+     ["a","우리는 그 소년이 눈사람을 만들고 있는 것을 보았다.","We saw the boy making a snowman.","지각동사 see + 목적어 + -ing: ~가 ~하고 있는 것을 보다."]]}]}
+];
+/* 이제 내지 않지만 아이의 기록에서 다시 볼 수 있어야 하는 주제 */
+const OLD=[
 {id:"g1",s:"g",no:1,name:"문장의 형식",p:[
  {h:"품사와 자리",lv:1,
   c:["<b>명사</b>: 주어, 목적어, 보어 자리에 와요","<b>형용사</b>: 명사를 꾸미거나 보어 자리에 와요","<b>부사</b>: 동사, 형용사, 문장을 꾸며요. 문장의 형식을 셀 때는 빼요","감각동사(look, sound, smell, taste, feel) 뒤에는 부사가 아니라 <b>형용사</b>"],
@@ -369,8 +402,6 @@ const TOPICS=[
      ["b","Mom told me ___ my room before dinner. (clean)","to clean","tell + 목적어 + to부정사."],
      ["a","그 선생님은 우리에게 재미있는 이야기를 들려주셨다.","The teacher told us a funny story.","tell + ~에게(us) + ~을(a funny story): 4형식이에요."]]}]}
 ];
-/* 이제 내지 않지만 아이의 기록에서 다시 볼 수 있어야 하는 주제 */
-const OLD=[];
 
 /* ---------- 종합 레벨 테스트 (40문항, 직접 만든 문제) ----------
    a: 영역(v 어휘, g 문법, r 대화·독해, w 영작), lv: 1 중1 복습 / 2 중2 / 3 중3, k: 확인하는 내용, p: 지문
@@ -1421,7 +1452,7 @@ function topicPage(tp,focus){
     <p class="sub">${tp.intro?esc(tp.intro):`개념을 읽고 스텝마다 ${tp.p[0].q.length}문제씩 풀어요. 쉬운 것부터 차례로 올라가요.`}</p></div>`;
   const wr=wrongOf(tp);
   if(wr.length)html+=`<section class="card review-card"><div class="num">${wr.length}</div><div class="txt"><h3>이 단원 오답</h3><p class="sub">처음 시도에 맞히면 목록에서 빠져요.</p></div><button class="btn flame" id="tp-again">다시 풀기</button></section>`;
-  if(tp.rel)html+=`<section class="part"><div class="part-top"><span class="part-no">한눈에 보기</span><h2>유의어 · 반의어 · 파생어</h2></div>
+  if(tp.rel)html+=`<section class="part"><div class="part-top"><span class="part-no">한눈에 보기</span><h2>${esc(tp.relT||"유의어 · 반의어 · 파생어")}</h2></div>
     <div class="relbox">${tp.rel.map(r=>`<div><b>${esc(r[0])}</b><span class="en">${esc(r[1])}</span></div>`).join("")}</div></section>`;
   if(tp.p.some(p=>p.w))html+=`<div class="wtools"><button class="btn ghost" data-hide="ko">한글 뜻 가리기</button><button class="btn ghost" data-hide="en">영영풀이 가리기</button></div>
     <p class="sub" style="margin-top:-4px">가린 상태에서 단어 카드를 누르면 뜻이 보여요.</p>`;
@@ -1671,7 +1702,7 @@ function parent(){
   let html=`<div class="lesson-top"><button class="x" id="close" aria-label="닫기">${ICON.x}</button><h2 style="font-size:22px">전체 문제와 정답</h2></div>
   <p class="sub">문제를 검수할 때 쓰세요. 고칠 문제가 있으면 주제, 스텝, 번호를 알려주시면 돼요.</p><div class="plist">`;
   for(const tp of TOPICS){
-    html+=`<section><h3>${topicLabel(tp)} · ${esc(tp.name)}</h3>${tp.p.map((p,pi)=>`<p style="font-weight:700;font-size:14px">스텝 ${pi+1} ${lvTag(p.lv)} ${esc(p.h)}</p><ol>${p.q.map(q=>`<li>${q[0]==="b"?`<span class="en">${esc(q[1])}</span> → <span class="a">${esc([].concat(q[2]).join(" / "))}</span>`:`${esc(q[1])} → <span class="a en">${esc(q[2])}</span>`}</li>`).join("")}</ol>`).join("")}</section>`;
+    html+=`<section><h3>${topicLabel(tp)} · ${esc(tp.name)}</h3>${tp.p.map((p,pi)=>`<p style="font-weight:700;font-size:14px">스텝 ${pi+1} ${lvTag(p.lv)} ${esc(p.h)}</p><div class="wrongs">${p.q.map((q,n)=>qCard(n+1,`${partKey(tp,pi)}.${n}`,null,true,{b:"빈칸",a:"배열",m:"고르기"}[q[0]])).join("")}</div>`).join("")}</section>`;
   }
   html+=`  <section><h3>종합 레벨 테스트</h3>${Object.values(PSG).map(p=>`<p class="en" style="font-size:14px">${esc(p)}</p>`).join("")}<ol>${PLACE.map(x=>`<li>${PLACE_AREAS[x.a]} · ${PLACE_LV[x.lv]} · ${esc(x.k)}: <span class="en" style="white-space:pre-line">${esc(x.q[1])}</span> → <span class="a en" style="white-space:pre-line">${esc([].concat(x.q[2]).join(" / "))}</span></li>`).join("")}</ol></section>
 </div>`;
