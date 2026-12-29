@@ -868,7 +868,7 @@ function planCard(){
 }
 function wirePlanCard(){
   const c=$("#plan-card"); if(!c)return;
-  wpWire(c,redrawHome);
+  wpWire(app,redrawHome);
   const o=$("#wp-open"); if(o)o.onclick=()=>{wpUndo=null;planPage(today())};
 }
 function redrawHome(){const y=scrollY;window.PARENT_MODE?report():home();window.scrollTo(0,y)}
@@ -949,13 +949,13 @@ function planEdit(i){
   }
   window.scrollTo(0,0);
 }
-/* 아이: 단어 줄에 스스로 시험 본 점수 적기 */
+/* 아이: 단어 줄에 클래스카드 점수 적기 */
 function planScore(i,back){
   const x=wpItems().find(v=>v.i===i); if(!x)return back();
   const k=S.wp.k[i], had=k&&k[3], prev=Object.values(S.wp.k).filter(a=>a[3]).sort((a,b)=>b[0]-a[0])[0];
   abar.hidden=true;
   app.innerHTML=`<div class="lesson-top"><button class="x" id="close" aria-label="뒤로">${ICON.back}</button><h1 style="font-size:26px">${esc(x.t)}</h1></div>
-  <section class="card"><h2>스스로 시험 본 점수</h2><p class="sub">뜻을 가리고 처음 말했을 때 맞힌 개수를 적어요.</p>
+  <section class="card"><h2>클래스카드 점수</h2><p class="sub">클래스카드 시험에서 맞힌 개수를 적어요.</p>
     <div class="score"><input class="field" id="ws-t" inputmode="numeric" maxlength="3" aria-label="전체 단어 수" value="${had?k[3]:prev?prev[3]:60}">개 중 <input class="field" id="ws-n" inputmode="numeric" maxlength="3" aria-label="맞힌 단어 수" value="${had?k[2]:""}">개</div>
     <button class="btn flame" id="ws-ok">저장하고 체크하기</button><p class="sub" id="ws-msg" role="status"></p></section>`;
   $("#close").onclick=back;
@@ -975,7 +975,10 @@ function studyCards(R){
     return T?`<div class="hw-item ${all?"done":""}">${inner}</div>`:`<button class="hw-item ${all?"done":""}" data-t="${t.id}">${inner}</button>`}).join("");
   const words=list("v"), have=new Set(TOPICS.filter(t=>t.s==="g").map(t=>t.no)), wait=GRAMMAR.map((g,i)=>[i+1,g]).filter(([n])=>!have.has(n));
   const vs=wpItems().filter(x=>x.c==="v"), vd=vs.filter(x=>wpDone(x.i)).length;
-  return `<section class="card"><h3>단어</h3>${words?`<div class="hw-items">${words}</div>`:`<p class="sub">단어 문제를 넣을 자리예요. 아직 넣은 문제가 없어요.</p>`}${vs.length?`<p class="sub">능률 VOCA 외우기: 계획표 ${vs.length}번 중 ${vd}번 했어요.</p>`:""}</section>
+  // 오늘 단어는 '계획'에 이미 있어서, 여기에는 최근에 한 단어 3개와 점수를 보여줘요
+  const t0=today(), wl=vs.filter(x=>wpDone(x.i)&&x.d<t0).slice(-3).reverse();
+  return `<section class="card"><div class="hw-top"><h3>단어</h3>${vs.length?`<span class="sub">${vs.length}번 중 ${vd}번 함</span>`:""}</div>
+    <p class="sub">클래스카드로 외우고, 했는지와 점수를 ${T?"아이가 ":""}적어요.</p>${wl.length?`<div class="hw-items">${wl.map(x=>wpRow(x,x.d===t0?"":dayName(x.d))).join("")}</div>`:""}${words?`<div class="hw-items">${words}</div>`:""}</section>
   <section class="card"><h3>문법</h3><div class="hw-items">${list("g")}</div>
     ${wait.length?`<details class="fold"><summary>준비 중인 단원 ${wait.length}개</summary><ul class="wait">${wait.map(([n,g])=>`<li><span>${n}. ${esc(g)}</span><span>준비 중</span></li>`).join("")}</ul></details>`:""}</section>`;
 }
@@ -986,6 +989,7 @@ function gradeCards(R){
     week+=`<div>${DAYS[dayObj(k).getDay()]}<div class="dot ${on?"on":""} ${i===0?"today":""}">${on?ICON.check:""}</div></div>`}
   const cls=(a,b)=>a/b>=.8?"good":a/b>=.5?"mid":"low", k=wp().k;
   const vs=wpItems().filter(x=>x.c==="v"&&wpDone(x.i)&&k[x.i][3]).reverse().slice(0,5);
+  const avg=vs.length?Math.round(vs.reduce((a,x)=>a+k[x.i][2]/k[x.i][3],0)/vs.length*100):0;
   const hist=(R.hist||[]).slice(-8).reverse().map(h=>{
     let what="오답 복습";
     if(h[1]==="t")what="레벨 테스트"; else if(h[1]==="p")what="종합 레벨 테스트";
@@ -995,7 +999,7 @@ function gradeCards(R){
   return `<section class="card"><h3>시험 성적</h3>${gs.length?gs.map(memoRow).join(""):`<p class="sub">아직 적은 시험 성적이 없어요.</p>`}${T?`<button class="btn ghost" data-mnew="g">시험 성적 적기</button>`:""}</section>
   ${placeReport(R)}
   <section class="card"><h3>공부 기록</h3><p class="sub">연속 ${st}일 · 모두 ${(R.days||[]).length}일 공부했어요.</p><div class="week">${week}</div>
-    ${vs.length?`<b>단어 점수</b><ul class="recent">${vs.map(x=>`<li><span class="rd">${dayName(x.d)}</span><span class="rw">${esc(x.t)}</span><span class="rs ${cls(k[x.i][2],k[x.i][3])}">${k[x.i][2]}/${k[x.i][3]}</span></li>`).join("")}</ul>`:""}
+    ${vs.length?`<p><b>단어 점수</b> 최근 ${vs.length}번 평균 <b class="rs ${cls(avg,100)}">${avg}점</b> <span class="sub">(100점 기준)</span></p>`:""}
     ${hist?`<details class="fold"><summary>최근에 푼 문제</summary><ul class="recent">${hist}</ul><p class="sub">처음에 맞힌 문제 수예요.</p></details>`:""}</section>`;
 }
 /* 메모와 시험 성적은 두 폰이 함께 봐요. 메모는 둘 다 쓰고, 시험 성적은 선생님만 적어요 */
@@ -1320,7 +1324,7 @@ function home(){
   window.scrollTo(0,0);
   // 아직 연결 전이면 연결 메시지를 붙여넣을 칸이 바로 보이게 열어 둬요
   if(!room())$("#settings").open=true;
-  if($("#go-review"))$("#go-review").onclick=startReview;
+  if($("#go-review"))$("#go-review").onclick=()=>startReview();
   $("#hw-add").onclick=()=>{try{const m=addHw($("#hw-in").value);home();toast(m)}catch(e){$("#hw-err").textContent="숙제를 읽지 못했어요. 카톡 메시지 전체를 복사했는지 확인해 주세요."}};
   app.querySelectorAll("[data-vo]").forEach(el=>el.onclick=()=>vocaPage(el.dataset.vo));
   app.querySelectorAll("[data-hw]").forEach(el=>el.onclick=()=>openHw(el.dataset.hw));
@@ -1338,6 +1342,8 @@ function topicPage(tp,focus){
     <div class="steps-mini" style="flex:1">${tp.p.map((_,i)=>`<i class="${S.done[partKey(tp,i)]?"on":""}"></i>`).join("")}</div></div>
     <div class="topic-head"><span class="tag">${topicLabel(tp)}</span><h1>${esc(tp.name)}</h1>
     <p class="sub">${tp.intro?esc(tp.intro):`개념을 읽고 스텝마다 ${tp.p[0].q.length}문제씩 풀어요. 쉬운 것부터 차례로 올라가요.`}</p></div>`;
+  const wr=wrongOf(tp);
+  if(wr.length)html+=`<section class="card review-card"><div class="num">${wr.length}</div><div class="txt"><h3>이 단원 오답</h3><p class="sub">처음 시도에 맞히면 목록에서 빠져요.</p></div><button class="btn flame" id="tp-again">다시 풀기</button></section>`;
   if(tp.rel)html+=`<section class="part"><div class="part-top"><span class="part-no">한눈에 보기</span><h2>유의어 · 반의어 · 파생어</h2></div>
     <div class="relbox">${tp.rel.map(r=>`<div><b>${esc(r[0])}</b><span class="en">${esc(r[1])}</span></div>`).join("")}</div></section>`;
   if(tp.p.some(p=>p.w))html+=`<div class="wtools"><button class="btn ghost" data-hide="ko">한글 뜻 가리기</button><button class="btn ghost" data-hide="en">영영풀이 가리기</button></div>
@@ -1353,11 +1359,12 @@ function topicPage(tp,focus){
   });
   app.innerHTML=html;
   $("#close").onclick=home;
+  if(wr.length)$("#tp-again").onclick=()=>startReview(wr);
   app.querySelectorAll("[data-pi]").forEach(b=>b.onclick=()=>startLesson(tp,+b.dataset.pi));
   app.querySelectorAll("[data-hide]").forEach(b=>b.onclick=()=>{const on=!b.classList.contains("on");b.classList.toggle("on",on);
     app.querySelectorAll(".wlist").forEach(l=>{l.classList.toggle("hide-"+b.dataset.hide,on);l.querySelectorAll(".wd").forEach(c=>c.classList.remove("show"))})});
   app.querySelectorAll(".wd").forEach(c=>c.onclick=()=>c.classList.toggle("show"));
-  const f=focus!=null?focus:(nextPi>0?nextPi:null);
+  const f=focus!=null?focus:(nextPi>0&&!wr.length?nextPi:null);
   if(f!=null&&document.getElementById("part"+f))document.getElementById("part"+f).scrollIntoView({block:"start"});
   else window.scrollTo(0,0);
 }
@@ -1370,10 +1377,12 @@ function startLesson(tp,pi){
   SS=newSession("lesson",p.q.map((q,i)=>({id:tp.id+"."+pi+"."+i,no:i+1,q,tag:tp.name+" · 스텝 "+(pi+1)+" "+p.h})),{tp,pi});
   next();
 }
-function startReview(){
-  const ids=shuffle(Object.keys(S.wrong).filter(id=>qById(id))).slice(0,10);
-  if(!ids.length){S.wrong={};save();home();return}
-  SS=newSession("review",ids.map((id,k)=>{const r=qById(id);return {id,no:k+1,q:r.q,p:r.p,tag:"오답 복습 · "+(r.k||r.t.name)}}));
+/* only를 주면 그 문제들만 다시 풀어요(단원별, 방금 틀린 문제). 없으면 전체 오답에서 10문제 */
+const wrongOf=tp=>Object.keys(S.wrong).filter(id=>id.startsWith(tp.id+".")&&qById(id));
+function startReview(only){
+  const pool=Object.keys(S.wrong).filter(id=>qById(id)&&(!only||only.includes(id))), ids=only?shuffle(pool):shuffle(pool).slice(0,10);
+  if(!ids.length)return home();
+  SS=newSession("review",ids.map((id,k)=>{const r=qById(id);return {id,no:k+1,q:r.q,p:r.p,tag:"오답 복습 · "+(r.k||r.t.name)}}),{only:!!only});
   next();
 }
 function leave(){if(SS&&SS.mode==="lesson")topicPage(SS.tp,SS.pi);else home()}
@@ -1562,15 +1571,17 @@ function finish(){
     SS.np=np;
   }else title="복습 완료!";
   S.hist=(S.hist||[]).concat([[Date.now(),SS.mode==="place"?"p":SS.mode==="lesson"?"l":"r",SS.mode==="lesson"?partKey(SS.tp,SS.pi):"",SS.firstTry,SS.total]]).slice(-200);
-  markHw(SS.mode==="lesson"?partKey(SS.tp,SS.pi):SS.mode==="place"?"place":"rv",SS.firstTry,SS.total);
+  if(!SS.only)markHw(SS.mode==="lesson"?partKey(SS.tp,SS.pi):SS.mode==="place"?"place":"rv",SS.firstTry,SS.total);
   save(); syncStudent();
-  const left=Object.keys(S.wrong).length;
+  const left=Object.keys(S.wrong).length, again=SS.log.filter(x=>!x.ok).map(x=>x.it.id).filter(id=>S.wrong[id]);
   app.innerHTML=`<section class="card result pop"><p class="big">${SS.firstTry}/${SS.total}</p><h2>${esc(title)}</h2>${extra}
     <div class="stats"><div class="stat"><b style="color:var(--flame)">${curStreak()}일</b><span>${extended?"연속 학습 +1":"연속 학습"}</span></div>
-    <div class="stat"><b style="color:var(--bad)">${left}</b><span>오답 노트에 남은 문제</span></div></div></section>
+    <div class="stat"><b style="color:var(--bad)">${left}</b><span>오답 노트에 남은 문제</span></div></div>
+    ${again.length?`<button class="btn flame" id="again" style="width:100%">틀린 문제 ${again.length}개 다시 풀기</button>`:""}</section>
     ${wrongList()}${backupBox("bk-res")}`;
   showBar(bar);
   $("#home").onclick=home;
+  if(again.length)$("#again").onclick=()=>startReview(again);
   wireBackup("bk-res");
   const ns=$("#nextstep"); if(ns){const tp=SS.tp,np=SS.np;ns.onclick=()=>topicPage(tp,np)}
   window.scrollTo(0,0);
