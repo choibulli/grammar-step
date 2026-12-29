@@ -326,6 +326,8 @@ img{max-width:100%}
 .memo div{flex:1;min-width:0}
 .memo p{white-space:pre-line;overflow-wrap:anywhere;font-size:15px}
 .memo b.pt{font-size:18px;color:var(--accent);white-space:nowrap}
+.w.ok{border-left-color:var(--good)}.w.ok .h{color:var(--good)}
+.opts{margin:0;padding-left:20px}.opts li{white-space:pre-line}
 </style></head><body>
 
 <div class="wrap" id="app"></div>
@@ -337,6 +339,7 @@ window.PARENT_MODE=true;
    새 단어·문법 문제는 TOPICS에 넣어요. 넣으면 홈의 '학습 내용', 숙제 내기, 전체 문제에 바로 나와요.
    {id, s, no, name, p:[스텝...]}  s: "g" 문법 / "v" 단어, no: 단원(문법은 GRAMMAR의 번호)
    id는 g1, w1처럼 짓고 한 번 쓴 id는 다시 쓰지 마세요(t1~t16, v7, r7, test는 지운 중1 단원의 id라 기록이 지워져요).
+   한 번 배포한 문제는 지우거나 순서를 바꾸지 말고, 바꿀 때는 주제를 통째로 OLD로 옮긴 뒤 새 id로 넣으세요. 아이가 푼 기록이 문제 id로 저장돼요.
    스텝 {h 제목, lv 1~3, c 개념, ex 예문, w 단어 카드, q 문제}
    b = 빈칸 채우기 [b, 문장(___ 포함), 정답(문자열 또는 배열), 해설]
    a = 문장 배열   [a, 우리말, 영어 정답 문장, 해설]
@@ -367,6 +370,8 @@ const TOPICS=[
      ["b","Mom told me ___ my room before dinner. (clean)","to clean","tell + 목적어 + to부정사."],
      ["a","그 선생님은 우리에게 재미있는 이야기를 들려주셨다.","The teacher told us a funny story.","tell + ~에게(us) + ~을(a funny story): 4형식이에요."]]}]}
 ];
+/* 이제 내지 않지만 아이의 기록에서 다시 볼 수 있어야 하는 주제 */
+const OLD=[];
 
 /* ---------- 종합 레벨 테스트 (40문항, 직접 만든 문제) ----------
    a: 영역(v 어휘, g 문법, r 대화·독해, w 영작), lv: 1 중1 복습 / 2 중2 / 3 중3, k: 확인하는 내용, p: 지문
@@ -483,7 +488,7 @@ function placeAnswer(mine,ok){
 
 /* ---------- 저장 ---------- */
 const KEY="grammar-step-v3";
-const fresh=()=>({placed:false,done:{},wrong:{},streak:0,last:null,days:[],hist:[],hw:[],vp:[],place:[],pt:null,wp:freshWp()});
+const fresh=()=>({placed:false,done:{},wrong:{},streak:0,last:null,days:[],hist:[],hw:[],vp:[],place:[],pt:null,wl:{},sl:[],wp:freshWp()});
 let S;
 function load(){
   // 지운 단원의 기록이 있으면 정리하기 전 모습을 이 폰에 한 번 남겨 둬요
@@ -492,11 +497,33 @@ function load(){
 /* 지운 중1 단원(1~8단원)과 그 레벨 테스트의 오답, 숙제, 진도는 빼요. 공부한 날과 점수 기록(days, hist)은 남겨요 */
 function prune(R){
   const gone=k=>/^(v7|r7|t\d+|test)(\.|$)/.test(k);
-  for(const o of [R.wrong,R.done])for(const k of Object.keys(o||{}))if(gone(k))delete o[k];
+  if(!R.wl||typeof R.wl!=="object"||Array.isArray(R.wl))R.wl={};
+  for(const o of [R.wrong,R.done,R.wl])for(const k of Object.keys(o||{}))if(gone(k))delete o[k];
   delete R.rec; delete R.allOpen;
   if(Array.isArray(R.hw))R.hw=R.hw.filter(h=>h&&Array.isArray(h.k)).map(h=>Object.assign(h,{k:h.k.filter(k=>!gone(k))})).filter(h=>h.k.length);
+  fillNote(R);
   R.wp=cleanWp(R.wp);
   return R;
+}
+/* 오답 노트: wrong은 복습해서 맞히면 빠지지만, wl은 지우지 않고 남겨요. wl[id]=[틀린 시각, 쓴 답, 틀린 횟수, 복습해서 맞힌 시각(0이면 아직)] */
+function noteWrong(id,mine){const o=S.wl[id];S.wl[id]=[Date.now(),String(mine||"").slice(0,120),(o?o[2]:0)+1,0]}
+/* 푼 문제 기록: 맞힌 문제까지 모두 남겨요. sl=[{d 시작 시각, m 종류(l 스텝, r 복습, p 종합), k 스텝 id, n 전체 문제 수, a:[맞힌 문제 id 또는 [틀린 문제 id, 쓴 답]]}]
+   한 문제 풀 때마다 저장해서 중간에 나가도 남아요 */
+function logSolved(it,mine,ok){
+  if(!SS.rec){SS.rec={d:Date.now(),m:SS.mode==="lesson"?"l":"r",k:SS.mode==="lesson"?partKey(SS.tp,SS.pi):"",n:SS.total,a:[]};S.sl.push(SS.rec)}
+  SS.rec.a.push(ok?it.id:[it.id,String(mine||"").slice(0,120)]);
+}
+/* 오답 노트가 생기기 전에 본 종합 테스트와 남아 있던 오답도 채워 넣어요 */
+function fillNote(R){
+  const wrong=R.wrong||{};
+  R.sl=(Array.isArray(R.sl)?R.sl:[]).filter(x=>x&&Number.isFinite(x.d)&&Array.isArray(x.a));
+  for(const p of Array.isArray(R.place)?R.place:[])if(p&&typeof p.r==="string"&&!R.sl.some(x=>x.d===p.d))
+    R.sl.push({d:p.d,m:"p",k:"",n:PLACE.length,a:PLACE.map((_,i)=>p.r[i]==="1"?"lt."+i:["lt."+i,String((Array.isArray(p.a)&&p.a[i])||"")])});
+  R.sl.sort((a,b)=>a.d-b.d);
+  for(const id of Object.keys(R.wl))if(!Array.isArray(R.wl[id])||!Number.isFinite(R.wl[id][0]))delete R.wl[id];
+  for(const p of Array.isArray(R.place)?R.place:[])if(p&&typeof p.r==="string")placeWrong(p.r).forEach(i=>{const id="lt."+i;
+    if(!R.wl[id])R.wl[id]=[+p.d||1,String((Array.isArray(p.a)&&p.a[i])||""),1,wrong[id]?0:+p.d||1]});
+  for(const id of Object.keys(wrong))if(!R.wl[id])R.wl[id]=[1,"",(wrong[id]||{}).n||1,0];
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 /* 자동 저장이 되는 환경인지 확인 */
@@ -504,9 +531,12 @@ const STORE_OK=(()=>{try{const k="__t";localStorage.setItem(k,"1");const ok=loca
 const hasProgress=()=>S.placed||Object.keys(S.done).length>0||S.days.length>0;
 
 /* ---------- 진도 코드 (백업과 복원) ---------- */
-function makeCode(){
-  const j=JSON.stringify(Object.assign({},S,{ex:Date.now()}));
-  return "GS1-"+btoa(unescape(encodeURIComponent(j)));
+function makeCode(max){
+  const o=Object.assign({},S,{ex:Date.now()}), enc=()=>"GS1-"+btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+  let c=enc();
+  // 온라인 칸은 20만 자까지라, 넘치면 오래된 풀이부터 빼고 보내요. 이 폰에는 모두 남아 있어요
+  while(max&&c.length>max&&o.sl.length){o.sl=o.sl.slice(Math.ceil(o.sl.length/10));c=enc()}
+  return c;
 }
 function readCode(code){
   const c=String(code).replace(/\s+/g,"");
@@ -576,7 +606,7 @@ const ICON={
  x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
  back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>'
 };
-const topicOf=id=>TOPICS.find(x=>x.id===id);
+const topicOf=id=>TOPICS.find(x=>x.id===id)||OLD.find(x=>x.id===id);
 const partKey=(tp,pi)=>tp.id+"."+pi;
 const partsDone=(tp,R)=>tp.p.filter((_,i)=>R.done&&R.done[partKey(tp,i)]).length;
 const topicLabel=t=>t.s==="g"?`문법 ${t.no}단원`:SUBJ[t.s];
@@ -983,6 +1013,45 @@ function studyCards(R){
   <section class="card"><h3>문법</h3><div class="hw-items">${list("g")}</div>
     ${wait.length?`<details class="fold"><summary>준비 중인 단원 ${wait.length}개</summary><ul class="wait">${wait.map(([n,g])=>`<li><span>${n}. ${esc(g)}</span><span>준비 중</span></li>`).join("")}</ul></details>`:""}</section>`;
 }
+/* 오답 노트: 복습을 마친 문제도 계속 볼 수 있어요. 노트에 옮겨 적기 좋게 보기, 쓴 답, 정답, 해설을 모두 보여줘요 */
+const noteIds=R=>Object.keys(R.wl).filter(id=>qById(id)).sort((a,b)=>R.wl[b][0]-R.wl[a][0]||a.localeCompare(b,"en",{numeric:true}));
+function noteCard(R){
+  const all=noteIds(R), left=all.filter(id=>R.wrong[id]).length, T=window.PARENT_MODE;
+  return all.length?`<section class="card"><div class="hw-top"><h3>오답 노트</h3><span class="sub">모두 ${all.length}문제 · 복습할 문제 ${left}개</span></div>
+    <div class="row">${left&&!T?`<button class="btn flame" id="go-review">오답 복습</button>`:""}<button class="btn ghost" id="go-note">틀린 문제 모두 보기</button></div></section>`:"";
+}
+/* 문제 한 개: 보기, 쓴 답, 정답, 해설까지. mine이 null이면 맞힌 문제 */
+function qCard(n,id,mine,ok,label){
+  const x=qById(id); if(!x)return `<div class="w"><p class="sub">${n}. 지금은 볼 수 없는 문제예요.</p></div>`;
+  const q=x.q, place=id.startsWith("lt."), no=place?`종합 ${+id.slice(3)+1}번`:`${esc(x.t.name)} 스텝 ${x.pi+1}`;
+  return `<div class="w ${ok?"ok":""}"><div class="h">${n}. ${no}<span>${label}</span></div>${x.k?`<p class="sub">${esc(x.k.replace("종합 · ",""))}</p>`:""}
+    ${x.p?`<details><summary>지문 보기</summary><p class="en">${esc(x.p)}</p></details>`:""}<p class="qq ${q[0]==="a"?"":"en"}">${esc(q[1])}</p>
+    ${q[4]?`<ul class="opts en">${q[4].map(o=>`<li>${esc(o)}</li>`).join("")}</ul>`:""}
+    ${mine===null?"":`<p>쓴 답: <span class="mine en">${mine?esc(mine):place?"모르겠어요":"기록 없음"}</span></p>`}<p>정답: <span class="right en">${esc([].concat(q[2]).join(" / "))}</span></p><p class="sub">${esc(q[3])}</p></div>`;
+}
+/* 푼 문제 기록: 날짜별 목록과, 누르면 그때 푼 문제 전부 */
+const solvedName=x=>{if(x.m==="p")return "종합 레벨 테스트";if(x.m==="r")return "오답 복습";const [tid,pi]=String(x.k).split("."), t=topicOf(tid);return t?`${t.name} · 스텝 ${+pi+1}`:"지난 단원"};
+const solvedOk=x=>x.a.filter(v=>typeof v==="string").length;
+function solvedPage(R,back,at){
+  const list=R.sl.slice().reverse(), x=at?R.sl.find(v=>v.d===at):null;
+  abar.hidden=true;
+  app.innerHTML=`<div class="lesson-top"><button class="x" id="close" aria-label="뒤로">${ICON.back}</button><h1 style="font-size:26px">${x?esc(solvedName(x)):"푼 문제 기록"}</h1></div>`+(x
+    ?`<p class="sub">${fmtDay(x.d)} · ${x.a.length<x.n?`${x.n}문제 중 ${x.a.length}문제를 풀고 `:""}${x.a.length}문제 중 ${solvedOk(x)}문제를 처음에 맞혔어요.</p><section class="wrongs">${x.a.map((v,i)=>typeof v==="string"?qCard(i+1,v,null,true,"맞음"):qCard(i+1,v[0],v[1],false,"틀림")).join("")}</section>`
+    :`<p class="sub">푼 문제는 맞힌 것까지 모두 남아요. 누르면 문제와 답을 다시 볼 수 있어요.</p><div class="hw-items">${list.map(v=>`<button class="hw-item" data-sl="${v.d}"><span class="nm"><b>${esc(solvedName(v))}</b><br><span class="sub">${fmtDay(v.d)}${v.a.length<v.n?" · 풀다가 멈춤":""}</span></span><span class="sc">${solvedOk(v)}/${v.a.length}</span></button>`).join("")||`<p class="sub">아직 푼 문제가 없어요.</p>`}</div>`);
+  $("#close").onclick=x?()=>solvedPage(R,back):back;
+  app.querySelectorAll("[data-sl]").forEach(b=>b.onclick=()=>solvedPage(R,back,+b.dataset.sl));
+  window.scrollTo(0,0);
+}
+function notePage(R,back,only){
+  const all=noteIds(R), list=only?all.filter(id=>R.wrong[id]):all;
+  abar.hidden=true;
+  app.innerHTML=`<div class="lesson-top"><button class="x" id="close" aria-label="뒤로">${ICON.back}</button><h1 style="font-size:26px">오답 노트</h1></div>
+  <p class="sub">복습해서 맞힌 문제도 사라지지 않고 여기에 남아요.</p>
+  <div class="wtools"><button class="btn ghost ${only?"":"on"}" id="nt-all">모두 ${all.length}개</button><button class="btn ghost ${only?"on":""}" id="nt-left">복습할 문제 ${all.filter(id=>R.wrong[id]).length}개</button></div>
+  <section class="wrongs">${list.map((id,n)=>qCard(n+1,id,R.wl[id][1],!R.wrong[id],R.wrong[id]?"복습할 문제":"복습 완료")).join("")||`<div class="allgood">복습할 문제가 없어요!</div>`}</section>`;
+  $("#close").onclick=back; $("#nt-all").onclick=()=>notePage(R,back,false); $("#nt-left").onclick=()=>notePage(R,back,true);
+  window.scrollTo(0,0);
+}
 /* 성적: 학교 시험(직접 적음), 종합 테스트, 단어 점수, 최근에 푼 문제 */
 function gradeCards(R){
   const T=window.PARENT_MODE, st=(R.last===today()||R.last===daysAgo(1))?R.streak:0; let week="";
@@ -1001,7 +1070,8 @@ function gradeCards(R){
   ${placeReport(R)}
   <section class="card"><h3>공부 기록</h3><p class="sub">연속 ${st}일 · 모두 ${(R.days||[]).length}일 공부했어요.</p><div class="week">${week}</div>
     ${vs.length?`<p><b>단어 점수</b> 최근 ${vs.length}번 평균 <b class="rs ${cls(avg,100)}">${avg}점</b> <span class="sub">(100점 기준)</span></p>`:""}
-    ${hist?`<details class="fold"><summary>최근에 푼 문제</summary><ul class="recent">${hist}</ul><p class="sub">처음에 맞힌 문제 수예요.</p></details>`:""}</section>`;
+    ${hist?`<details class="fold"><summary>최근에 푼 문제</summary><ul class="recent">${hist}</ul><p class="sub">처음에 맞힌 문제 수예요.</p></details>`:""}
+    <button class="btn ghost" id="go-solved">푼 문제 다시 보기</button></section>`;
 }
 /* 메모와 시험 성적은 두 폰이 함께 봐요. 메모는 둘 다 쓰고, 시험 성적은 선생님만 적어요 */
 const MEMO_MAX=60;
@@ -1176,6 +1246,11 @@ function syncStudent(){
 async function syncStudentOnce(){
   const rm=room(); if(!rm)return false;
   try{
+    // 앱을 새로 깔아 이 폰이 비어 있으면, 온라인에 있는 기록을 빈 기록으로 덮지 않고 되살려요
+    if(!S.hist.length&&!S.sl.length&&!S.days.length&&!Object.keys(S.done).length){
+      const v=await boxGet(rm,"rp"); let R=null; if(v)try{R=readCode(v)}catch(e){}
+      if(R&&(R.hist.length||R.sl.length||R.days.length)&&!S.sl.length){mergeWp(R.wp,S.wp);S=R;save();if($("#plan-card"))redrawHome()}
+    }
     const seen=parseList(getLS(SEEN_KEY)); let got=0, plan=false;
     for(const o of parseList(await boxGet(rm,"hw"))){
       if(o&&o.w){plan=mergeWp(S.wp,cleanWp(o.w))||plan;continue}
@@ -1190,7 +1265,7 @@ async function syncStudentOnce(){
     const typing=$("#hw-in")&&($("#hw-in").value||document.activeElement===$("#hw-in"));
     if(got&&$("#bk-home")&&!typing){home();toast("새 숙제가 도착했어요!")}
     else if(plan)planRefresh();
-    await boxPut(rm,"rp",makeCode());
+    await boxPut(rm,"rp",makeCode(190000));
     return true;
   }catch(e){return false}
 }
@@ -1308,14 +1383,14 @@ function installCard(){
 let homeDay="";
 function home(){
   abar.hidden=true; homeDay=today(); wpImport();
-  const st=curStreak(), wrongN=Object.keys(S.wrong).filter(id=>qById(id)).length;
+  const st=curStreak();
   app.innerHTML=`<header class="top"><div class="brand">레벨업</div>
     <span class="pill flame" aria-label="연속 학습 ${st}일">${ICON.flame}${st}</span></header>
   <div class="toast" id="toast" hidden role="status">진도를 불러왔어요!</div>
   ${STORE_OK?"":`<section class="card warn"><h2>자동 저장이 안 되는 화면이에요</h2><p class="sub">공부가 끝나면 맨 아래 '설정'의 '진도 코드 복사'로 기록을 보관해 주세요.</p></section>`}
   ${hasProgress()?"":`<section class="card"><h2>전에 공부한 기록이 있나요?</h2><p class="sub">복사해 둔 진도 코드가 있으면 불러와서 이어서 할 수 있어요.</p><button class="btn ghost" id="bk-top">진도 코드 불러오기</button></section>`}
   ${zone("계획",`<div id="plan-card">${planCard()}</div>`)}
-  ${zone("학습 내용",`${vocaCard()}${hwCards()}${wrongN?`<section class="card review-card"><div class="num">${wrongN}</div><div class="txt"><h3>오답 복습</h3><p class="sub">처음 시도에 맞히면 목록에서 빠져요.</p></div><button class="btn flame" id="go-review">복습</button></section>`:""}${studyCards(S)}`)}
+  ${zone("학습 내용",`${vocaCard()}${hwCards()}${noteCard(S)}${studyCards(S)}`)}
   ${zone("성적과 메모",gradeCards(S)+memoCard())}
   ${installCard()}
   <details class="fold settings" id="settings"><summary>설정 (숙제 받기, 진도 코드)</summary>
@@ -1325,6 +1400,8 @@ function home(){
   window.scrollTo(0,0);
   // 아직 연결 전이면 연결 메시지를 붙여넣을 칸이 바로 보이게 열어 둬요
   if(!room())$("#settings").open=true;
+  if($("#go-note"))$("#go-note").onclick=()=>notePage(S,home,false);
+  $("#go-solved").onclick=()=>solvedPage(S,home);
   if($("#go-review"))$("#go-review").onclick=()=>startReview();
   $("#hw-add").onclick=()=>{try{const m=addHw($("#hw-in").value);home();toast(m)}catch(e){$("#hw-err").textContent="숙제를 읽지 못했어요. 카톡 메시지 전체를 복사했는지 확인해 주세요."}};
   app.querySelectorAll("[data-vo]").forEach(el=>el.onclick=()=>vocaPage(el.dataset.vo));
@@ -1517,12 +1594,13 @@ function check(){
   }
   if(SS.mode==="place"){placeAnswer(mine,ok);return}
   const first=!SS.seen[it.id]; SS.seen[it.id]=true;
-  if(first)SS.log.push({it,ok,mine});
+  if(first){SS.log.push({it,ok,mine});logSolved(it,mine,ok)}
   if(ok){
     if(first)SS.firstTry++;
     SS.doneN++; SS.queue.shift();
-    if(SS.mode==="review"&&!SS.missed[it.id])delete S.wrong[it.id];
+    if(SS.mode==="review"&&!SS.missed[it.id]){delete S.wrong[it.id];if(S.wl[it.id])S.wl[it.id][3]=Date.now()}
   }else{
+    if(!SS.missed[it.id])noteWrong(it.id,mine);
     SS.missed[it.id]=true;
     S.wrong[it.id]={n:((S.wrong[it.id]||{}).n||0)+1};
     SS.queue.push(SS.queue.shift()); // 끝에서 다시 풀기
@@ -1554,11 +1632,11 @@ function wrongList(){
 function finish(){
   abar.hidden=true;
   const extended=markStudied();
-  let title,extra="",bar=`<button class="btn" id="home">홈으로</button>`;
+  const now=Date.now(); let title,extra="",bar=`<button class="btn" id="home">홈으로</button>`;
   if(SS.mode==="place"){
     const res=SS.log.map(x=>x.ok?"1":"0").join(""), st=placeStat(res);
-    S.place=(Array.isArray(S.place)?S.place:[]).concat([{d:Date.now(),ms:S.pt.ms,r:res,a:SS.log.map(x=>x.ok?"":String(x.mine||"").slice(0,120))}]).slice(-10); S.pt=null;
-    SS.log.filter(x=>!x.ok).forEach(x=>{S.wrong[x.it.id]={n:((S.wrong[x.it.id]||{}).n||0)+1}});
+    S.place=(Array.isArray(S.place)?S.place:[]).concat([{d:now,ms:S.pt.ms,r:res,a:SS.log.map(x=>x.ok?"":String(x.mine||"").slice(0,120))}]).slice(-10); S.pt=null; fillNote(S);
+    SS.log.filter(x=>!x.ok).forEach(x=>{noteWrong(x.it.id,x.mine);S.wrong[x.it.id]={n:((S.wrong[x.it.id]||{}).n||0)+1}});
     S.placed=true;
     title="추천 수준: "+st.name;
     extra=`<p class="sub">${st.tip}</p>${placeBars(st)}`;
@@ -1571,7 +1649,7 @@ function finish(){
              :`<div class="row"><button class="btn" id="home">${esc(tp.name)} 완료! 홈으로</button></div>`;
     SS.np=np;
   }else title="복습 완료!";
-  S.hist=(S.hist||[]).concat([[Date.now(),SS.mode==="place"?"p":SS.mode==="lesson"?"l":"r",SS.mode==="lesson"?partKey(SS.tp,SS.pi):"",SS.firstTry,SS.total]]).slice(-200);
+  S.hist=(S.hist||[]).concat([[SS.rec?SS.rec.d:now,SS.mode==="place"?"p":SS.mode==="lesson"?"l":"r",SS.mode==="lesson"?partKey(SS.tp,SS.pi):"",SS.firstTry,SS.total]]).slice(-1000);
   if(!SS.only)markHw(SS.mode==="lesson"?partKey(SS.tp,SS.pi):SS.mode==="place"?"place":"rv",SS.firstTry,SS.total);
   save(); syncStudent();
   const left=Object.keys(S.wrong).length, again=SS.log.filter(x=>!x.ok).map(x=>x.it.id).filter(id=>S.wrong[id]);
@@ -1606,13 +1684,13 @@ function parent(){
 function resetPage(){
   abar.hidden=true;
   app.innerHTML=`<div class="lesson-top"><button class="x" id="close" aria-label="닫기">${ICON.x}</button></div><div class="plist">
-  <section><h3>기록 초기화</h3><p style="font-size:14px">연속 학습일, 학습 진도, 점수, 오답 노트를 모두 지워요. 계획표와 메모는 남아요.</p>
-  <button class="btn ghost" id="reset1">기록 초기화</button><div class="confirm" id="conf" hidden><b>정말 모두 지울까요? 되돌릴 수 없어요.</b>
-  <div class="row"><button class="btn" id="reset2" style="background:var(--bad);color:#fff;box-shadow:none">모두 지우기</button><button class="btn ghost" id="reset0">취소</button></div></div></section></div>`;
+  <section><h3>기록 초기화</h3><p style="font-size:14px">연속 학습일, 스텝 진도, 숙제를 지워요. 푼 문제 기록, 오답 노트, 점수, 계획표, 메모는 남아요.</p>
+  <button class="btn ghost" id="reset1">기록 초기화</button><div class="confirm" id="conf" hidden><b>정말 지울까요? 되돌릴 수 없어요.</b>
+  <div class="row"><button class="btn" id="reset2" style="background:var(--bad);color:#fff;box-shadow:none">지우기</button><button class="btn ghost" id="reset0">취소</button></div></div></section></div>`;
   $("#close").onclick=home;
   $("#reset1").onclick=()=>$("#conf").hidden=false;
   $("#reset0").onclick=()=>$("#conf").hidden=true;
-  $("#reset2").onclick=()=>{const keep=S.wp;S=fresh();S.wp=keep;save();home()};
+  $("#reset2").onclick=()=>{const o=S;S=fresh();for(const k of ["wp","wrong","wl","sl","place","hist"])S[k]=o[k];save();home()};
   window.scrollTo(0,0);
 }
 
@@ -1627,14 +1705,14 @@ function hwReport(R){
 function report(){
   abar.hidden=true;
   const saved=getLS(PKEY); let R=null; if(saved)try{R=readCode(saved)}catch(e){}
-  const D0=R||fresh(), on=!!room(), wrongN=Object.keys(D0.wrong).filter(id=>qById(id)).length;
+  const D0=R||fresh(), on=!!room();
   app.innerHTML=`<header class="top"><h1 style="font-size:26px">레벨업 선생님</h1></header>
   <div class="toast" id="toast" hidden role="status"></div>
   ${installCard()}${on?"":linkCard()}
   <p class="sub">${R?`아이 기록: ${R.ex?fmtDay(R.ex)+"에 받음":"받음"}`:"아직 아이 기록을 받지 못했어요. 아이 폰과 연결하면 여기에 나타나요."}</p>
   ${zone("계획",`<div id="plan-card">${planCard()}</div>`)}
   ${zone("학습 내용",`<div class="row"><button class="btn flame" id="rp-hw">숙제 내기</button><button class="btn flame" id="rp-vo">매일 단어 숙제</button></div>
-    ${hwReport(D0)}${vocaReport(D0)}${studyCards(D0)}${wrongN?`<p class="sub">아이의 오답 노트에 ${wrongN}문제가 남아 있어요. 숙제 내기에서 '오답 복습'을 보낼 수 있어요.</p>`:""}
+    ${hwReport(D0)}${vocaReport(D0)}${noteCard(D0)}${studyCards(D0)}
     <button class="btn ghost" id="rp-all">전체 문제와 정답</button>`)}
   ${zone("성적과 메모",gradeCards(D0)+memoCard())}
   <details class="fold settings"><summary>설정 (아이 폰 연결, 리포트 코드)</summary>${on?linkCard():""}
@@ -1642,6 +1720,8 @@ function report(){
     <textarea class="field" id="rp-in" rows="3" placeholder="GS1-로 시작하는 코드" aria-label="리포트 코드"></textarea>
     <button class="btn" id="rp-go">리포트 보기</button><p class="msg" id="rp-msg" hidden style="color:var(--bad);font-weight:700;font-size:14px"></p></section></details>`;
   $("#rp-hw").onclick=()=>assign(report); $("#rp-vo").onclick=()=>vocaSetup(report); $("#rp-all").onclick=parent;
+  if($("#go-note"))$("#go-note").onclick=()=>notePage(D0,report,false);
+  $("#go-solved").onclick=()=>solvedPage(D0,report);
   wireInstall(); wireLink(); wirePlanCard(); wireMemo();
   $("#rp-go").onclick=()=>{
     const m=$("#rp-in").value.match(/GS1-[A-Za-z0-9+\/=\s]+/);
