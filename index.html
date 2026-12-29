@@ -274,537 +274,106 @@ img{max-width:100%}
 .pick h3{font-size:16px;margin-top:8px}
 .pick label{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px}
 .pick input{width:20px;height:20px;flex:none;accent-color:var(--accent)}
+/* 방학 계획표 */
+:root{--pv:#FFE27A;--pr:#BDEAF2;--pg:#FFCFC2;--px:#DDE3E8}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--pv:#5E4C0C;--pr:#0F5163;--pg:#6E3022;--px:#33424F}}
+:root[data-theme="dark"]{--pv:#5E4C0C;--pr:#0F5163;--pg:#6E3022;--px:#33424F}
+#plan-card:empty{display:none}
+.wp-c,.wp-m{background:var(--px);color:var(--ink);font-style:normal}
+.wp-c.v,.wp-m.v{background:var(--pv)}.wp-c.r,.wp-m.r{background:var(--pr)}.wp-c.g,.wp-m.g{background:var(--pg)}
+.wp-c{display:inline-block;font-size:12px;font-weight:700;padding:1px 7px;border-radius:6px;margin-right:6px}
+.wp-row{display:flex;align-items:center;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding-right:8px}
+.wp-ck{flex:1;min-width:0;display:flex;align-items:center;gap:10px;min-height:52px;padding:10px 4px 10px 12px;background:none;border:0;border-radius:14px;text-align:left;font-size:15px}
+.wp-ck .mk{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid var(--lock);background:var(--card);display:grid;place-items:center;color:#fff}
+.wp-ck .mk svg{width:16px;height:16px}
+.wp-row.done .mk{background:var(--good);border-color:var(--good)}
+.wp-ck .nm{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;word-break:keep-all;overflow-wrap:anywhere}
+.wp-ck .sub{font-size:13px;line-height:1.4}
+.wp-late{font-size:12px;font-weight:700;color:var(--bad)}
+.wp-row.done .wp-t b,.wp-row.done .sub{text-decoration:line-through;color:var(--muted)}
+.wp-row.done .wp-late{color:var(--muted)}
+.wp-b{flex:none;min-height:44px;min-width:48px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:14px;font-weight:700;color:var(--accent)}
+.wp-sc{font-size:13px;font-weight:700;color:var(--good)}
+.wp-undo{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--good-soft);border-radius:12px;padding:6px 6px 6px 12px;font-size:14px;font-weight:700}
+#wp-state:empty{display:none}
+.wp-nav{display:flex;align-items:center;justify-content:space-between}
+.wp-nav .x{min-width:44px;min-height:44px}.wp-nav .x:disabled{opacity:.25}.wp-next svg{transform:scaleX(-1)}
+.wp-cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;margin-inline:-10px}
+.wp-w{text-align:center;font-size:12px;font-weight:700;color:var(--muted)}
+.wp-d{display:flex;flex-direction:column;gap:2px;min-height:86px;padding:3px 2px;border:1px solid var(--line);border-radius:8px;background:none;text-align:left}
+.wp-d>b{font-size:13px;line-height:1.4;padding-inline:3px;align-self:flex-start;border-radius:99px}
+.wp-w.red,.wp-d.red>b{color:var(--bad)}
+.wp-d.out{opacity:.45}
+.wp-d.now>b{background:var(--flame);color:#fff}
+.wp-d[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.wp-m{display:block;flex:none;height:18px;font-size:12px;font-weight:700;line-height:18px;text-align:center;letter-spacing:-.04em;border-radius:4px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.wp-m.done{text-decoration:line-through;text-decoration-thickness:2px;opacity:.5}
+.wp-sum{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;font-variant-numeric:tabular-nums}
+
+/* 홈의 세 칸: 계획, 학습 내용, 성적과 메모 */
+.zone{display:flex;flex-direction:column;gap:12px;padding-top:6px}
+.zone-h{font-size:24px;color:var(--accent);display:flex;align-items:center;gap:10px}
+.zone-h::after{content:"";flex:1;border-top:2px dashed var(--line)}
+.card h3{font-size:18px}
+.wait{display:flex;flex-direction:column;margin:0;padding:0;list-style:none}
+.wait li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}
+.fold summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;font-size:15px;color:var(--accent)}
+.fold summary::after{content:"";width:8px;height:8px;margin-left:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-3px)}
+.fold[open] summary::after{transform:rotate(-135deg)}
+.settings{display:flex;flex-direction:column}
+.settings[open]>*+*{margin-top:12px}
+.memo{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 8px 10px 12px}
+.memo div{flex:1;min-width:0}
+.memo p{white-space:pre-line;overflow-wrap:anywhere;font-size:15px}
+.memo b.pt{font-size:18px;color:var(--accent);white-space:nowrap}
+.w.ok{border-left-color:var(--good)}.w.ok .h{color:var(--good)}
+.opts{margin:0;padding-left:20px}.opts li{white-space:pre-line}
 </style></head><body>
 
 <div class="wrap" id="app"></div>
 <div class="answerbar" id="abar" hidden><div class="in" id="abar-in"></div></div>
 
 <script>
-/* ---------- 콘텐츠 ----------
-   주제마다 4스텝: 기본 → 기본 → 중2 → 중3
+/* ---------- 학습 내용 ----------
+   새 단어·문법 문제는 TOPICS에 넣어요. 넣으면 홈의 '학습 내용', 숙제 내기, 전체 문제에 바로 나와요.
+   {id, s, no, name, p:[스텝...]}  s: "g" 문법 / "v" 단어, no: 단원(문법은 GRAMMAR의 번호)
+   id는 g1, w1처럼 짓고 한 번 쓴 id는 다시 쓰지 마세요(t1~t16, v7, r7, test는 지운 중1 단원의 id라 기록이 지워져요).
+   한 번 배포한 문제는 지우거나 순서를 바꾸지 말고, 바꿀 때는 주제를 통째로 OLD로 옮긴 뒤 새 id로 넣으세요. 아이가 푼 기록이 문제 id로 저장돼요.
+   스텝 {h 제목, lv 1~3, c 개념, ex 예문, w 단어 카드, q 문제}
    b = 빈칸 채우기 [b, 문장(___ 포함), 정답(문자열 또는 배열), 해설]
-   a = 문장 배열   [a, 우리말, 영어 정답 문장, 해설]                       */
-const UNITS=[
- {n:1,title:"About You and Me"},{n:2,title:"A Delicious World"},{n:3,title:"My Bright Future"},{n:4,title:"Be Safe Everywhere"},
- {n:5,title:"Enjoying Art"},{n:6,title:"Amazing Korea"}];
-
+   a = 문장 배열   [a, 우리말, 영어 정답 문장, 해설]
+   m = 고르기     [m, 질문, 정답, 해설, [보기]] */
+const SUBJ={v:"단어",g:"문법"};
+const GRAMMAR="문장의 형식,시제,부정사(1),부정사(2),동명사,분사,조동사,관계사,수동태와 능동태,가정법,비교구문,대명사와 수일치,형용사와 명사의 수량표현,접속사(1),접속사(2),부가의문문과 간접의문문".split(",");
 const TOPICS=[
-{id:"t1",u:1,name:"be동사",p:[
- {h:"형태와 과거형",lv:1,
-  c:["현재: <b>I am</b> / <b>He·She·It is</b> / <b>You·We·They are</b>","과거: am·is → <b>was</b>, are → <b>were</b>","주어가 <b>A and B</b>이면 복수 → are / were","줄임말: I'm, you're, she's, it's, they're"],
-  ex:[["My cat and I <span class=mark>are</span> good friends.","내 고양이와 나는 좋은 친구다."],["They <span class=mark>were</span> at the library yesterday.","그들은 어제 도서관에 있었다."]],
-  q:[["b","My parents ___ teachers at the same school.","are","My parents는 복수라서 are예요."],
-     ["b","I ___ sick yesterday, but I'm fine now.","was","yesterday는 과거, 주어 I → was예요."],
-     ["b","Where ___ you and your brother last night?","were","과거(last night)이고 주어 you and your brother는 복수 → were예요."],
-     ["a","그녀와 나는 같은 동아리에 있었다.","She and I were in the same club.","She and I는 복수, 과거라서 were예요."]]},
- {h:"부정문과 의문문",lv:1,
-  c:["부정문: be동사 뒤에 <b>not</b> → isn't, aren't, wasn't, weren't (am not은 줄이지 않아요)","의문문: <b>Be동사 + 주어 ~?</b> → Is she ~? / Were they ~?","대답: Yes, I <b>am</b>. / No, she <b>isn't</b>. (Yes 대답은 줄여 쓰지 않아요: Yes, I'm X)","의문사 의문문: <b>의문사 + be동사 + 주어</b> → Where is ~?"],
-  ex:[["Is your brother tall? — No, he <span class=mark>isn't</span>.","너의 형은 키가 크니? — 아니, 그렇지 않아."],["The store <span class=mark>wasn't</span> open.","그 가게는 열려 있지 않았다."]],
-  q:[["b","The museum ___ open yesterday. It was closed. (부정)",["wasn't","was not"],"과거 부정이라 wasn't(= was not)예요."],
-     ["b","A: Are you ready for the test? B: Yes, I ___.","am","Are you ~?에 대한 대답은 Yes, I am. 줄여 쓰지 않아요."],
-     ["b","A: Was the movie boring? B: No, it ___.",["wasn't","was not"],"Was ~?로 물으면 No, it wasn't.로 답해요."],
-     ["a","너의 친구들은 어제 학교에 있었니?","Were your friends at school yesterday?","과거 의문문: Were + 주어(복수) 순서예요."]]},
- {h:"수일치: 진짜 주어 찾기",lv:2,
-  c:["주어 뒤 꾸밈말(in my class, on the desk)은 빼고 <b>핵심 명사</b>에 맞춰요","<b>Each / Every + 단수명사</b> → 단수","<b>Each of / One of + 복수명사</b> → 단수","<b>The number of</b> ~ (~의 수) → 단수 · <b>A number of</b> ~ (많은 ~) → 복수"],
-  ex:[["One of my friends <span class=mark>is</span> from Japan.","내 친구들 중 한 명은 일본 출신이다."],["The number of students <span class=mark>is</span> increasing.","학생의 수가 늘고 있다."]],
-  q:[["b","The students in my class ___ really interested in K-pop dance.","are","주어는 class가 아니라 The students(복수) → are예요."],
-     ["b","One of the paintings in this room ___ very famous.","is","One of + 복수명사는 '그중 하나'라서 단수 → is예요."],
-     ["b","The number of tourists in Jeonju ___ growing every year.","is","The number of ~는 '~의 수'라서 단수 → is예요."],
-     ["a","우리 반 학생들 각자가 그 행사를 준비하고 있다.","Each of the students in my class is preparing for the event.","Each of + 복수명사는 단수 취급 → is예요."]]},
- {h:"There is/are · 상관접속사 · 부분 표현",lv:3,
-  c:["<b>There is + 단수</b>(셀 수 없는 명사) / <b>There are + 복수</b>","<b>Both A and B</b> → 복수","<b>Either A or B / Neither A nor B / Not only A but also B</b> → <b>B</b>에 일치","<b>A as well as B</b> → <b>A</b>에 일치","<b>Half of / Most of / Some of / 분수 + 명사</b> → 뒤 명사에 일치"],
-  ex:[["Not only my sister but also my parents <span class=mark>are</span> here.","언니뿐만 아니라 부모님도 여기 계신다."],["Most of the water <span class=mark>is</span> polluted.","그 물의 대부분이 오염되어 있다."]],
-  q:[["b","There ___ a lot of differences between my sister and me.","are","진짜 주어 a lot of differences가 복수 → are예요."],
-     ["b","Neither my brother nor I ___ good at cooking.","am","Neither A nor B는 B(I)에 맞춰 am이에요."],
-     ["b","My best friend, as well as her parents, ___ from Canada.","is","A as well as B는 A(My best friend)에 맞춰 is예요."],
-     ["a","그 케이크의 절반이 아직 탁자 위에 있다.","Half of the cake is still on the table.","Half of 뒤 the cake(단수)에 맞춰 is예요."]]}]},
-
-{id:"t2",u:1,name:"일반동사",p:[
- {h:"3인칭 단수 만들기",lv:1,
-  c:["주어가 3인칭 단수 + 현재 → 대부분 <b>+s</b>","-s, -sh, -ch, -x, -o → <b>+es</b> (washes, teaches, fixes, goes, does)","자음 + y → <b>y를 i로 + es</b> (study → studies, cry → cries)","모음 + y → <b>+s</b> (play → plays, buy → buys) · have → <b>has</b>"],
-  ex:[["He <span class=mark>fixes</span> old bikes.","그는 오래된 자전거를 고친다."],["She <span class=mark>plays</span> the flute.","그녀는 플루트를 연주한다."]],
-  q:[["b","My uncle ___ English to high school students. (teach)","teaches","-ch로 끝나면 -es → teaches예요."],
-     ["b","The baby ___ when she is hungry. (cry)","cries","자음 + y는 y를 i로 바꾸고 -es → cries예요."],
-     ["b","My brother always ___ computer games after school. (play)","plays","모음 + y는 그냥 -s → plays예요."],
-     ["a","그는 일주일에 두 번 엄마를 위해 설거지를 한다.","He washes the dishes for his mom twice a week.","-sh로 끝나는 wash → washes예요."]]},
- {h:"부정문과 의문문",lv:1,
-  c:["부정문: <b>don't / doesn't + 동사원형</b>","의문문: <b>Do / Does + 주어 + 동사원형 ~?</b>","대답: Yes, he <b>does</b>. / No, he <b>doesn't</b>.","주의: She doesn't <s>likes</s> → She doesn't <b>like</b>"],
-  ex:[["She <span class=mark>doesn't eat</span> meat.","그녀는 고기를 먹지 않는다."],["<span class=mark>Does</span> he live near here? — Yes, he does.","그는 이 근처에 사니? — 응, 그래."]],
-  q:[["b","Jiho doesn't ___ much free time these days. (have)","have","doesn't 뒤에는 동사원형 have예요."],
-     ["b","How often ___ your sister practice the violin?","does","your sister는 3인칭 단수 → does, 동사는 원형 practice예요."],
-     ["b","A: Does your dad cook dinner? B: No, he ___.",["doesn't","does not"],"Does ~?로 물으면 No, he doesn't.로 답해요."],
-     ["a","그는 주말마다 할머니 댁을 방문하지 않는다.","He doesn't visit his grandmother on weekends.","doesn't 뒤에는 원형 visit이에요."]]},
- {h:"주어 찾기와 빈도부사",lv:2,
-  c:["<b>Everyone / Everybody / Nobody / Each</b> → 단수 취급","주어가 길면 핵심 명사를 찾아요: The girl <i>who sits next to me</i> <b>goes</b> ~","빈도부사(always, usually, often, sometimes, never) 위치: <b>일반동사 앞</b>, <b>be동사·조동사 뒤</b>"],
-  ex:[["Everybody in my class <span class=mark>likes</span> the new teacher.","우리 반 모두가 새 선생님을 좋아한다."],["She is <span class=mark>always</span> kind. / She <span class=mark>always</span> helps me.","그녀는 항상 친절하다. / 그녀는 항상 나를 돕는다."]],
-  q:[["b","Everyone in my family ___ breakfast together on Sundays. (eat)","eats","Everyone은 단수 취급 → eats예요."],
-     ["b","The girl who sits next to me ___ to school by bike. (go)","goes","핵심 주어 The girl(단수) → goes예요."],
-     ["b","Nobody in our school ___ the answer. (know)","knows","Nobody는 단수 취급 → knows예요."],
-     ["a","그녀는 자기 전에 항상 일기를 쓴다.","She always writes in her diary before she goes to bed.","always는 일반동사 writes 앞에 와요."]]},
- {h:"현재시제의 여러 쓰임",lv:3,
-  c:["습관·반복: I <b>get up</b> at 7.","변하지 않는 사실: The sun <b>rises</b> in the east.","정해진 일정(미래 의미): The train <b>leaves</b> at 6 tomorrow.","<b>시간·조건 부사절</b>(when, if, before, after)에서는 미래 대신 <b>현재</b>: If it <b>rains</b> tomorrow, ~"],
-  ex:[["Water <span class=mark>boils</span> at 100°C.","물은 100°C에서 끓는다."],["If it <span class=mark>rains</span> tomorrow, we will stay home.","내일 비가 오면 우리는 집에 있을 것이다. (will rain X)"]],
-  q:[["b","Water ___ at 100°C. (boil)","boils","변하지 않는 사실은 현재시제 → boils예요."],
-     ["b","If it ___ tomorrow, we will cancel the picnic. (rain)","rains","조건 부사절에서는 미래 대신 현재 → rains예요."],
-     ["b","The next train ___ at 6:30 tomorrow morning. (leave)","leaves","정해진 일정은 현재시제로 미래를 나타내요."],
-     ["a","그가 집에 오면 나는 그에게 그 소식을 말할 것이다.","When he comes home, I will tell him the news.","시간 부사절 When 안에서는 현재 comes예요."]]}]},
-
-{id:"t3",u:2,name:"현재진행형",p:[
- {h:"형태와 -ing 만들기",lv:1,
-  c:["<b>be동사 + 동사-ing</b>: ~하고 있다","-e로 끝나면 e를 빼고 +ing (make → making)","단모음 + 단자음 → 자음 하나 더 (cut → cutting, run → running)","-ie → <b>-ying</b> (lie → lying, die → dying)"],
-  ex:[["The chef <span class=mark>is cutting</span> the carrots.","요리사가 당근을 썰고 있다."],["The dog <span class=mark>is lying</span> on the grass.","개가 잔디 위에 누워 있다."]],
-  q:[["b","The chef is ___ the onions into small pieces. (cut)","cutting","cut은 t를 하나 더 써서 cutting이에요."],
-     ["b","Look at those people! They ___ in line to buy bread. (wait)",["are waiting","'re waiting"],"They + are + waiting이에요."],
-     ["b","The cat is ___ on the sofa. (lie)","lying","-ie로 끝나면 ie를 y로 바꿔 lying이에요."],
-     ["a","그들은 지금 축제를 위해 전통 음식을 준비하고 있다.","They are preparing traditional food for the festival now.","prepare는 e를 빼고 preparing이에요."]]},
- {h:"부정문과 의문문",lv:1,
-  c:["부정문: <b>be동사 + not + -ing</b>","의문문: <b>Be동사 + 주어 + -ing ~?</b>","의문사 의문문: <b>What are you doing?</b>"],
-  ex:[["I'm <span class=mark>not watching</span> TV.","나는 TV를 보고 있지 않다."],["What <span class=mark>are</span> you <span class=mark>cooking</span>?","너는 무엇을 요리하고 있니?"]],
-  q:[["b","Why ___ you lying on the floor? (be)","are","you의 be동사 are + lying이에요."],
-     ["b","A: Is she making a cake? B: No, she ___. She's baking bread.",["isn't","is not"],"Is ~?로 물으면 No, she isn't.로 답해요."],
-     ["b","We ___ not watching TV now. We're studying.","are","We의 be동사 are + not + -ing예요."],
-     ["a","너는 왜 내 휴대전화를 사용하고 있니?","Why are you using my cell phone?","의문사 + be동사 + 주어 + -ing 순서예요."]]},
- {h:"진행형으로 쓰지 않는 동사",lv:2,
-  c:["상태를 나타내는 동사는 진행형 X: <b>know, like, love, want, need, believe, own, have(가지다)</b>","단, have가 '먹다, (시간을) 보내다'이면 진행형 가능: We're <b>having</b> lunch."],
-  ex:[["I <span class=mark>know</span> the answer. (am knowing X)","나는 그 답을 안다."],["We <span class=mark>are having</span> dinner now.","우리는 지금 저녁을 먹고 있다."]],
-  q:[["b","I ___ the answer to this question now. (know)","know","know는 상태동사라 진행형으로 쓰지 않아요."],
-     ["b","She ___ a new phone. She bought it yesterday. (have, 가지다)","has","'가지다'의 have는 진행형 X → has예요."],
-     ["b","Shh! My parents ___ dinner in the kitchen. (have, 먹다)",["are having","'re having"],"'먹다'의 have는 진행형 가능 → are having이에요."],
-     ["a","나는 지금 새 운동화가 필요하다.","I need new sneakers now.","need는 상태동사라 am needing으로 쓰지 않아요."]]},
- {h:"과거진행형과 미래 의미의 진행형",lv:3,
-  c:["과거진행형: <b>was / were + -ing</b> (그때 ~하고 있었다)","<b>when / while</b>과 자주 써요: <b>While</b> I was cooking, the phone rang.","가까운 미래의 확정된 계획: I'm <b>leaving</b> for Jeju tomorrow."],
-  ex:[["I <span class=mark>was sleeping</span> when you called.","네가 전화했을 때 나는 자고 있었다."],["We <span class=mark>are meeting</span> him tomorrow.","우리는 내일 그를 만날 예정이다."]],
-  q:[["b","I ___ a shower when you called me. (take)","was taking","전화한 그때 하고 있던 일 → was taking이에요."],
-     ["b","While we ___ dinner, the lights went out. (have)","were having","과거 그 순간 진행 중 → were having이에요."],
-     ["b","We ___ for Jeju tomorrow. The tickets are ready. (leave)",["are leaving","'re leaving"],"확정된 가까운 미래 계획은 현재진행형으로 써요."],
-     ["a","그 요리사는 손님들을 위해 특별한 수프를 만들고 있었다.","The cook was making a special soup for the guests.","과거진행형 was making이에요."]]}]},
-
-{id:"t4",u:2,name:"동명사",p:[
- {h:"동명사의 역할",lv:1,
-  c:["동사 + ing = <b>~하는 것</b> (명사 역할)","주어 자리: <b>Cooking</b> is fun. → 동명사 주어는 <b>단수</b> 취급","목적어 자리: I like <b>cooking</b>. · 보어 자리: My hobby is <b>cooking</b>."],
-  ex:[["<span class=mark>Eating</span> vegetables is good for you.","채소를 먹는 것은 몸에 좋다. (vegetables에 속지 말기)"],["My job is <span class=mark>teaching</span> kids.","내 일은 아이들을 가르치는 것이다."]],
-  q:[["b","Sharing meals with your family ___ good for your health. (be)","is","동명사 주어는 단수 취급 → is예요."],
-     ["b","My hobby is ___ cookies for my friends. (bake)","baking","보어 자리 동명사 → baking이에요."],
-     ["b","___ too much sugar is bad for your teeth. (eat)","eating","주어 자리 '먹는 것' → Eating이에요."],
-     ["a","다양한 나라의 음식을 맛보는 것은 나의 취미 중 하나이다.","Tasting food from different countries is one of my hobbies.","동명사 주어는 단수라 is예요."]]},
- {h:"동명사를 목적어로 쓰는 동사",lv:1,
-  c:["<b>enjoy, finish, mind, avoid, give up, keep, practice</b> + 동명사","stop + 동명사 = ~하던 것을 멈추다"],
-  ex:[["She enjoys <span class=mark>trying</span> new food.","그녀는 새로운 음식 먹어 보는 것을 즐긴다."],["Keep <span class=mark>stirring</span> the soup.","수프를 계속 저어라."]],
-  q:[["b","Would you mind ___ the window? (open)","opening","mind 뒤에는 동명사 → opening이에요."],
-     ["b","He gave up ___ fast food for his health. (eat)","eating","give up 뒤에는 동명사예요."],
-     ["b","Keep ___ the soup, or it will burn. (stir)","stirring","keep 뒤에는 동명사. stir는 r을 하나 더 → stirring이에요."],
-     ["a","그녀는 저녁 식사 후에 설거지하는 것을 끝냈다.","She finished washing the dishes after dinner.","finish 뒤에는 동명사예요."]]},
- {h:"전치사 뒤 동명사와 관용 표현",lv:2,
-  c:["<b>전치사 뒤에는 동명사</b>: Thank you <b>for</b> helping / be good <b>at</b> cooking / be interested <b>in</b> drawing","<b>look forward to + -ing</b> (to는 전치사!)","<b>be busy -ing</b> ~하느라 바쁘다 · <b>feel like -ing</b> ~하고 싶다 · <b>How about -ing?</b> ~하는 게 어때? · <b>go -ing</b> ~하러 가다"],
-  ex:[["I'm looking forward to <span class=mark>seeing</span> you.","너를 만나기를 고대하고 있어."],["How about <span class=mark>ordering</span> pizza?","피자를 주문하는 게 어때?"]],
-  q:[["b","Thank you for ___ me your recipe. (send)","sending","전치사 for 뒤에는 동명사예요."],
-     ["b","I'm looking forward to ___ the new restaurant. (visit)","visiting","look forward to의 to는 전치사 → visiting이에요."],
-     ["b","My mom is busy ___ dinner for the guests. (prepare)","preparing","be busy -ing = ~하느라 바쁘다예요."],
-     ["a","나는 오늘 밤에 외식하고 싶은 기분이다.","I feel like eating out tonight.","feel like + -ing = ~하고 싶다예요."]]},
- {h:"동명사 vs to부정사",lv:3,
-  c:["to부정사만 목적어로: <b>want, hope, plan, decide, promise, expect</b>","둘 다 가능(뜻 같음): <b>like, love, start, begin</b>","뜻이 달라지는 동사:<br><b>remember / forget + -ing</b> 과거에 한 일 ↔ <b>+ to</b> 앞으로 할 일<br><b>stop + -ing</b> ~하던 것을 멈추다 ↔ <b>stop + to</b> ~하기 위해 멈추다<br><b>try + -ing</b> 시험 삼아 해보다 ↔ <b>try + to</b> ~하려고 애쓰다"],
-  ex:[["I remember <span class=mark>meeting</span> her.","나는 그녀를 만났던 것을 기억한다."],["Remember <span class=mark>to lock</span> the door.","문 잠그는 것을 기억해라. (앞으로 할 일)"]],
-  q:[["b","Don't forget ___ the milk on your way home. (buy)","to buy","앞으로 할 일을 잊지 마라 → forget to buy예요."],
-     ["b","I remember ___ this restaurant when I was a child. (visit)","visiting","어렸을 때 한 일(과거) → remember visiting이에요."],
-     ["b","He stopped ___ junk food because it was bad for his health. (eat)","eating","먹던 것을 멈췄다 → stopped eating이에요."],
-     ["a","그는 물을 마시기 위해 멈췄다.","He stopped to drink some water.","~하기 위해 멈추다 → stop to + 동사원형이에요."]]}]},
-
-{id:"t5",u:3,name:"과거시제",p:[
- {h:"규칙 동사",lv:1,
-  c:["대부분 <b>+ed</b> · -e로 끝나면 <b>+d</b> (live → lived)","자음 + y → <b>y를 i로 + ed</b> (study → studied)","단모음 + 단자음 → 자음 하나 더 + ed (plan → planned, stop → stopped)","yesterday, ago, last ~, when I was young → 과거"],
-  ex:[["We <span class=mark>planned</span> a trip.","우리는 여행을 계획했다."],["She <span class=mark>studied</span> all night.","그녀는 밤새 공부했다."]],
-  q:[["b","When I was young, I ___ of becoming a pilot. (dream)",["dreamed","dreamt"],"When I was young은 과거 → dreamed예요."],
-     ["b","We ___ a trip to Gyeongju last spring. (plan)","planned","plan은 n을 하나 더 써서 planned예요."],
-     ["b","She ___ hard for the exam last night. (study)","studied","자음 + y → studied예요."],
-     ["a","그 버스는 우리 학교 앞에서 갑자기 멈췄다.","The bus suddenly stopped in front of our school.","stop은 p를 하나 더 써서 stopped예요."]]},
- {h:"불규칙 동사",lv:1,
-  c:["give → <b>gave</b>, buy → <b>bought</b>, teach → <b>taught</b>, think → <b>thought</b>, catch → <b>caught</b>","begin → <b>began</b>, leave → <b>left</b>, win → <b>won</b>, choose → <b>chose</b>","모양이 같은 것: put → put, cut → cut, read → read (발음은 [red])"],
-  ex:[["He <span class=mark>gave</span> a speech.","그는 연설을 했다."],["I <span class=mark>thought</span> about my future.","나는 나의 미래에 대해 생각했다."]],
-  q:[["b","She ___ a great speech about her future job two days ago. (give)","gave","give의 과거형은 gave예요."],
-     ["b","My dad ___ me a book about scientists last week. (buy)","bought","buy의 과거형은 bought예요."],
-     ["b","Our English teacher ___ us a new song yesterday. (teach)","taught","teach의 과거형은 taught예요."],
-     ["a","나는 작년에 처음으로 내 미래의 직업에 대해 진지하게 생각했다.","I thought seriously about my future job for the first time last year.","think의 과거형은 thought예요."]]},
- {h:"부정문과 의문문",lv:1,
-  c:["일반동사: <b>didn't + 동사원형</b> / <b>Did + 주어 + 동사원형 ~?</b>","be동사: <b>wasn't / weren't</b> / <b>Was / Were + 주어 ~?</b>","didn't 뒤에 과거형 X: He didn't <s>went</s> → He didn't <b>go</b>"],
-  ex:[["He <span class=mark>didn't go</span> to school.","그는 학교에 가지 않았다."],["<span class=mark>Did</span> you <span class=mark>win</span>?","너는 이겼니?"]],
-  q:[["b","He didn't ___ the bus this morning. (catch)","catch","didn't 뒤에는 원형 catch예요."],
-     ["b","___ you enjoy the concert last night?","did","일반동사 과거 의문문은 Did로 시작해요."],
-     ["b","They ___ at home yesterday. They were at the park. (be, 부정)",["weren't","were not"],"They의 be동사 과거 부정 → weren't예요."],
-     ["a","너는 어떻게 그 문제를 해결했니?","How did you solve the problem?","의문사 + did + 주어 + 동사원형이에요."]]},
- {h:"과거 vs 현재완료",lv:3,
-  c:["현재완료: <b>have / has + 과거분사(p.p.)</b> — 과거 일이 지금까지 이어지거나 영향을 줄 때","경험(ever, never, ~ times) · 계속(for, since) · 완료(just, already) · 결과","분명한 과거 시점(<b>yesterday, ago, last ~, when</b>)과는 현재완료 X → 과거시제"],
-  ex:[["I <span class=mark>have lived</span> here for five years.","나는 5년 동안 여기에 살아왔다. (지금도 삶)"],["I <span class=mark>lived</span> in Busan two years ago.","나는 2년 전에 부산에 살았다."]],
-  q:[["b","I ___ in Daejeon since 2020. (live)","have lived","since(~ 이후로 계속) → 현재완료 have lived예요."],
-     ["b","She ___ her homework an hour ago. (finish)","finished","an hour ago는 분명한 과거 시점 → 과거 finished예요."],
-     ["b","Have you ever ___ Korean food in another country? (try)","tried","현재완료 경험: Have you ever + p.p. → tried예요."],
-     ["a","나는 그 영화를 세 번 본 적이 있다.","I have seen the movie three times.","경험은 have + p.p.(seen)예요."]]}]},
-
-{id:"t6",u:3,name:"접속사",p:[
- {h:"and / but / or / so",lv:1,
-  c:["<b>and</b> 그리고 · <b>but</b> 그러나 · <b>or</b> 또는 · <b>so</b> 그래서","so 뒤에는 <b>결과</b>: It rained, <b>so</b> I stayed home."],
-  ex:[["I like math, <span class=mark>but</span> she likes art.","나는 수학을 좋아하지만 그녀는 미술을 좋아한다."],["I was hungry, <span class=mark>so</span> I ate ramyeon.","나는 배가 고파서 라면을 먹었다."]],
-  q:[["b","My phone's battery was dead, ___ I couldn't call my mom.","so","배터리가 나간 것(원인) → 전화 못 함(결과) → so예요."],
-     ["b","He practiced a lot, ___ he didn't win the contest.","but","연습했지만 이기지 못함 → 반대 내용 but이에요."],
-     ["b","Would you like tea ___ coffee?","or","둘 중 하나를 고를 때 or예요."],
-     ["a","날씨가 너무 더워서 우리는 집에 머물기로 했다.","It was too hot, so we decided to stay at home.","원인, so + 결과 순서예요."]]},
- {h:"시간 접속사",lv:1,
-  c:["<b>when</b> ~할 때 · <b>before</b> ~ 전에 · <b>after</b> ~ 후에 · <b>while</b> ~하는 동안","시간 접속사 뒤에서는 미래 대신 <b>현재</b>: When I <b>arrive</b>, I'll call you."],
-  ex:[["Brush your teeth <span class=mark>before</span> you go to bed.","자기 전에 이를 닦아라."],["<span class=mark>While</span> I was reading, he came in.","내가 책을 읽는 동안 그가 들어왔다."]],
-  q:[["b","Wash your hands ___ you eat. (~ 전에)","before","~ 전에 → before예요."],
-     ["b","I'll call you ___ I arrive at the station. (~할 때)","when","~할 때 → when, 뒤에는 현재 arrive예요."],
-     ["b","Don't use your phone ___ you are walking. (~하는 동안)","while","~하는 동안 → while이에요."],
-     ["a","나는 숙제를 끝낸 후에 축구를 했다.","I played soccer after I finished my homework.","~한 후에 → after + 주어 + 동사예요."]]},
- {h:"명령문 + and / or, if / unless",lv:2,
-  c:["<b>명령문, and</b> ~ : ~해라, 그러면 …","<b>명령문, or</b> ~ : ~해라, 그렇지 않으면 …","<b>if</b> 만약 ~라면 · <b>unless</b> = if ~ not (~하지 않으면)"],
-  ex:[["Leave now, <span class=mark>or</span> you'll be late.","지금 출발해, 그렇지 않으면 늦을 거야."],["<span class=mark>Unless</span> you hurry, you'll miss it.","서두르지 않으면 놓칠 거야."]],
-  q:[["b","Hurry up, ___ you will miss the school bus. (그렇지 않으면)","or","명령문, or ~ = 그렇지 않으면이에요."],
-     ["b","Study hard, ___ you will pass the exam. (그러면)","and","명령문, and ~ = 그러면이에요."],
-     ["b","___ you leave now, you will be late. (~하지 않으면)","unless","unless = if ~ not이에요."],
-     ["a","일찍 일어나라, 그러면 첫 기차를 탈 수 있을 것이다.","Get up early, and you will catch the first train.","명령문, and ~ = 그러면이에요."]]},
- {h:"상관접속사",lv:3,
-  c:["<b>both A and B</b> A와 B 둘 다","<b>either A or B</b> A 또는 B 중 하나","<b>neither A nor B</b> A도 B도 아닌","<b>not only A but also B</b> = <b>B as well as A</b> A뿐만 아니라 B도","A와 B는 같은 형태로 맞춰요 (명사-명사, 동명사-동명사)"],
-  ex:[["She speaks <span class=mark>not only</span> English <span class=mark>but also</span> French.","그녀는 영어뿐만 아니라 프랑스어도 한다."],["<span class=mark>Neither</span> Tom <span class=mark>nor</span> I was there.","Tom도 나도 거기 없었다."]],
-  q:[["b","You can choose either the red one ___ the blue one.","or","either A or B 짝이에요."],
-     ["b","She can speak not only English ___ also Chinese.","but","not only A but also B 짝이에요."],
-     ["b","___ my sister nor I like horror movies.","neither","nor와 짝은 neither예요."],
-     ["a","그는 노래와 춤 둘 다 잘한다.","He is good at both singing and dancing.","both A and B, 같은 동명사 형태로 맞춰요."]]}]},
-
-{id:"t7",u:4,name:"to부정사 (명사적 용법)",p:[
- {h:"목적어로 쓰는 to부정사",lv:1,
-  c:["<b>to + 동사원형</b> = ~하는 것, ~하기","<b>want, hope, plan, decide, promise, need, learn</b> + to부정사"],
-  ex:[["I want <span class=mark>to learn</span> first aid.","나는 응급처치를 배우고 싶다."],["We decided <span class=mark>to walk</span>.","우리는 걷기로 결정했다."]],
-  q:[["b","She decided ___ a helmet every time. (wear)","to wear","decide + to부정사예요."],
-     ["b","We need ___ the safety rules before the trip. (learn)","to learn","need + to부정사예요."],
-     ["b","I hope ___ you again soon. (see)","to see","hope + to부정사예요."],
-     ["a","그는 소방관이 되기를 원한다.","He wants to become a firefighter.","want + to + 동사원형이에요."]]},
- {h:"주어·보어 & 가주어 It",lv:1,
-  c:["주어 자리 to부정사는 보통 <b>It</b>으로 바꿔 써요: <b>It</b> is dangerous <b>to swim</b> here.","보어 자리: My dream is <b>to be</b> a nurse."],
-  ex:[["<span class=mark>It</span> is fun <span class=mark>to learn</span> languages.","언어를 배우는 것은 재미있다."],["My plan is <span class=mark>to exercise</span> every day.","내 계획은 매일 운동하는 것이다."]],
-  q:[["b","It is important ___ enough sleep every night. (get)","to get","It(가주어) ~ to get(진주어)이에요."],
-     ["b","Her goal is ___ a safety expert in the future. (become)","to become","보어 자리 to부정사예요."],
-     ["b","___ is dangerous to swim in this river.","it","진주어 to swim을 대신하는 가주어 It이에요."],
-     ["a","공공장소에서 안전 규칙을 따르는 것은 필수적이다.","It is necessary to follow safety rules in public places.","It ~ to부정사 구조예요."]]},
- {h:"의문사 + to부정사 · 부정",lv:2,
-  c:["<b>what to do</b> 무엇을 할지 · <b>how to use</b> 사용하는 방법 · <b>where to go</b> 어디로 갈지 · <b>when to start</b> 언제 시작할지","= 의문사 + 주어 + should + 동사원형","to부정사 부정: <b>not to</b> + 동사원형"],
-  ex:[["I don't know <span class=mark>what to do</span>.","나는 무엇을 해야 할지 모르겠다."],["He promised <span class=mark>not to be</span> late.","그는 늦지 않겠다고 약속했다."]],
-  q:[["b","I don't know what ___ for my friend's birthday. (buy)","to buy","what to buy = 무엇을 살지예요."],
-     ["b","Can you tell me how ___ this fire extinguisher? (use)","to use","how to use = 사용하는 방법이에요."],
-     ["b","He promised ___ late for class again. (not, be)","not to be","to부정사 부정은 not을 to 앞에 → not to be예요."],
-     ["a","나는 지진이 났을 때 무엇을 해야 할지 몰랐다.","I didn't know what to do during the earthquake.","what to do = 무엇을 해야 할지예요."]]},
- {h:"의미상 주어 · 목적어 + to부정사",lv:3,
-  c:["<b>It is + 형용사 + for 사람 + to ~</b>: It is hard <b>for me</b> to wake up early.","사람의 성격 형용사(kind, nice, wise, careless, rude)는 <b>of 사람</b>","<b>want / ask / tell / advise + 목적어 + to부정사</b>: Mom told <b>me to wear</b> a helmet."],
-  ex:[["It was kind <span class=mark>of you</span> to help me.","나를 도와주다니 너는 친절했다."],["She asked <span class=mark>me to close</span> the window.","그녀는 나에게 창문을 닫아 달라고 했다."]],
-  q:[["b","It is difficult ___ children to understand this rule.","for","일반 형용사 difficult → for + 사람이에요."],
-     ["b","It was careless ___ him to leave the door open.","of","성격 형용사 careless → of + 사람이에요."],
-     ["b","My mom told me ___ my seat belt. (wear)","to wear","tell + 목적어 + to부정사예요."],
-     ["a","선생님은 우리에게 복도에서 뛰지 말라고 말씀하셨다.","The teacher told us not to run in the hallway.","tell + 목적어 + not to + 동사원형이에요."]]}]},
-
-{id:"t8",u:4,name:"조동사",p:[
- {h:"can / may / will",lv:1,
-  c:["<b>can</b> ~할 수 있다(= be able to), ~해도 된다 · 과거 <b>could</b>","<b>may</b> ~해도 된다 / ~일지도 모른다","<b>will</b> ~할 것이다 (= be going to)","조동사 뒤에는 항상 <b>동사원형</b>"],
-  ex:[["She <span class=mark>could</span> read at four.","그녀는 네 살에 글을 읽을 수 있었다."],["It <span class=mark>may</span> snow tonight.","오늘 밤 눈이 올지도 모른다."]],
-  q:[["b","She ___ swim when she was five. (~할 수 있었다)","could","과거의 능력 → could예요."],
-     ["b","Take an umbrella. It ___ rain this afternoon. (~일지도 모른다)",["may","might"],"약한 추측 → may예요."],
-     ["b","He will be able ___ the bike next week. (fix)","to fix","be able to + 동사원형 = can이에요."],
-     ["a","제가 당신의 펜을 써도 될까요?","May I use your pen?","허락을 구할 때 May I ~?예요."]]},
- {h:"must / have to / should",lv:1,
-  c:["<b>must = have to</b> 반드시 ~해야 한다 (주어가 3인칭 단수면 has to)","<b>must not</b> ~하면 안 된다 (금지)","<b>don't have to</b> ~할 필요가 없다 (불필요)","<b>should</b> ~하는 게 좋다 (충고)"],
-  ex:[["You <span class=mark>must not</span> swim here.","여기서 수영하면 안 된다."],["You <span class=mark>don't have to</span> hurry.","서두를 필요는 없다."]],
-  q:[["b","Tomorrow is a holiday, so you don't ___ get up early.","have to","don't have to = ~할 필요가 없다예요."],
-     ["b","You ___ not use your phone while you are crossing the street. (금지)",["must","should"],"금지 → must not / should not이에요."],
-     ["b","She ___ to wear a uniform at her school. (have)","has","주어 She → has to예요."],
-     ["a","너는 수업 시간에 휴대전화를 사용해서는 안 된다.","You must not use your phone during class.","must not + 동사원형 = 금지예요."]]},
- {h:"had better · would like to · used to",lv:2,
-  c:["<b>had better + 동사원형</b> ~하는 편이 낫다 · 부정 <b>had better not</b>","<b>would like to</b> ~하고 싶다 (want to보다 공손)","<b>used to + 동사원형</b> ~하곤 했다, 예전에는 ~였다 (지금은 아님)"],
-  ex:[["You <span class=mark>had better</span> see a doctor.","너는 병원에 가 보는 게 좋겠다."],["I <span class=mark>used to</span> live in Seoul.","나는 예전에 서울에 살았다."]],
-  q:[["b","You ___ better take an umbrella. It looks like rain.","had","had better + 동사원형이에요."],
-     ["b","You had better ___ swim here. The water is deep. (부정)","not","had better의 부정은 had better not이에요."],
-     ["b","There ___ to be a big tree in front of my house. (예전에는 있었다)","used","used to be = 예전에는 ~였다예요."],
-     ["a","나는 어렸을 때 밤에 무서워하곤 했다.","I used to be scared at night when I was young.","used to + 동사원형 = ~하곤 했다예요."]]},
- {h:"추측의 조동사",lv:3,
-  c:["<b>must be</b> ~임이 틀림없다 (강한 확신)","<b>can't be</b> ~일 리가 없다","<b>may / might be</b> ~일지도 모른다","참고: 과거 추측은 <b>must have + p.p.</b> (~했음이 틀림없다)"],
-  ex:[["He <span class=mark>must be</span> hungry.","그는 배가 고픈 게 틀림없다."],["It <span class=mark>can't be</span> true.","그것은 사실일 리가 없다."]],
-  q:[["b","He ran ten kilometers. He ___ be tired. (~임이 틀림없다)","must","강한 확신의 추측 → must예요."],
-     ["b","That ___ be Minji. She's in Busan now. (~일 리가 없다)",["can't","cannot"],"부정적 확신 → can't be예요."],
-     ["b","I'm not sure, but she ___ be at the library. (~일지도 모른다)",["may","might"],"약한 추측 → may / might예요."],
-     ["a","그 이야기는 사실일 리가 없다.","The story can't be true.","~일 리가 없다 → can't be예요."]]}]},
-
-{id:"t9",u:5,name:"재귀대명사",p:[
- {h:"형태",lv:1,
-  c:["단수: <b>myself, yourself, himself, herself, itself</b>","복수: <b>ourselves, yourselves, themselves</b>","you가 한 명이면 yourself, 여러 명이면 yourselves"],
-  ex:[["We enjoyed <span class=mark>ourselves</span>.","우리는 즐거운 시간을 보냈다."],["Help <span class=mark>yourselves</span>, everyone.","모두 마음껏 드세요."]],
-  q:[["b","We felt proud of ___.","ourselves","We의 재귀대명사 → ourselves예요."],
-     ["b","The kids really enjoyed ___ at the art workshop.","themselves","The kids(복수) → themselves예요."],
-     ["b","Help ___ to some cookies, everyone!","yourselves","everyone(여러 명)에게 → yourselves예요."],
-     ["a","그 고양이는 거울 속 자기 자신을 보고 있다.","The cat is looking at itself in the mirror.","The cat(it) → itself예요."]]},
- {h:"재귀 용법 (생략 불가)",lv:1,
-  c:["주어와 목적어가 <b>같은 대상</b>이면 목적어 자리에 재귀대명사","He looked at <b>himself</b>. (자기 자신) ↔ He looked at <b>him</b>. (다른 남자)","이때는 빼면 문장이 안 돼요"],
-  ex:[["She drew <span class=mark>herself</span>.","그녀는 자기 자신을 그렸다."],["Don't hurt <span class=mark>yourself</span>.","다치지 않게 조심해."]],
-  q:[["b","The artist painted a portrait of ___ in front of a mirror. (그녀 자신)","herself","그녀가 자기 자신을 그렸으니 herself예요."],
-     ["b","My little brother can't dress ___ yet.","himself","동생이 스스로 옷을 입는 것 → himself예요."],
-     ["b","Tom looked at ___ in the window. (Tom 자신)","himself","주어 Tom과 같은 사람 → himself예요."],
-     ["a","그는 거울 속 자기 자신을 보며 미소 지었다.","He smiled at himself in the mirror.","주어와 같은 사람이니 himself예요."]]},
- {h:"강조 용법 (생략 가능)",lv:2,
-  c:["'직접, 스스로'를 강조: 강조할 말 바로 뒤나 문장 끝","I made it <b>myself</b>. = I <b>myself</b> made it.","빼도 문장이 성립해요 (재귀 용법과 구별)"],
-  ex:[["The museum <span class=mark>itself</span> is art.","박물관 그 자체가 예술이다."],["Did you cook this <span class=mark>yourself</span>?","이거 네가 직접 요리했니?"]],
-  q:[["b","The museum ___ is a work of art. (박물관 그 자체)","itself","강조 용법 → itself예요."],
-     ["b","Did you draw this picture ___? (너 스스로)","yourself","너 한 명이 직접 → yourself예요."],
-     ["b","The singer ___ wrote all of these songs. (그녀가 직접)","herself","주어 강조 → herself예요."],
-     ["a","나는 이 케이크를 직접 만들었다.","I made this cake myself.","강조 용법은 문장 끝에 올 수 있어요."]]},
- {h:"재귀대명사 관용 표현",lv:3,
-  c:["<b>by oneself</b> 혼자서 · <b>for oneself</b> 스스로(남의 도움 없이)","<b>enjoy oneself</b> 즐겁게 보내다 · <b>help oneself to</b> ~을 마음껏 먹다","<b>make oneself at home</b> 편히 쉬다 · <b>talk to oneself</b> 혼잣말하다 · <b>in itself</b> 그 자체로"],
-  ex:[["She lives <span class=mark>by herself</span>.","그녀는 혼자 산다."],["Make <span class=mark>yourself</span> at home.","편히 계세요."]],
-  q:[["b","Please make ___ at home. (너 한 명)","yourself","make oneself at home = 편히 쉬다예요."],
-     ["b","He often talks to ___ when he is nervous.","himself","talk to oneself = 혼잣말하다예요."],
-     ["b","The girl completed the sculpture by ___.","herself","by oneself = 혼자서예요."],
-     ["a","너희들 스스로 그 답을 찾아라.","Find the answer for yourselves.","for oneself = 스스로, 여러 명이라 yourselves예요."]]}]},
-
-{id:"t10",u:5,name:"to부정사 (부사적 용법)",p:[
- {h:"목적: ~하기 위해",lv:1,
-  c:["<b>to + 동사원형</b> = ~하기 위해","= <b>in order to</b> = <b>so as to</b>"],
-  ex:[["I went to the gallery <span class=mark>to see</span> his works.","나는 그의 작품을 보기 위해 미술관에 갔다."],["She saves money <span class=mark>in order to</span> travel.","그녀는 여행하기 위해 돈을 모은다."]],
-  q:[["b","Many people visit this gallery ___ the famous paintings. (see)","to see","'보기 위해' → 목적 to see예요."],
-     ["b","She studied art in Paris in order ___ a painter. (become)","to become","in order to + 동사원형이에요."],
-     ["b","I went closer ___ at the work more carefully. (look)","to look","'보기 위해' → to look이에요."],
-     ["a","나는 사진을 찍기 위해 카메라를 가져왔다.","I brought my camera to take pictures.","목적의 to take예요."]]},
- {h:"감정의 원인: ~해서",lv:1,
-  c:["감정 형용사 + to부정사: <b>happy, glad, sad, sorry, surprised, disappointed, excited</b>","I was surprised <b>to hear</b> the news. (소식을 듣고 놀랐다)"],
-  ex:[["He was sad <span class=mark>to lose</span> the game.","그는 경기에 져서 슬펐다."],["I'm glad <span class=mark>to meet</span> you.","만나서 반가워."]],
-  q:[["b","I was very disappointed ___ that the exhibition was over. (hear)","to hear","들어서 실망했다 → to hear예요."],
-     ["b","We were excited ___ the famous artist. (meet)","to meet","만나서 신났다 → to meet이에요."],
-     ["b","I'm sorry ___ you waiting. (keep)","to keep","기다리게 해서 미안하다 → to keep이에요."],
-     ["a","그녀는 미술 대회에서 우승해서 매우 기뻤다.","She was very happy to win the art contest.","감정 형용사 + to부정사예요."]]},
- {h:"판단의 근거 · 결과",lv:2,
-  c:["판단의 근거 (~하다니): He <b>must be</b> smart <b>to solve</b> it.","결과 (~해서 결국 …하다): She <b>grew up to be</b> a painter. / He <b>lived to be</b> 100."],
-  ex:[["She must be brave <span class=mark>to say</span> that.","그런 말을 하다니 그녀는 용감한 게 틀림없다."],["He grew up <span class=mark>to be</span> an actor.","그는 자라서 배우가 되었다."]],
-  q:[["b","He must be smart ___ such a difficult problem. (solve)","to solve","그런 문제를 풀다니 → 판단의 근거예요."],
-     ["b","The little girl grew up ___ a famous designer. (be)","to be","grew up to be = 자라서 ~이 되었다예요."],
-     ["b","My great-grandmother lived ___ 100 years old. (be)","to be","lived to be = ~살까지 살았다 (결과)예요."],
-     ["a","그런 말을 하다니 그는 어리석은 게 틀림없다.","He must be foolish to say such a thing.","must be + 형용사 + to부정사(근거)예요."]]},
- {h:"형용사 수식 · too ~ to · enough to",lv:3,
-  c:["형용사 + to부정사: easy <b>to read</b>, hard <b>to understand</b>","<b>too + 형용사 + to</b> 너무 ~해서 …할 수 없다 = so ~ that + 주어 + can't","<b>형용사 + enough to</b> ~할 만큼 충분히 … (enough는 형용사 뒤!)"],
-  ex:[["The box is <span class=mark>too heavy to</span> lift.","그 상자는 너무 무거워서 들 수 없다."],["He is <span class=mark>tall enough to</span> reach it.","그는 그것에 닿을 만큼 키가 크다."]],
-  q:[["b","This book is easy ___. (read)","to read","형용사 easy를 꾸미는 to read예요."],
-     ["b","The painting was ___ expensive to buy. (너무)","too","too + 형용사 + to = 너무 ~해서 …할 수 없다예요."],
-     ["b","She is old ___ to watch the movie alone. (충분히)","enough","형용사 + enough to예요."],
-     ["a","그 상자는 너무 무거워서 들 수 없었다.","The box was too heavy to lift.","too + 형용사 + to부정사예요."]]}]},
-
-{id:"t11",u:6,name:"감각동사 + 형용사",p:[
- {h:"감각동사 + 형용사",lv:1,
-  c:["<b>look</b> ~해 보이다 · <b>sound</b> ~하게 들리다 · <b>smell</b> ~한 냄새가 나다 · <b>taste</b> ~한 맛이 나다 · <b>feel</b> ~하게 느껴지다","뒤에는 <b>형용사</b> (부사 X): look happy (happily X)"],
-  ex:[["The soup tastes <span class=mark>salty</span>.","그 수프는 짠맛이 난다."],["You look <span class=mark>tired</span>.","너 피곤해 보여."]],
-  q:[["b","The traditional mask looks ___ at first. (scary / scarily)","scary","look 뒤에는 형용사 scary예요."],
-     ["b","This kimchi tastes a little ___. (sour / sourly)","sour","taste 뒤에는 형용사 sour예요."],
-     ["b","The silk felt very ___ on my skin. (soft / softly)","soft","feel 뒤에는 형용사 soft예요."],
-     ["a","이 떡은 맛있는 냄새가 나고 아주 달콤한 맛이 난다.","This rice cake smells delicious and tastes very sweet.","smell, taste 뒤 모두 형용사예요."]]},
- {h:"감각동사 + like + 명사",lv:1,
-  c:["뒤에 <b>명사</b>가 오면 <b>like</b>를 붙여요","look like ~처럼 보이다 · sound like ~처럼 들리다 · smell like ~ 같은 냄새가 나다 · taste like ~ 같은 맛이 나다"],
-  ex:[["That cloud looks <span class=mark>like</span> a whale.","저 구름은 고래처럼 보인다."],["It sounds <span class=mark>like</span> a good plan.","좋은 계획인 것 같다."]],
-  q:[["b","The roof of the hanok looks ___ a bird's wings.","like","뒤에 명사가 오니 look like예요."],
-     ["b","This candy tastes ___ strawberries.","like","명사 strawberries 앞이라 taste like예요."],
-     ["b","It smells ___ rain outside.","like","명사 rain 앞이라 smell like예요."],
-     ["a","그 탈은 화난 남자의 얼굴처럼 보인다.","The mask looks like an angry man's face.","명사 앞이라 looks like예요."]]},
- {h:"헷갈리는 형용사와 부사",lv:2,
-  c:["-ly로 끝나지만 <b>형용사</b>: friendly, lovely, lonely, lively","good(형용사) ↔ well(부사) → sounds <b>good</b> (well X)","형용사 앞에는 부사가 올 수 있어요: sounds <b>really</b> good"],
-  ex:[["She looks <span class=mark>friendly</span>.","그녀는 친절해 보인다."],["The plan sounds <span class=mark>really good</span>.","그 계획은 정말 좋게 들린다."]],
-  q:[["b","The new teacher looks ___. (friend의 형용사)","friendly","friendly는 -ly로 끝나는 형용사예요."],
-     ["b","Your idea sounds ___! Let's try it. (wonderful / wonderfully)","wonderful","sound 뒤 형용사 wonderful이에요."],
-     ["b","The soup smells ___. (good / well)","good","smell 뒤 형용사 good이에요."],
-     ["a","그 국악 공연은 정말 아름답게 들렸다.","The traditional music performance sounded really beautiful.","really(부사)가 형용사 beautiful을 꾸며요."]]},
- {h:"그 밖의 2형식 동사",lv:3,
-  c:["<b>become / get / turn / grow + 형용사</b> ~이 되다, ~해지다","<b>seem + 형용사</b> ~인 것 같다","<b>keep / stay / remain + 형용사</b> ~인 상태로 있다","<b>get + 비교급 and 비교급</b> 점점 더 ~해지다"],
-  ex:[["The sky turned <span class=mark>dark</span>.","하늘이 어두워졌다."],["Stay <span class=mark>calm</span>.","침착하게 있어라."]],
-  q:[["b","The leaves turn ___ in fall. (red / redly)","red","turn + 형용사 = ~해지다예요."],
-     ["b","Please stay ___ during the performance. (quiet / quietly)","quiet","stay + 형용사 = ~인 상태로 있다예요."],
-     ["b","He seems ___ today. (happy / happily)","happy","seem + 형용사예요."],
-     ["a","날씨가 점점 추워지고 있다.","The weather is getting colder and colder.","get + 비교급 and 비교급 = 점점 더 ~해지다예요."]]}]},
-
-{id:"t12",u:6,name:"because",p:[
- {h:"because + 주어 + 동사",lv:1,
-  c:["<b>because + 주어 + 동사</b>: ~ 때문에 (이유)","순서: 결과 + because + 이유 / Because + 이유, 결과","이유 앞엔 because, <b>결과 앞엔 so</b>"],
-  ex:[["I stayed home <span class=mark>because</span> I was sick.","나는 아파서 집에 있었다."],["I was sick, <span class=mark>so</span> I stayed home.","나는 아팠다, 그래서 집에 있었다."]],
-  q:[["b","Many tourists visit Jeonju ___ it is famous for bibimbap.","because","뒤에 이유(주어 + 동사) → because예요."],
-     ["b","I couldn't sleep ___ I drank too much coffee.","because","커피를 많이 마신 것이 이유예요."],
-     ["b","She was nervous, ___ she practiced her speech many times.","so","긴장(원인) → 연습(결과) → so예요."],
-     ["a","그는 그 축제가 재미있어서 다시 방문하고 싶어 한다.","He wants to visit the festival again because it was fun.","결과 + because + 이유 순서예요."]]},
- {h:"because of + 명사",lv:1,
-  c:["<b>because of + 명사(구)</b>: ~ 때문에","because of the rain (O) / because the rain (X) / because it rained (O)"],
-  ex:[["The game stopped <span class=mark>because of</span> the rain.","비 때문에 경기가 멈췄다."]],
-  q:[["b","We couldn't go hiking ___ the heavy rain.","because of","뒤에 명사구 → because of예요."],
-     ["b","___ the traffic jam, we arrived late.","because of","명사구 the traffic jam 앞 → Because of예요."],
-     ["b","The game was canceled because ___ the storm.","of","명사 앞이라 because of예요."],
-     ["a","그녀는 감기 때문에 학교에 가지 않았다.","She didn't go to school because of a cold.","명사 a cold 앞이라 because of예요."]]},
- {h:"since · as · so ~ that",lv:2,
-  c:["<b>since, as</b>도 '~ 때문에'라는 뜻으로 쓸 수 있어요","<b>so + 형용사/부사 + that ~</b>: 너무 ~해서 …하다","so ~ that + 주어 + can't = too ~ to (너무 ~해서 …할 수 없다)"],
-  ex:[["<span class=mark>Since</span> it was late, we took a taxi.","늦었기 때문에 우리는 택시를 탔다."],["It was <span class=mark>so</span> hot <span class=mark>that</span> we swam.","너무 더워서 우리는 수영했다."]],
-  q:[["b","___ it was a holiday, the palace was crowded. (~이기 때문에, s로 시작)",["since"],"since = because예요."],
-     ["b","The food was ___ spicy that I couldn't eat it.","so","so + 형용사 + that = 너무 ~해서 …하다예요."],
-     ["b","He ran so fast ___ nobody could catch him.","that","so ~ that 짝이에요."],
-     ["a","그 경치가 너무 아름다워서 우리는 사진을 많이 찍었다.","The view was so beautiful that we took many pictures.","so + 형용사 + that + 주어 + 동사예요."]]},
- {h:"Why · That's why · That's because",lv:3,
-  c:["Why ~? — <b>Because</b> ~","<b>That's why + 결과</b>: 그래서 ~하다 (앞 문장이 이유)","<b>That's because + 이유</b>: 그건 ~ 때문이다 (앞 문장이 결과)"],
-  ex:[["I missed the bus. <span class=mark>That's why</span> I was late.","버스를 놓쳤다. 그래서 늦었다."],["I was late. <span class=mark>That's because</span> I missed the bus.","늦었다. 그건 버스를 놓쳤기 때문이다."]],
-  q:[["b","I missed the bus. That's ___ I was late.","why","뒤에 결과(늦음)가 오니 That's why예요."],
-     ["b","I was late. That's ___ I missed the bus.","because","뒤에 이유(버스 놓침)가 오니 That's because예요."],
-     ["b","A: ___ do you like Korean food? B: Because it's healthy.","why","Because로 답하니 이유를 묻는 Why예요."],
-     ["a","그것이 내가 한복을 좋아하는 이유이다.","That's why I like hanbok.","That's why + 결과예요."]]}]}
+{id:"g1",s:"g",no:1,name:"문장의 형식",p:[
+ {h:"품사와 자리",lv:1,
+  c:["<b>명사</b>: 주어, 목적어, 보어 자리에 와요","<b>형용사</b>: 명사를 꾸미거나 보어 자리에 와요","<b>부사</b>: 동사, 형용사, 문장을 꾸며요. 문장의 형식을 셀 때는 빼요","감각동사(look, sound, smell, taste, feel) 뒤에는 부사가 아니라 <b>형용사</b>"],
+  ex:[["The <span class=mark>kind</span> girl smiled <span class=mark>brightly</span>.","그 친절한(형용사) 소녀는 밝게(부사) 웃었다."]],
+  q:[["m","She finished her homework quickly.\n\nquickly의 품사는?","부사","동사 finished를 꾸미는 말이라 부사예요.",["명사","동사","형용사","부사"]],
+     ["m","___ is important to everyone.","Health","주어 자리에는 명사가 와요. healthy는 형용사, healthily는 부사예요.",["Health","Healthy","Healthily","Healthier"]],
+     ["b","The puppy looks ___. (happy / happily)","happy","look + 형용사: ~해 보이다."],
+     ["a","그 버스는 매일 아침 늦게 도착한다.","The bus arrives late every morning.","주어 + 동사 뒤에 부사 late, 시간 표현 순서예요."]]},
+ {h:"1·2·3형식 구별",lv:1,
+  c:["<b>1형식</b>: 주어 + 동사 (뒤의 부사와 전치사구는 세지 않아요)","<b>2형식</b>: 주어 + 동사 + 보어 (주어 = 보어)","<b>3형식</b>: 주어 + 동사 + 목적어 (주어 ≠ 목적어)"],
+  ex:[["She became <span class=mark>a doctor</span>.","2형식: she = a doctor"],["She met <span class=mark>a doctor</span>.","3형식: she ≠ a doctor"]],
+  q:[["m","My brother sleeps in the living room.\n\n이 문장은 몇 형식인가요?","1형식","in the living room은 전치사구라서 빼면 주어 + 동사만 남아요.",["1형식","2형식","3형식","4형식"]],
+     ["m","Her voice sounded strange on the phone.\n\n이 문장은 몇 형식인가요?","2형식","strange가 her voice를 설명하는 보어예요.",["1형식","2형식","3형식","4형식"]],
+     ["m","2형식 문장은?","My uncle became a pilot.","my uncle = a pilot이라 2형식이에요. met a pilot은 3형식, flies at night는 1형식, bought me a ticket은 4형식이에요.",["My uncle became a pilot.","My uncle met a pilot.","My uncle flies at night.","My uncle bought me a ticket."]],
+     ["b","This soup tastes ___. (salt를 알맞은 형태로)","salty","taste 뒤에는 형용사 → salty."]]},
+ {h:"4·5형식 구별",lv:2,
+  c:["<b>4형식</b>: 주어 + 동사 + ~에게 + ~을 (give, send, show, buy, make)","3형식으로 바꿀 때 전치사: give, send, show, tell → <b>to</b> / buy, make, get → <b>for</b>","<b>5형식</b>: 주어 + 동사 + 목적어 + 목적보어 (목적어 = 목적보어)","want, ask, tell, allow + 목적어 + <b>to부정사</b>"],
+  ex:[["He made me <span class=mark>a cake</span>.","4형식: 나에게 케이크를"],["He made me <span class=mark>happy</span>.","5형식: me = happy"]],
+  q:[["m","The movie made me sad.\n\n이 문장은 몇 형식인가요?","5형식","me = sad이므로 sad는 목적보어예요.",["2형식","3형식","4형식","5형식"]],
+     ["b","My aunt made a warm scarf ___ me. (전치사)","for","make는 3형식으로 바꿀 때 for를 써요."],
+     ["b","Mom told me ___ my room before dinner. (clean)","to clean","tell + 목적어 + to부정사."],
+     ["a","그 선생님은 우리에게 재미있는 이야기를 들려주셨다.","The teacher told us a funny story.","tell + ~에게(us) + ~을(a funny story): 4형식이에요."]]}]}
 ];
-
-/* 레벨 테스트: 주제마다 1문항 (12문항) */
-const TEST=[
- {t:"t1",q:["b","The books on the shelf ___ my father's.","are","주어는 shelf가 아니라 The books(복수) → are"]},
- {t:"t2",q:["b","My grandmother ___ a walk every morning. (take)","takes","3인칭 단수 현재 → takes"]},
- {t:"t3",q:["b","Listen! Someone ___ at the door. (knock)","is knocking","지금 진행 중 → is knocking"]},
- {t:"t4",q:["b","I enjoy ___ new recipes on weekends. (try)","trying","enjoy + 동명사"]},
- {t:"t5",q:["b","We ___ a lot of pictures during the trip. (take)","took","take의 과거형 took"]},
- {t:"t6",q:["b","Turn off the light, ___ you can't sleep well. (그렇지 않으면)","or","명령문, or = 그렇지 않으면"]},
- {t:"t7",q:["b","It is not easy ___ a new language. (learn)","to learn","It(가주어) ~ to부정사(진주어)"]},
- {t:"t8",q:["b","You don't ___ to bring your lunch tomorrow. (~할 필요가 없다)","have","don't have to = ~할 필요가 없다"]},
- {t:"t9",q:["b","She introduced ___ to the class. (그녀 자신)","herself","주어와 목적어가 같은 사람 → herself"]},
- {t:"t10",q:["b","He went to the library ___ some books. (borrow)","to borrow","목적: ~하기 위해 → to borrow"]},
- {t:"t11",q:["b","Your plan sounds ___. (perfect / perfectly)","perfect","감각동사 + 형용사"]},
- {t:"t12",q:["b","The flight was delayed ___ the storm.","because of","명사구 앞 → because of"]}
-];
-
-/* ---------- 스텝 3·4 상향 문제 (길고 복합적인 문장, 함정 포함) ---------- */
-const HARD={
-t1:[[
-["b","The boys who are playing soccer on the playground ___ my classmates from last year.","are","관계사절은 수식어구예요. 진짜 주어는 The boys(복수) → are."],
-["b","Every one of the students in Mr. Kim's class ___ going to join the school festival this Friday.","is","Every one of ~ 는 one(단수)이 주어 → is."],
-["b","A: ___ your parents at home when the thief broke in last night? B: No, they weren't.","Were","your parents(복수) + 과거 → Were."],
-["a","내 친구들 중 한 명은 어제 학교에 결석했다.","One of my friends was absent from school yesterday.","One of ~ 는 단수 취급 + 과거 → was."]
-],[
-["b","Neither the teacher nor the students ___ aware that the test had been cancelled.","were","Neither A nor B는 B(the students, 복수)에 일치 + 과거 → were."],
-["b","There ___ still a lot of homework that I have to finish before the weekend.","is","homework는 셀 수 없는 명사 → There is."],
-["b","Not only the singer but also her fans ___ surprised by the sudden announcement.","were","Not only A but also B는 B(her fans, 복수)에 일치 + 과거 → were."],
-["a","수프도 샐러드도 너무 짜지 않았다.","Neither the soup nor the salad was too salty.","Neither A nor B는 B(the salad, 단수)에 일치 → was."]
-]],
-t2:[[
-["b","The girl who lives next door to my grandparents ___ to church every Sunday morning. (go)","goes","주어는 The girl(3인칭 단수). go → goes."],
-["b","My brother never ___ his homework before dinner, but he always finishes it before bed. (do)","does","never 뒤에서도 3인칭 단수 → does."],
-["b","A: How often ___ the buses to the airport run on weekends? B: Every thirty minutes.","do","the buses(복수) → do."],
-["a","그녀는 시험 전에 보통 늦게까지 깨어 있지 않는다.","She doesn't usually stay up late before an exam.","빈도부사 usually는 조동사 뒤, 일반동사 앞."]
-],[
-["b","The train for Busan ___ at 7:30 tomorrow morning, so we should hurry. (leave)","leaves","시간표처럼 확정된 미래는 현재시제 → leaves."],
-["b","Please call me as soon as you ___ at the station. (arrive)","arrive","시간 부사절에서는 미래 대신 현재시제 → arrive."],
-["b","Our teacher told us that light ___ faster than sound. (travel)","travels","불변의 진리는 항상 현재시제 → travels."],
-["a","그는 매일 아침 출근하기 전에 개를 산책시킨다.","He walks his dog every morning before he goes to work.","반복되는 습관 → 현재시제, 3인칭 단수 -s."]
-]],
-t3:[[
-["b","I ___ what you mean, but could you explain it once more? (understand)","understand","understand는 상태동사라 진행형으로 쓰지 않아요."],
-["b","This soup ___ delicious. Did you add some special spices? (taste)","tastes","감각을 나타내는 taste(~한 맛이 나다)는 상태동사 → tastes."],
-["b","My sister is ___ a new sweater now because she wants to wear it tomorrow. (knit)","knitting","단모음+단자음으로 끝나는 동사는 자음을 한 번 더 → knitting."],
-["a","나는 네가 무슨 말을 하고 있는지 모르겠다.","I don't know what you are talking about.","know는 상태동사(진행형 X), talk는 지금 하는 동작이라 진행형."]
-],[
-["b","My dad was reading a newspaper while my mom ___ a TV drama. (watch)","was watching","같은 시점에 진행 중이던 두 동작 → 과거진행형."],
-["b","I ___ to Jeju this weekend, so I can't join your birthday party. (fly)","am flying","이미 정해진 가까운 미래 → 현재진행형."],
-["b","When the earthquake struck, the students ___ their lunch in the cafeteria. (eat)","were eating","그 순간 진행 중이던 일 → 과거진행형."],
-["a","그가 전화했을 때 우리는 영화를 보고 있었다.","We were watching a movie when he called me.","진행 중이던 일(과거진행) + 그때 일어난 일(과거)."]
-]],
-t4:[[
-["b","She is really good at ___ difficult math problems in a very short time. (solve)","solving","전치사 at 뒤에는 동명사 → solving."],
-["b","I couldn't help ___ when I heard his funny story. (laugh)","laughing","can't help ~ing: ~하지 않을 수 없다."],
-["b","My little sister is busy ___ her science project for tomorrow's class. (prepare)","preparing","be busy ~ing: ~하느라 바쁘다."],
-["a","그 영화는 두 번 볼 가치가 있다.","The movie is worth watching twice.","be worth ~ing: ~할 가치가 있다."]
-],[
-["b","I'll never forget ___ the Eiffel Tower with my parents when I was ten. (visit)","visiting","forget + ~ing: (과거에) ~한 것을 잊다."],
-["b","Please remember ___ the lights before you leave the classroom. (turn off)","to turn off","remember + to부정사: (앞으로) ~할 것을 기억하다."],
-["b","He stopped ___ a text message because the teacher was looking at him. (send)","sending","stop + ~ing: ~하는 것을 멈추다."],
-["a","나는 그에게 내 비밀을 말한 것을 후회한다.","I regret telling him my secret.","regret + ~ing: (과거에) ~한 것을 후회하다."]
-]],
-t5:[[
-["b","___ your brother finish his report before the deadline last Friday?","Did","일반동사 과거 의문문 → Did + 주어 + 동사원형."],
-["b","Yesterday I ___ to bed early, but I couldn't fall asleep until midnight. (go)","went","go의 과거형은 went."],
-["b","She didn't ___ the phone because she was taking a shower. (hear)","hear","didn't 뒤에는 동사원형."],
-["a","너는 어제 왜 학교에 오지 않았니?","Why didn't you come to school yesterday?","의문사 + didn't + 주어 + 동사원형."]
-],[
-["b","I ___ my wallet on the bus yesterday, so I had to walk home. (lose)","lost","yesterday가 있으면 과거 → lost."],
-["b","She ___ in Daejeon for ten years, and she still lives there. (live)","has lived","현재까지 이어지는 일 → 현재완료."],
-["b","My brother ___ to Japan in 2019 and fell in love with ramen. (go)","went","in 2019처럼 과거 시점이 분명하면 과거시제."],
-["a","나는 이렇게 맛있는 케이크를 먹어 본 적이 없다.","I have never eaten such a delicious cake.","경험 → have never + 과거분사(eaten)."]
-]],
-t6:[[
-["b","Put on your jacket, ___ you will catch a cold in this freezing weather.","or","명령문, or ~: ~해라, 그렇지 않으면."],
-["b","You won't pass the exam ___ you study harder from now on.","unless","unless = if ~ not (~하지 않으면)."],
-["b","If it ___ tomorrow, we will have to cancel the school picnic. (rain)","rains","조건 부사절에서는 미래 대신 현재시제."],
-["a","서두르지 않으면 너는 첫 기차를 놓칠 것이다.","Unless you hurry, you will miss the first train.","unless 절은 긍정형 + 현재시제."]
-],[
-["b","Both the principal ___ the vice principal attended the graduation ceremony.","and","Both A and B: A와 B 둘 다."],
-["b","Neither my father ___ my mother likes spicy food.","nor","Neither A nor B: A도 B도 아닌."],
-["b","Not only the students but also the teacher ___ excited about the field trip. (be)","is","B(the teacher, 단수)에 동사 일치 → is."],
-["a","그는 영어뿐만 아니라 중국어도 유창하게 말한다.","He speaks not only English but also Chinese fluently.","not only A but also B."]
-]],
-t7:[[
-["b","I haven't decided yet ___ to invite to my birthday party.",["who","whom"],"의문사 + to부정사: 누구를 초대할지."],
-["b","My doctor told me ___ to eat too much sugar.","not","to부정사의 부정은 to 앞에 not → not to eat."],
-["b","Could you show me ___ to get to the nearest subway station?","how","how to ~: ~하는 방법."],
-["a","우리는 어디에서 만날지 아직 정하지 못했다.","We haven't decided where to meet yet.","where to ~: 어디서 ~할지."]
-],[
-["b","It is very kind ___ you to carry my heavy bag all the way home.","of","사람의 성격·태도(kind, careless 등) → of + 목적격."],
-["b","My mom wants me ___ the dishes after dinner every day. (wash)","to wash","want + 목적어 + to부정사."],
-["b","It is not easy ___ a foreigner to learn Korean in a few months.","for","그 밖의 형용사(easy, difficult 등) → for + 목적격."],
-["a","선생님은 우리에게 교실에서 뛰지 말라고 말씀하셨다.","The teacher told us not to run in the classroom.","tell + 목적어 + (not) to부정사."]
-]],
-t8:[[
-["b","You had better ___ the medicine now if you want to get better soon. (take)","take","had better + 동사원형."],
-["b","I used to ___ computer games every day, but now I prefer reading. (play)","play","used to + 동사원형: ~하곤 했다."],
-["b","___ you like to join us for dinner at the new Italian restaurant tonight?","Would","Would you like to ~?: ~하시겠어요?"],
-["a","너는 그 영화를 보지 않는 게 좋겠다. 너무 무섭거든.","You had better not watch that movie because it's too scary.","had better not + 동사원형."]
-],[
-["b","Jisu has been studying since morning. She ___ be exhausted. (~임이 틀림없다)","must","must be: ~임이 틀림없다."],
-["b","That ___ be Tom's brother. Tom doesn't have any brothers. (~일 리가 없다)",["can't","cannot"],"can't be: ~일 리가 없다."],
-["b","The lights are off. They ___ have gone out already. (~했음이 틀림없다)","must","must have + 과거분사: ~했음이 틀림없다."],
-["a","그는 지금 집에 있을지도 모른다.","He may be at home now.","may be: ~일지도 모른다."]
-]],
-t9:[[
-["b","I wanted to fix the broken bike ___, but I needed my father's help.","myself","직접 ~하다(강조 용법) → myself."],
-["b","The principal ___ came to the classroom to thank the volunteers. (교장 선생님 본인이)","herself","강조 용법: 주어 바로 뒤에 재귀대명사."],
-["b","Did you make this beautiful scarf ___ or did your grandmother help you?","yourself","you → yourself."],
-["a","나는 그 책을 직접 읽어 보고 싶다.","I want to read the book myself.","강조 용법은 생략해도 문장이 성립해요."]
-],[
-["b","Please help ___ to some cookies. They are fresh from the oven. (너희들)","yourselves","help yourself: 마음껏 드세요. 여러 명이면 yourselves."],
-["b","The little girl was sitting by ___ in the corner of the room. (혼자서)","herself","by oneself: 혼자서."],
-["b","He taught ___ how to play the guitar by watching videos.","himself","teach oneself: 독학하다."],
-["a","우리는 그 파티에서 정말 즐거운 시간을 보냈다.","We enjoyed ourselves a lot at the party.","enjoy oneself: 즐거운 시간을 보내다."]
-]],
-t10:[[
-["b","She must be very smart ___ solve such a difficult puzzle in five minutes.","to","판단의 근거: ~하다니."],
-["b","The boy grew up ___ become a famous scientist.","to","결과: 자라서 ~가 되다."],
-["b","I was so happy ___ hear that you won first prize in the contest.","to","감정의 원인: ~해서."],
-["a","그는 깨어나서 자신이 병원에 있다는 것을 알았다.","He woke up to find himself in a hospital.","결과: 깨어나 보니 ~."]
-],[
-["b","The soup was too hot ___ eat, so I waited for a few minutes.","to","too ~ to ...: 너무 ~해서 ...할 수 없다."],
-["b","He is strong enough ___ lift that heavy box by himself. (lift)","to","형용사 + enough to ~: ~할 만큼 충분히."],
-["b","This lake is ___ dangerous for children to swim in.","too","too + 형용사 + (for ~) to ...."],
-["a","그 상자는 너무 무거워서 내가 들 수 없었다.","The box was too heavy for me to lift.","too ~ for 의미상 주어 to ...."]
-]],
-t11:[[
-["b","The fresh bread smells ___ in the morning. (wonderful / wonderfully)","wonderful","감각동사 뒤에는 형용사."],
-["b","She spoke ___ to the baby so that he wouldn't wake up. (soft / softly)","softly","일반동사 spoke를 꾸미는 건 부사."],
-["b","You look ___ today. Did you sleep well last night? (tired / tiredly)","tired","look + 형용사."],
-["a","그 음악은 이상하게 들리지만 나는 마음에 든다.","The music sounds strange, but I like it.","sound + 형용사."]
-],[
-["b","The weather has turned ___ since last week. (cold / coldly)","cold","turn + 형용사: ~하게 변하다."],
-["b","The milk went ___ because I left it outside all day. (bad / badly)","bad","go bad: 상하다."],
-["b","The students kept ___ while the teacher was explaining. (quiet / quietly)","quiet","keep + 형용사: ~한 상태를 유지하다."],
-["a","그녀의 얼굴이 놀라움으로 빨개졌다.","Her face turned red with surprise.","turn + 형용사."]
-]],
-t12:[[
-["b","It was ___ cold that we decided to stay home and watch movies.","so","so + 형용사 + that ~: 너무 ~해서 ...하다."],
-["b","___ it was raining heavily, the soccer game was postponed.",["Since","As","Because"],"문장 앞의 이유절: Since / As / Because."],
-["b","She ran so fast ___ nobody could catch her.","that","so ~ that ...: 너무 ~해서 ...하다."],
-["a","그녀는 너무 피곤해서 일찍 잠자리에 들었다.","She was so tired that she went to bed early.","so + 형용사 + that절."]
-],[
-["b","A: Why were you late for school? B: ___ I missed the first bus.","Because","Why 질문에는 Because로 답해요."],
-["b","I forgot my umbrella. That's ___ I got wet on my way home.","why","That's why + 결과."],
-["b","The road was closed. That's ___ the heavy snow fell all night.","because","That's because + 원인."],
-["a","그래서 나는 항상 우산을 가지고 다닌다.","That's why I always carry an umbrella.","That's why + 결과."]
-]]
-};
-TOPICS.forEach(t=>{const h=HARD[t.id];if(h){t.p[2].q=h[0];t.p[3].q=h[1]}});
+/* 이제 내지 않지만 아이의 기록에서 다시 볼 수 있어야 하는 주제 */
+const OLD=[];
 
 /* ---------- 종합 레벨 테스트 (40문항, 직접 만든 문제) ----------
-   a: 영역(v 어휘, g 문법, r 대화·독해, w 영작), lv: 1 중1 복습 / 2 중2 / 3 중3, k: 확인하는 내용, t: 이어서 공부할 주제, p: 지문
+   a: 영역(v 어휘, g 문법, r 대화·독해, w 영작), lv: 1 중1 복습 / 2 중2 / 3 중3, k: 확인하는 내용, p: 지문
    선생님용 숙제 내기에서만 낼 수 있어요. 순서를 바꾸거나 문제를 끼워 넣으면 예전 결과(S.place의 r)와 어긋나니 문장만 고치세요. */
 const PLACE_AREAS={v:"어휘",g:"문법",r:"대화·독해",w:"영작"};
 const PLACE_LV={1:"중1 복습",2:"중2 수준",3:"중3 수준"};
@@ -826,13 +395,13 @@ const PLACE=[
  {a:"v",lv:3,k:"숙어의 뜻",q:["m","They had to put off the picnic until next Sunday because of the heavy rain.\n\nput off와 뜻이 가장 가까운 것은?","delay","put off는 '미루다'예요. 다음 일요일로 옮긴 것이지 취소(cancel)한 것이 아니에요.",["delay","cancel","prepare","enjoy"]]},
 
  {a:"g",lv:1,k:"수일치 (-thing)",q:["b","There ___ something wrong with my phone, so I can't call you now. (be동사의 현재형)","is","something은 단수 취급 → There is something ~."]},
- {a:"g",lv:1,k:"과거시제",t:"t5",q:["m","어법상 옳은 문장은?","She didn't bring her lunch today.","didn't + 동사원형이 맞아요. 나머지는 Did you go, He made, Did they enjoy로 고쳐야 해요.",["She didn't bring her lunch today.","Did you went to the market yesterday?","He maked a card for his mom.","Were they enjoy the concert last night?"]]},
- {a:"g",lv:1,k:"동명사",t:"t4",q:["b","My brother gave up ___ soda for his health. (drink)","drinking","give up + 동명사."]},
+ {a:"g",lv:1,k:"과거시제",q:["m","어법상 옳은 문장은?","She didn't bring her lunch today.","didn't + 동사원형이 맞아요. 나머지는 Did you go, He made, Did they enjoy로 고쳐야 해요.",["She didn't bring her lunch today.","Did you went to the market yesterday?","He maked a card for his mom.","Were they enjoy the concert last night?"]]},
+ {a:"g",lv:1,k:"동명사",q:["b","My brother gave up ___ soda for his health. (drink)","drinking","give up + 동명사."]},
  {a:"g",lv:1,k:"감탄문",q:["m","빈칸에 들어갈 말이 나머지와 다른 것은?","___ fast the cheetah runs!","명사 없이 부사 fast만 있으므로 How예요. 나머지는 뒤에 명사(boy, flowers, game)가 있어서 What이에요.",["___ fast the cheetah runs!","___ a brave boy he is!","___ lovely flowers these are!","___ an exciting game it was!"]]},
- {a:"g",lv:1,k:"감각동사 + 형용사",t:"t11",q:["m","어법상 어색한 문장은?","The soup smells deliciously.","감각동사 smell 뒤에는 형용사 → smells delicious.",["The soup smells deliciously.","This pillow feels soft.","Your idea sounds great.","He looked angry at first."]]},
+ {a:"g",lv:1,k:"감각동사 + 형용사",q:["m","어법상 어색한 문장은?","The soup smells deliciously.","감각동사 smell 뒤에는 형용사 → smells delicious.",["The soup smells deliciously.","This pillow feels soft.","Your idea sounds great.","He looked angry at first."]]},
  {a:"g",lv:2,k:"4형식 → 3형식",q:["b","Grandpa bought a new bike ___ me on my birthday. (전치사)","for","buy는 3형식으로 바꿀 때 for를 써요. give, send, show는 to예요."]},
  {a:"g",lv:2,k:"수일치 (개수)",q:["m","어법상 옳은 문장의 개수는?\n\nⓐ Is there anything fun to watch tonight?\nⓑ Everyone in my class like the new teacher.\nⓒ We decided to try something different.\nⓓ If someone call me, please take a message.\nⓔ He wants to meet famous someone.","2개","ⓐ, ⓒ가 맞아요. ⓑ Everyone은 단수 → likes, ⓓ someone도 단수 → calls, ⓔ someone famous. -one, -thing이 주어면 동사도 꼭 확인하세요.",["1개","2개","3개","4개","5개"]]},
- {a:"g",lv:2,k:"현재완료",t:"t5",q:["b","Have you ever ___ a horse? (ride)","ridden","경험을 묻는 현재완료: have + 과거분사. ride - rode - ridden."]},
+ {a:"g",lv:2,k:"현재완료",q:["b","Have you ever ___ a horse? (ride)","ridden","경험을 묻는 현재완료: have + 과거분사. ride - rode - ridden."]},
  {a:"g",lv:2,k:"수동태",q:["b","This bridge ___ in 1998. (build, 두 단어로)","was built","다리는 '지어지는' 대상이고 1998년은 과거 → was + 과거분사(built)."]},
  {a:"g",lv:2,k:"관계대명사",q:["m","The man ___ lives upstairs is a famous chef.","who","선행사가 사람(The man)이고 뒤에 동사(lives)가 바로 오므로 주격 who예요.",["who","which","whose","whom"]]},
  {a:"g",lv:2,k:"비교급",q:["b","This question is much ___ than the last one. (difficult, 두 단어로)","more difficult","긴 형용사의 비교급은 more + 형용사. much는 비교급을 강조해요."]},
@@ -852,13 +421,13 @@ const PLACE=[
  {a:"r",lv:3,k:"빈칸 추론",p:"multi",q:["m","빈칸에 들어갈 말로 가장 알맞은 것은?","focus on one thing at a time","두 가지를 번갈아 하면 느려지고 실수가 늘어난다고 했으므로 한 번에 하나에 집중하라는 말이 와요.",["focus on one thing at a time","study several subjects together","switch tasks more often","watch the news while you study"]]},
  {a:"r",lv:3,k:"요지",p:"multi",q:["m","글쓴이의 주장으로 가장 알맞은 것은?","Multitasking does not really save time.","However 뒤에 글쓴이의 진짜 생각이 나와요. 첫 문장은 반박하려고 꺼낸 다른 사람들의 생각이에요.",["Multitasking does not really save time.","Multitasking makes our brains stronger.","Phones are helpful when we do homework.","Difficult work needs more than one person."]]},
 
- {a:"w",lv:1,k:"to부정사 보어",t:"t7",q:["a","그녀의 꿈은 유명한 요리사가 되는 것이다.","Her dream is to become a famous chef.","be동사 + to부정사: ~하는 것이다."]},
+ {a:"w",lv:1,k:"to부정사 보어",q:["a","그녀의 꿈은 유명한 요리사가 되는 것이다.","Her dream is to become a famous chef.","be동사 + to부정사: ~하는 것이다."]},
  {a:"w",lv:2,k:"make + 목적어 + 형용사",q:["a","그 소식은 우리 모두를 행복하게 만들었다.","The news made all of us happy.","make + 목적어(all of us) + 형용사(happy)."]},
  {a:"w",lv:2,k:"-thing + to부정사",q:["a","나는 너에게 보여 줄 것이 있다.","I have something to show you.","something + to부정사: ~할 것."]},
  {a:"w",lv:2,k:"관계대명사",q:["a","이것은 내가 지난주에 산 책이다.","This is the book that I bought last week.","명사(the book) 뒤에 that + 주어 + 동사가 와서 꾸며요."]},
- {a:"w",lv:3,k:"to부정사의 부정",t:"t7",q:["a","엄마는 나에게 늦게까지 깨어 있지 말라고 말씀하셨다.","My mom told me not to stay up late.","tell + 목적어 + not to + 동사원형."]}
+ {a:"w",lv:3,k:"to부정사의 부정",q:["a","엄마는 나에게 늦게까지 깨어 있지 말라고 말씀하셨다.","My mom told me not to stay up late.","tell + 목적어 + not to + 동사원형."]}
 ];
-const placeQ=i=>{const x=PLACE[i];return {q:x.q,p:x.p?PSG[x.p]:null,k:PLACE_AREAS[x.a]+" · "+x.k,t:x.t?topicOf(x.t):null}};
+const placeQ=i=>{const x=PLACE[i];return {q:x.q,p:x.p?PSG[x.p]:null,k:PLACE_AREAS[x.a]+" · "+x.k}};
 /* 결과 r은 "1011..."처럼 문항별 맞음(1)/틀림(0) */
 function placeStat(r){
   const area={},lv={}; let ok=0;
@@ -881,9 +450,9 @@ function placeBars(st){
 function placeReport(R){
   const p=placeLast(R); if(!p||typeof p.r!=="string")return "";
   const st=placeStat(p.r), w=placeWrong(p.r);
-  return `<section class="card"><h2>종합 레벨 테스트</h2><p><b class="big2">${st.ok}/${PLACE.length}</b> <span class="sub">${fmtDay(p.d)} · ${Math.max(1,Math.round(p.ms/60000))}분</span></p>
-    <p><b>추천 수준: ${st.name}</b></p><p class="sub">${st.tip}</p>${placeBars(st)}
-    ${w.length?`<details class="pw"><summary>틀린 문제 ${w.length}개와 쓴 답 보기</summary>${w.map(i=>{const m=Array.isArray(p.a)?String(p.a[i]||""):"";
+  return `<section class="card"><h3>종합 레벨 테스트</h3><p><b class="big2">${st.ok}/${PLACE.length}</b> <span class="sub">${fmtDay(p.d)} · ${Math.max(1,Math.round(p.ms/60000))}분</span></p>
+    <p><b>추천 수준: ${st.name}</b></p><details class="fold"><summary>영역별 점수</summary>${placeBars(st)}</details>
+    ${w.length?`<details class="pw fold"><summary>틀린 문제 ${w.length}개와 쓴 답 보기</summary>${w.map(i=>{const m=Array.isArray(p.a)?String(p.a[i]||""):"";
       return `<p><b>${i+1}번 ${esc(PLACE[i].k)}</b><br><span class="en">${esc(PLACE[i].q[1])}</span><br>쓴 답: <span class="mine en">${esc(m||"모르겠어요")}</span><br>정답: <span class="right en">${esc([].concat(PLACE[i].q[2]).join(" / "))}</span></p>`}).join("")}</details>`:""}</section>`;
 }
 function placeIntro(){
@@ -902,7 +471,7 @@ function placeIntro(){
 }
 function startPlace(){
   if(!S.pt||!Array.isArray(S.pt.a))S.pt={a:[],ms:0};
-  const items=PLACE.map((x,i)=>{const r=placeQ(i);return {id:"lt."+i,no:i+1,q:r.q,p:r.p,t:x.t,tag:`${i+1}/${PLACE.length} · ${PLACE_AREAS[x.a]}`}});
+  const items=PLACE.map((x,i)=>{const r=placeQ(i);return {id:"lt."+i,no:i+1,q:r.q,p:r.p,tag:`${i+1}/${PLACE.length} · ${PLACE_AREAS[x.a]}`}});
   const n=S.pt.a.length;
   SS=newSession("place",items.slice(n)); SS.total=PLACE.length; SS.doneN=n;
   SS.log=S.pt.a.map(([mine,ok],i)=>({it:items[i],ok:!!ok,mine})); SS.firstTry=SS.log.filter(x=>x.ok).length;
@@ -918,16 +487,42 @@ function placeAnswer(mine,ok){
 
 /* ---------- 저장 ---------- */
 const KEY="grammar-step-v3";
-const fresh=()=>({placed:false,allOpen:false,rec:[],done:{},wrong:{},streak:0,last:null,days:[],hist:[],hw:[],vp:[],place:[],pt:null});
+const fresh=()=>({placed:false,done:{},wrong:{},streak:0,last:null,days:[],hist:[],hw:[],vp:[],place:[],pt:null,wl:{},sl:[],wp:freshWp()});
 let S;
-function load(){try{S=prune(Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)||"{}")))}catch(e){S=fresh()}}
-/* 앱에서 없앤 단원(7·8단원)의 오답, 추천, 숙제, 진도가 기록에 남아 있으면 빼요 */
+function load(){
+  // 지운 단원의 기록이 있으면 정리하기 전 모습을 이 폰에 한 번 남겨 둬요
+  const raw=getLS(KEY); if(raw&&/"(v7|r7|t\d+|test)\.\d/.test(raw)&&!getLS("levelup-before-units"))setLS("levelup-before-units",raw);
+  try{S=prune(Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)||"{}")))}catch(e){S=fresh()}}
+/* 지운 중1 단원(1~8단원)과 그 레벨 테스트의 오답, 숙제, 진도는 빼요. 공부한 날과 점수 기록(days, hist)은 남겨요 */
 function prune(R){
-  const gone=k=>/^(v7|r7|t1[3-6])(\.|$)/.test(k)||/^test\.1[2-5]$/.test(k);
-  for(const o of [R.wrong,R.done])for(const k of Object.keys(o||{}))if(gone(k))delete o[k];
-  if(Array.isArray(R.rec))R.rec=R.rec.filter(k=>!gone(k));
+  const gone=k=>/^(v7|r7|t\d+|test)(\.|$)/.test(k);
+  if(!R.wl||typeof R.wl!=="object"||Array.isArray(R.wl))R.wl={};
+  for(const o of [R.wrong,R.done,R.wl])for(const k of Object.keys(o||{}))if(gone(k))delete o[k];
+  delete R.rec; delete R.allOpen;
   if(Array.isArray(R.hw))R.hw=R.hw.filter(h=>h&&Array.isArray(h.k)).map(h=>Object.assign(h,{k:h.k.filter(k=>!gone(k))})).filter(h=>h.k.length);
+  fillNote(R);
+  R.wp=cleanWp(R.wp);
   return R;
+}
+/* 오답 노트: wrong은 복습해서 맞히면 빠지지만, wl은 지우지 않고 남겨요. wl[id]=[틀린 시각, 쓴 답, 틀린 횟수, 복습해서 맞힌 시각(0이면 아직)] */
+function noteWrong(id,mine){const o=S.wl[id];S.wl[id]=[Date.now(),String(mine||"").slice(0,120),(o?o[2]:0)+1,0]}
+/* 푼 문제 기록: 맞힌 문제까지 모두 남겨요. sl=[{d 시작 시각, m 종류(l 스텝, r 복습, p 종합), k 스텝 id, n 전체 문제 수, a:[맞힌 문제 id 또는 [틀린 문제 id, 쓴 답]]}]
+   한 문제 풀 때마다 저장해서 중간에 나가도 남아요 */
+function logSolved(it,mine,ok){
+  if(!SS.rec){SS.rec={d:Date.now(),m:SS.mode==="lesson"?"l":"r",k:SS.mode==="lesson"?partKey(SS.tp,SS.pi):"",n:SS.total,a:[]};S.sl.push(SS.rec)}
+  SS.rec.a.push(ok?it.id:[it.id,String(mine||"").slice(0,120)]);
+}
+/* 오답 노트가 생기기 전에 본 종합 테스트와 남아 있던 오답도 채워 넣어요 */
+function fillNote(R){
+  const wrong=R.wrong||{};
+  R.sl=(Array.isArray(R.sl)?R.sl:[]).filter(x=>x&&Number.isFinite(x.d)&&Array.isArray(x.a));
+  for(const p of Array.isArray(R.place)?R.place:[])if(p&&typeof p.r==="string"&&!R.sl.some(x=>x.d===p.d))
+    R.sl.push({d:p.d,m:"p",k:"",n:PLACE.length,a:PLACE.map((_,i)=>p.r[i]==="1"?"lt."+i:["lt."+i,String((Array.isArray(p.a)&&p.a[i])||"")])});
+  R.sl.sort((a,b)=>a.d-b.d);
+  for(const id of Object.keys(R.wl))if(!Array.isArray(R.wl[id])||!Number.isFinite(R.wl[id][0]))delete R.wl[id];
+  for(const p of Array.isArray(R.place)?R.place:[])if(p&&typeof p.r==="string")placeWrong(p.r).forEach(i=>{const id="lt."+i;
+    if(!R.wl[id])R.wl[id]=[+p.d||1,String((Array.isArray(p.a)&&p.a[i])||""),1,wrong[id]?0:+p.d||1]});
+  for(const id of Object.keys(wrong))if(!R.wl[id])R.wl[id]=[1,"",(wrong[id]||{}).n||1,0];
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 /* 자동 저장이 되는 환경인지 확인 */
@@ -935,9 +530,12 @@ const STORE_OK=(()=>{try{const k="__t";localStorage.setItem(k,"1");const ok=loca
 const hasProgress=()=>S.placed||Object.keys(S.done).length>0||S.days.length>0;
 
 /* ---------- 진도 코드 (백업과 복원) ---------- */
-function makeCode(){
-  const j=JSON.stringify(Object.assign({},S,{ex:Date.now()}));
-  return "GS1-"+btoa(unescape(encodeURIComponent(j)));
+function makeCode(max){
+  const o=Object.assign({},S,{ex:Date.now()}), enc=()=>"GS1-"+btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+  let c=enc();
+  // 온라인 칸은 20만 자까지라, 넘치면 오래된 풀이부터 빼고 보내요. 이 폰에는 모두 남아 있어요
+  while(max&&c.length>max&&o.sl.length){o.sl=o.sl.slice(Math.ceil(o.sl.length/10));c=enc()}
+  return c;
 }
 function readCode(code){
   const c=String(code).replace(/\s+/g,"");
@@ -974,7 +572,7 @@ function wireBackup(id){
   };
   box.querySelector('[data-act="open"]').onclick=()=>{rs.hidden=!rs.hidden;if(!rs.hidden)inp.focus()};
   box.querySelector('[data-act="load"]').onclick=()=>{
-    try{S=readCode(inp.value);save();setLS(SEEN_KEY,"[]");home();syncStudent();
+    try{const had=S.wp;S=readCode(inp.value);mergeWp(S.wp,had);save();setLS(SEEN_KEY,"[]");home();syncStudent();
       setTimeout(()=>{const t=document.getElementById("toast");if(t){t.hidden=false;setTimeout(()=>t.hidden=true,3000)}},50);
     }catch(e){say("코드를 읽지 못했어요. GS1-로 시작하는 코드 전체를 빠짐없이 붙여넣었는지 확인해 주세요.")}
   };
@@ -1007,26 +605,23 @@ const ICON={
  x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
  back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>'
 };
-const topicOf=id=>TOPICS.find(x=>x.id===id);
+const topicOf=id=>TOPICS.find(x=>x.id===id)||OLD.find(x=>x.id===id);
 const partKey=(tp,pi)=>tp.id+"."+pi;
-const partsDone=tp=>tp.p.filter((_,i)=>S.done[partKey(tp,i)]).length;
-const topicDone=tp=>partsDone(tp)===tp.p.length;
+const partsDone=(tp,R)=>tp.p.filter((_,i)=>R.done&&R.done[partKey(tp,i)]).length;
+const topicLabel=t=>t.s==="g"?`문법 ${t.no}단원`:SUBJ[t.s];
 function qById(id){
   const k=id.split(".");
-  if(k[0]==="test"){const t=TEST[+k[1]];return t?{q:t.q,t:topicOf(t.t),pi:null}:null}
-  if(k[0]==="lt"){const x=PLACE[+k[1]]&&placeQ(+k[1]);return x?{q:x.q,p:x.p,k:"종합 · "+x.k,t:x.t,pi:null}:null}
+  if(k[0]==="lt"){const x=PLACE[+k[1]]&&placeQ(+k[1]);return x?{q:x.q,p:x.p,k:"종합 · "+x.k,pi:null}:null}
   const t=topicOf(k[0]); const p=t&&t.p[+k[1]]; const q=p&&p.q[+k[2]];
   return q?{q,t,pi:+k[1]}:null;
 }
-const unitDone=u=>TOPICS.filter(t=>t.u===u).every(topicDone);
-const unitOpen=u=>true; // 모든 단원 열림 (잠금 해제)
 
 /* ---------- 숙제 ----------
    서버 없이 링크로 주고받아요. 선생님이 고른 숙제를 링크에 담아 보내고,
    아이 앱은 S.hw에 저장해요. 결과는 학습 리포트 코드에 함께 담겨 돌아가요.
-   숙제 항목: "주제id.스텝번호", "rv"(오답 복습), "test"(레벨 테스트), "place"(종합 레벨 테스트) */
+   숙제 항목: "주제id.스텝번호", "rv"(오답 복습), "place"(종합 레벨 테스트) */
 const HW_RE=/LH1-[A-Za-z0-9_-]+/;
-const HW_EXTRA={rv:"오답 복습",test:"레벨 테스트",place:"종합 레벨 테스트"};
+const HW_EXTRA={rv:"오답 복습",place:"종합 레벨 테스트"};
 function hwName(k){
   if(Object.hasOwn(HW_EXTRA,k))return HW_EXTRA[k];
   const [tid,pi]=String(k).split("."), t=topicOf(tid);
@@ -1066,10 +661,9 @@ function hwCards(){
   return show.map(h=>`<section class="card hw"><div class="hw-top"><h2>${hwDone(h)?"숙제 끝!":"오늘의 숙제"}</h2>${hwDue(h)}</div>
     ${h.n?`<p class="hw-note">${esc(h.n)}</p>`:""}
     <div class="hw-items">${h.k.map(k=>`<button class="hw-item ${h.done[k]?"done":""}" data-hw="${esc(k)}"><span class="mk">${h.done[k]?ICON.check:""}</span><span class="nm">${esc(hwName(k)||"")}</span><span class="sc">${hwScore(h.done[k])||"풀기"}</span></button>`).join("")}</div>
-    ${hwDone(h)?`<p class="sub">맨 아래 '선생님에게 학습 리포트 보내기'로 결과를 알려 주세요.</p>`:""}</section>`).join("");
+    ${hwDone(h)&&!room()?`<p class="sub">맨 아래 '설정'의 '선생님에게 학습 리포트 보내기'로 결과를 알려 주세요.</p>`:""}</section>`).join("");
 }
 function openHw(k){
-  if(k==="test")return startTest();
   if(k==="place")return placeIntro();
   if(k==="rv"){
     if(!Object.keys(S.wrong).some(id=>qById(id))){markHw("rv",0,0);save();syncStudent();home();toast("복습할 오답이 없어서 완료로 표시했어요.");return}
@@ -1115,7 +709,7 @@ function planDays(p,to){
 const planEnds=p=>{const x=p.e?planDays(p,addDays(p.s,1400)).pop():null;return x&&x.z===p.e?x:null};
 const vScore=x=>x?(x[2]?x[1]+"/"+x[2]:"완료"):"";
 function vocaCard(){
-  const ps=planList(S), t=today(), soon=ps.filter(p=>p.s>t&&p.c).sort((a,b)=>b.t-a.t)[0], p=planFor(ps,t);
+  const ps=planList(S).filter(p=>!wpCovers(p)), t=today(), soon=ps.filter(p=>p.s>t&&p.c).sort((a,b)=>b.t-a.t)[0], p=planFor(ps,t);
   const start=soon&&(!p||soon.t>p.t)?`<p class="sub">${dayName(soon.s)}부터 ${esc(soon.b)} ${planDays(soon,addDays(soon.s,7))[0].name} 시작!</p>`:"";
   if(!p||!p.c)return start?`<section class="card hw"><h2>매일 단어</h2>${start}</section>`:"";
   const all=planDays(p,t), now=all.find(x=>x.k===t), late=all.filter(x=>x.k<t&&!p.done[x.k]);
@@ -1154,13 +748,369 @@ function vocaPage(day){
 }
 /* 선생님 리포트: 최근 7번의 단어 숙제 */
 function vocaReport(R){
-  const ps=planList(R), t=today(); if(!ps.length)return "";
+  const ps=planList(R).filter(p=>!wpCovers(p)), t=today(); if(!ps.length)return "";
   const rows=ps.flatMap(p=>planDays(p,t).filter(x=>p.done[x.k]||planFor(ps,x.k)===p).map(x=>({x,p,d:p.done[x.k]}))).sort((a,b)=>a.x.k<b.x.k?1:a.x.k>b.x.k?-1:b.p.t-a.p.t);
   const cur=planFor(ps,t), past=rows.filter(r=>r.x.k<t||r.d);
   return `<section class="card"><h2>매일 단어</h2><p class="sub">${cur&&cur.c?esc(cur.b)+" · ":""}${past.length?`지금까지 ${past.length}번 중 ${past.filter(r=>r.d).length}번 했어요.`:"아직 기록이 없어요."}</p>
     ${rows.length?`<ul class="recent">${rows.slice(0,7).map(({x,d})=>{
       const lateOn=d&&ymd(new Date(d[0]))>x.k?` <span class="sub">${dayName(ymd(new Date(d[0])))}에 함</span>`:"", pct=d&&d[2]?d[1]/d[2]*100:null;
       return `<li><span class="rd">${dayName(x.k)}</span><span class="rw">${x.name}${lateOn}</span><span class="rs ${d?pct==null||pct>=80?"good":pct>=50?"mid":"low":x.k<t?"low":""}">${d?esc(vScore(d)):x.k<t?"안 함":"아직"}</span></li>`}).join("")}</ul><p class="sub">점수는 아이가 스스로 시험 보고 적은 거예요.</p>`:""}</section>`;
+}
+/* ---------- 방학 계획표 ----------
+   기본 일정은 planBase()가 만들고, 고친 줄(e)과 체크(k)만 저장해요. 두 폰이 서로의 e와 k를 합치고, 같은 줄은 나중에 고친 쪽을 따라요.
+   학생은 S.wp(리포트와 함께 rp로), 선생님은 TP(숙제 목록 hw의 "wplan" 줄로)에 담아요.
+   e[id]={d 날짜, c 과목, t 할 일, n 자세히, s 달력에 쓰는 짧은 이름, m 고친 시각, x 1이면 삭제}, k[id]=[시각, 1이면 함, 맞힌 수, 전체],
+   n[id]={k "n" 메모/"g" 시험 성적, d 날짜, t 내용, s 점수, w "T" 선생님/"S" 아이, m 고친 시각, x 1이면 삭제}
+   planBase()의 순서를 바꾸면 id가 밀려서 저장된 체크가 다른 줄에 붙어요. 바꾸지 마세요. */
+const WC={v:"단어",r:"독해",g:"문법",x:"기타"};
+const WHOL={"2027-01-01":"신정","2027-02-06":"설 연휴","2027-02-07":"설날","2027-02-08":"설 연휴","2027-02-09":"대체공휴일"};
+const WID=/^(?:[vrg]\d{1,3}|n[0-9a-z]{6,20})$/;
+const freshWp=()=>({e:{},k:{},n:{}});
+const planBase=(()=>{let memo;return ()=>{
+  if(memo)return memo;
+  const G=GRAMMAR;
+  const R=[["Culture",8,"여행을 하며 문화를 배워요","거미줄이 가져다준 선물","그리스 로마 신화에 숨겨진 'clue'","그걸 다 센다고?"],["Society",20,"감자칩 봉지의 색다른 활용","함께 해변을 즐겨요","웃고 우는 책","아기가 자고 있어요!"],["Sports & Leisure",32,"일곱 개의 돌을 맞혀라!","이 정도는 돼야 고수지!","끝난 게 아니야","껌을 씹는 이유가 뭘까?"],["Art",44,"계란, 그림에 양보하세요","머리가 없어도 놀라지 마세요!","나도 이 집에 살고 싶어!","누가 여자고 누가 남자게?"],["Technology",56,"생명을 지키는 뜨개질","어디든 갈 수 있는 1m 구조대원","연기만 잘하는 게 아니었어!","액체지만 강력해!"],["Life",68,"이거 내 얘기잖아?","7,600km를 이어준 위성 사진","'이것'을 잠깐 내려놓아요","우리의 장기는 주인을 기억한다"],["Origins & Inventions",80,"복잡할수록 재밌어","자동판매기가 왜 거기에?","아까는 농구장, 지금은 배구장","전쟁 중에도 지켜야 할 것"],["Nature",92,"모여라, 벌들아!","잃어버린 5,798m","더 맛있는 바나나가 있었어?","사막에서 낚시를"],["Environment",104,"부드러운 곡선, 날카로운 현실","바위 전용 워터파크","예쁜 눈의 비애","지구에 커튼을 친 것도 아닌데!"],["Math & Science",116,"유리를 알고 싶다","돌아라, 아이스 서클","음료수 캔 모양을 얘들이 결정했대","암호가 아니라 숫자야!"]];
+  const out={}, cnt={v:0,r:0,g:0}; let v=0,r=0,g=0,sl=0,un=[];
+  const add=(d,c,t,n,s)=>{out[c+(++cnt[c])]={d,c,t,n,s,m:0,x:0}};
+  for(let k="2026-12-29";k<="2027-02-28";k=addDays(k,1)){
+    const w=(dayObj(k).getDay()+6)%7;
+    if(k>="2027-02-06"&&k<="2027-02-09")continue;
+    if(w<5){
+      const a=v%40+1, t=`DAY ${a}, ${a+1}`, B="능률VOCA 중등 고난도";
+      if(v<40)add(k,"v",t,B+" · 60단어",`D${a}·${a+1}`);
+      else if(v<80)add(k,"v",t,B+" · 2회독 때 틀린 단어만 다시",`D${a}·${a+1}`);
+      else add(k,"v",`DAY ${v===80?"1~20":"21~40"} 전체 시험`,B+" · 섞어서 시험","시험");
+      v+=2;
+    }
+    if(k==="2027-01-01")continue;
+    if((w===0||w===2||w===4)&&k>="2027-01-04"){
+      if(r<20){const i=r>>1,b=r%2,s=R[i];add(k,"r",`${i+1}. ${s[0]} 지문 ${b?"3, 4":"1, 2"}`,`리딩튜터 주니어 4 · p.${s[1]+b*4}부터, 워크북까지 · ${s[2+b*2]} / ${s[3+b*2]}`,`S${i+1}-${b+1}`);r++}
+      else if(++sl<2)add(k,"r","총복습","리딩튜터 주니어 4 · 틀린 문제와 어려웠던 지문 다시 읽기","복습");
+      else add(k,"r",`Subject Link 레슨 ${sl-1}`,"권수는 1월 중순에 정하기",`SL${sl-1}`);
+    }
+    if((w===1||w===3)&&g<16&&k>="2026-12-31"){g++;un.push(g);add(k,"g",`${g}. ${G[g-1]}`,"족보닷컴 영문법 기본",`${g}단원`)}
+    if(w===5&&un.length){add(k,"g",`${un.join(", ")}단원 복습`,un.map(n=>G[n-1]).join(", ")+(k==="2027-02-27"?" · 16단원 전체 오답 정리":""),"복습");un=[]}
+  }
+  return memo=out;
+}})();
+function cleanWp(w){
+  const o=freshWp(), ts=x=>Number.isInteger(x)&&x>0&&x<1e14, num=x=>Number.isInteger(x)&&x>0&&x<1000?x:0;
+  if(!w||typeof w!=="object")return o;
+  for(const [i,a] of Object.entries(w.e||{}).slice(0,800)){
+    if(!WID.test(i)||!a||!ts(a.m)||typeof a.d!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(a.d)||ymd(dayObj(a.d))!==a.d||typeof a.t!=="string")continue;
+    o.e[i]={d:a.d,c:Object.hasOwn(WC,a.c)?a.c:"x",t:a.t.slice(0,80),n:String(a.n||"").slice(0,200),s:String(a.s||"").slice(0,12),m:a.m,x:a.x?1:0};
+  }
+  for(const [i,a] of Object.entries(w.k||{}).slice(0,800))if(WID.test(i)&&Array.isArray(a)&&ts(a[0]))o.k[i]=[a[0],a[1]?1:0,num(a[2]),num(a[3])];
+  for(const [i,a] of Object.entries(w.n||{}).slice(0,800))if(WID.test(i)&&a&&ts(a.m)&&/^\d{4}-\d{2}-\d{2}$/.test(a.d))
+    o.n[i]={k:a.k==="g"?"g":"n",d:a.d,t:a.x?"":String(a.t||"").slice(0,200),s:a.x?"":String(a.s||"").slice(0,20),w:a.w==="T"?"T":"S",m:a.m,x:a.x?1:0};
+  return o;
+}
+/* from의 더 새로운 내용을 into에 합쳐요. 바뀐 게 있으면 true */
+function mergeWp(into,from){
+  let ch=false;
+  for(const i in from.e)if(!into.e[i]||from.e[i].m>into.e[i].m){into.e[i]=from.e[i];ch=true}
+  for(const i in from.k)if(!into.k[i]||from.k[i][0]>into.k[i][0]){into.k[i]=from.k[i];ch=true}
+  for(const i in from.n)if(!into.n[i]||from.n[i].m>into.n[i].m){into.n[i]=from.n[i];ch=true}
+  return ch;
+}
+const TPKEY="levelup-plan-teacher";
+let TP=freshWp();
+const wp=()=>window.PARENT_MODE?TP:S.wp;
+const wpDone=i=>{const k=wp().k[i];return !!(k&&k[1])};
+function wpItems(){
+  const all=Object.assign({},planBase(),wp().e), ord="vrgx";
+  return Object.keys(all).filter(i=>!all[i].x).map(i=>Object.assign({i},all[i])).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:ord.indexOf(a.c)-ord.indexOf(b.c)||(a.i<b.i?-1:1));
+}
+/* 계획표에 같은 단어 책이 들어 있으면 '매일 단어 숙제'는 겹치니 숨기고 계획표 줄로만 체크해요 */
+const wpBook=p=>/고난도|VOCA|보카/i.test(p.b);
+const wpLastVoca=()=>wpItems().reduce((a,x)=>x.c==="v"&&x.d>a?x.d:a,"");
+const wpCovers=p=>wpBook(p)&&p.s<=wpLastVoca();
+/* 전에 '매일 단어 숙제'로 적어 둔 기록을 계획표 체크로 옮겨요 */
+function wpImport(){
+  const items=wpItems().filter(x=>x.c==="v"); let ch=false;
+  for(const p of planList(S))if(wpBook(p))for(const x of planDays(p,today())){
+    const d=p.done[x.k], it=d&&items.find(v=>v.t===x.name);
+    if(it&&!S.wp.k[it.i]){S.wp.k[it.i]=[d[0],1,d[1]||0,d[2]||0];ch=true}
+  }
+  if(ch)save();
+}
+let wpState="";
+function wpSave(){
+  if(!window.PARENT_MODE){save();syncStudent();return}
+  setLS(TPKEY,JSON.stringify(TP));
+  if(!room()){wpSay("이 폰에 저장했어요. 첫 화면에서 아이 폰을 연결하면 전달돼요.");return}
+  wpSay("보내는 중이에요…");
+  pushPlan().then(()=>wpSay("저장했어요. 아이 앱에도 보여요."),()=>wpSay("이 폰에는 저장했어요. 인터넷이 되면 다시 열 때 보낼게요."));
+}
+function wpSay(t){wpState=t;const m=$("#wp-state");if(m)m.textContent=t}
+function wpCheck(i,on,n,t){
+  const old=wp().k[i]||[0,0,0,0];
+  wp().k[i]=[Math.max(Date.now(),old[0]+1),on?1:0,n===undefined?old[2]:n,t===undefined?old[3]:t];
+  if(on&&!window.PARENT_MODE)markStudied();
+  wpSave();
+}
+/* 여러 줄을 한꺼번에 바꾸고, 되돌릴 수 있게 전 모습을 기억해요 */
+let wpUndo=null;
+function wpApply(ch,msg){
+  const cur=Object.assign({},planBase(),wp().e), now=Date.now(), prev={};
+  for(const i in ch){
+    const o=cur[i]; prev[i]=o?Object.assign({},o):Object.assign({},ch[i],{x:1});
+    wp().e[i]=Object.assign({},o||{},ch[i],{m:Math.max(now,(o?o.m:0)+1)});
+  }
+  wpUndo={prev,msg}; wpSave();
+}
+/* day부터 아직 안 한 줄을 과목별로 다음 수업 날로 한 칸씩 미뤄요 */
+function wpShift(day,cats){
+  const all=wpItems(), ch={};
+  for(const c of cats){
+    const mine=all.filter(x=>x.c===c), todo=mine.filter(x=>x.d>=day&&!wpDone(x.i)), ds=[...new Set(todo.map(x=>x.d))];
+    if(!ds.length)continue;
+    const wd=new Set(mine.map(x=>dayObj(x.d).getDay())); let z=ds[ds.length-1];
+    do z=addDays(z,1); while(!wd.has(dayObj(z).getDay())||WHOL[z]);
+    ds.push(z);
+    for(const x of todo)ch[x.i]={d:ds[ds.indexOf(x.d)+1]};
+  }
+  return ch;
+}
+function wpRow(x,label){
+  const on=wpDone(x.i), k=wp().k[x.i], sc=on&&k[3]?k[2]+"/"+k[3]:"", T=window.PARENT_MODE;
+  return `<div class="wp-row ${on?"done":""}"><button class="wp-ck" role="checkbox" aria-checked="${on}" data-wk="${x.i}"><span class="mk">${on?ICON.check:""}</span><span class="nm">${label?`<span class="wp-late">${label}</span>`:""}<span class="wp-t"><i class="wp-c ${x.c}">${WC[x.c]}</i><b>${esc(x.t)}</b></span>${x.n?`<span class="sub">${esc(x.n)}</span>`:""}</span></button>${
+    T?`${sc?`<span class="wp-sc">${sc}</span>`:""}<button class="wp-b" data-we="${x.i}">수정</button>`:x.c==="v"?`<button class="wp-b" data-ws="${x.i}">${sc||"점수"}</button>`:""}</div>`;
+}
+function wpWire(root,redraw){
+  root.querySelectorAll("[data-wk]").forEach(b=>b.onclick=()=>{const i=b.dataset.wk;wpCheck(i,!wpDone(i));redraw();const n=document.querySelector(`[data-wk="${i}"]`);if(n)n.focus({preventScroll:true})});
+  root.querySelectorAll("[data-ws]").forEach(b=>b.onclick=()=>planScore(b.dataset.ws,redraw));
+  root.querySelectorAll("[data-we]").forEach(b=>b.onclick=()=>planEdit(b.dataset.we));
+}
+/* 첫 화면 카드: 오늘 할 일과 밀린 일 */
+function planCard(){
+  const t=today(), all=wpItems(), now=all.filter(x=>x.d===t), old=all.filter(x=>x.d<t), left=old.filter(x=>!wpDone(x.i));
+  const next=all.find(x=>x.d>t), T=window.PARENT_MODE;
+  // 계획이 끝나고 2주가 지나면 밀린 일은 접고 버튼만 남겨요
+  if(!now.length&&!next&&(!old.length||old[old.length-1].d<addDays(t,-14)))return old.length?`<section class="card"><button class="btn ghost" id="wp-open">방학 계획표 보기</button></section>`:"";
+  // 밀린 일을 방금 체크했으면 줄이 그어진 채로 오늘까지는 보여요
+  const late=old.filter(x=>!wpDone(x.i)||ymd(new Date(wp().k[x.i][0]))===t), show=late.slice(0,4);
+  const all1=now.length&&now.every(x=>wpDone(x.i));
+  return `<section class="card hw"><div class="hw-top"><h2>${all1&&!left.length?"오늘 할 일 끝!":`${T?"아이의 ":""}오늘 할 일`}</h2><span class="hw-due ${left.length?"late":""}">${left.length?`밀린 일 ${left.length}개`:dayName(t)}</span></div>
+    ${now.length?`<div class="hw-items">${now.map(x=>wpRow(x)).join("")}</div>`:`<p class="sub">오늘은 쉬는 날이에요.${next?` 다음은 ${dayName(next.d)}이에요.`:""}</p>`}
+    ${show.length?`<div class="hw-items">${show.map(x=>wpRow(x,dayName(x.d)+" 밀린 일")).join("")}</div>${late.length>show.length?`<p class="sub">밀린 일은 오래된 것부터 ${show.length}개만 보여요. 나머지는 계획표에 있어요.</p>`:""}`:""}
+    <button class="btn ghost" id="wp-open">방학 계획표 전체 보기</button></section>`;
+}
+function wirePlanCard(){
+  const c=$("#plan-card"); if(!c)return;
+  wpWire(app,redrawHome);
+  const o=$("#wp-open"); if(o)o.onclick=()=>{wpUndo=null;planPage(today())};
+}
+function redrawHome(){const y=scrollY;window.PARENT_MODE?report():home();window.scrollTo(0,y)}
+/* 다른 폰에서 바뀐 내용이 왔을 때 보고 있는 화면만 다시 그려요. 글을 붙여넣는 중이면 기다려요 */
+function planRefresh(){
+  const i=$("#hw-in")||$("#rp-in");
+  if($("#plan-card")&&!(i&&(i.value||document.activeElement===i)))redrawHome();
+  if($("#plan-page")){const y=scrollY;planPage(wpDay,wpMonth);window.scrollTo(0,y)}
+}
+let wpDay="", wpMonth="";
+function planPage(day,month){
+  abar.hidden=true;
+  const all=wpItems(), t=today(), T=window.PARENT_MODE, by={};
+  for(const x of all)(by[x.d]=by[x.d]||[]).push(x);
+  const first=all.length?all[0].d:t, last=all.length?all[all.length-1].d:t;
+  if(day<first&&!by[day]&&!month)day=first;
+  wpDay=day; wpMonth=month||day.slice(0,7);
+  const mo=wpMonth, [Y,M]=mo.split("-").map(Number), prev=ymd(new Date(Y,M-2,1)).slice(0,7), nxt=ymd(new Date(Y,M,1)).slice(0,7);
+  const list=by[day]||[], todo=list.filter(x=>!wpDone(x.i));
+  let cells="", k=addDays(mo+"-01",-dayObj(mo+"-01").getDay());
+  for(;k.slice(0,7)<=mo;k=addDays(k,7)){
+    if(addDays(k,6)<first&&first.slice(0,7)===mo)continue;
+    for(let i=0;i<7;i++){
+      const d=addDays(k,i), xs=by[d]||[], out=d.slice(0,7)!==mo;
+      cells+=`<button class="wp-d ${out?"out":""} ${i===0||WHOL[d]?"red":""} ${d===t?"now":""}" data-wd="${d}" aria-pressed="${d===day}" aria-label="${dayName(d)}${WHOL[d]?" "+WHOL[d]:""}, ${xs.length?`할 일 ${xs.length}개 중 ${xs.filter(x=>wpDone(x.i)).length}개 함`:"할 일 없음"}"><b>${+d.slice(8)}</b>${xs.map(x=>`<span class="wp-m ${x.c} ${wpDone(x.i)?"done":""}">${esc(x.s||x.t)}</span>`).join("")}</button>`;
+    }
+  }
+  const sum=Object.keys(WC).map(c=>{const xs=all.filter(x=>x.c===c);return xs.length?`<span><i class="wp-c ${c}">${WC[c]}</i> ${xs.filter(x=>wpDone(x.i)).length}/${xs.length}</span>`:""}).join("");
+  app.innerHTML=`<div class="lesson-top" id="plan-page"><button class="x" id="close" aria-label="뒤로">${ICON.back}</button><h1 style="font-size:26px">방학 계획표</h1></div>
+  <section class="card wp-day"><div class="hw-top"><h2>${dayName(day)}${day===t?" 오늘":""}</h2>${WHOL[day]?`<span class="hw-due late">${WHOL[day]}</span>`:""}</div>
+    ${list.length?`<div class="hw-items">${list.map(x=>wpRow(x)).join("")}</div>`:`<p class="sub">이날은 할 일이 없어요.</p>`}
+    ${T?`<div class="row"><button class="btn ghost" id="wp-add">할 일 추가</button>${todo.length?`<button class="btn ghost" id="wp-push">이날부터 미루기</button>`:""}</div>
+    <div class="confirm" id="wp-conf" hidden><b>이날 못 한 ${[...new Set(todo.map(x=>WC[x.c]))].join(", ")}부터 뒤의 일정까지 한 번씩 밀려요.</b><div class="row"><button class="btn" id="wp-push2">미루기</button><button class="btn ghost" id="wp-push0">취소</button></div></div>
+    ${wpUndo?`<div class="wp-undo"><span>${wpUndo.msg}</span><button class="wp-b" id="wp-undo">되돌리기</button></div>`:""}
+    <p class="sub" id="wp-state" role="status">${wpState}</p>`:""}</section>
+  <section class="card"><div class="wp-nav"><button class="x" id="wp-prev" aria-label="이전 달" ${prev<first.slice(0,7)?"disabled":""}>${ICON.back}</button><h2>${Y}년 ${M}월</h2><button class="x wp-next" id="wp-next" aria-label="다음 달" ${nxt>last.slice(0,7)&&!T?"disabled":""}>${ICON.back}</button></div>
+    <div class="wp-cal">${[...DAYS].map((d,i)=>`<span class="wp-w ${i?"":"red"}">${d}</span>`).join("")}${cells}</div>
+    <div class="wp-sum">${sum}</div></section>
+  ${T?"":`<p class="sub">일정은 선생님 화면에서 바꿀 수 있어요.</p>`}`;
+  $("#close").onclick=()=>{wpUndo=null;wpState="";T?report():home()};
+  const keep=(d,m)=>{const y=scrollY;planPage(d,m);window.scrollTo(0,y)};
+  $("#wp-prev").onclick=()=>keep(day,prev); $("#wp-next").onclick=()=>keep(day,nxt);
+  app.querySelectorAll("[data-wd]").forEach(b=>b.onclick=()=>{wpUndo=null;wpState="";planPage(b.dataset.wd,mo)});
+  wpWire(app.querySelector(".wp-day"),()=>keep(day,mo));
+  if(T){
+    $("#wp-add").onclick=()=>planEdit(null);
+    if(todo.length){
+      $("#wp-push").onclick=()=>$("#wp-conf").hidden=false; $("#wp-push0").onclick=()=>$("#wp-conf").hidden=true;
+      $("#wp-push2").onclick=()=>{wpApply(wpShift(day,[...new Set(todo.map(x=>x.c))]),"일정을 한 번씩 미뤘어요.");keep(day,mo)};
+    }
+    if(wpUndo)$("#wp-undo").onclick=()=>{wpApply(wpUndo.prev,"");wpUndo=null;keep(day,mo)};
+  }
+  if(!month)window.scrollTo(0,0);
+}
+/* 선생님: 한 줄 고치기와 추가 */
+function planEdit(i){
+  const x=i?wpItems().find(v=>v.i===i):{d:wpDay||today(),c:"x",t:"",n:""}; if(!x)return planPage(wpDay||today());
+  const mo=wpMonth, back=(d,m)=>planPage(d||wpDay||x.d,m||mo||undefined);
+  abar.hidden=true;
+  app.innerHTML=`<div class="lesson-top"><button class="x" id="close" aria-label="뒤로">${ICON.back}</button><h1 style="font-size:26px">${i?"일정 수정":"할 일 추가"}</h1></div>
+  <section class="card"><label class="lab">날짜<input class="field" type="date" id="we-d" value="${x.d}"></label>
+    <label class="lab">과목<select class="field" id="we-c">${Object.keys(WC).map(c=>`<option value="${c}" ${c===x.c?"selected":""}>${WC[c]}</option>`).join("")}</select></label>
+    <label class="lab">할 일<input class="field" id="we-t" maxlength="80" value="${esc(x.t)}"></label>
+    <label class="lab">자세히 (안 써도 돼요)<textarea class="field" id="we-n" maxlength="200" rows="3">${esc(x.n)}</textarea></label>
+    <p class="sub" id="we-msg" role="status" style="color:var(--bad)"></p>
+    <button class="btn flame" id="we-ok">저장</button>${i?`<button class="btn ghost" id="we-push">${WC[x.c]}만 이날부터 한 번씩 미루기</button><button class="btn ghost" id="we-del" style="color:var(--bad)">이 줄 삭제</button>`:""}</section>`;
+  $("#close").onclick=()=>back();
+  $("#we-ok").onclick=()=>{
+    const d=$("#we-d").value, c=$("#we-c").value, t=$("#we-t").value.trim(), n=$("#we-n").value.trim();
+    if(!d||!t){$("#we-msg").textContent=d?"할 일을 적어 주세요.":"날짜를 골라 주세요.";return}
+    const id=i||"n"+Date.now().toString(36)+Math.floor(Math.random()*1296).toString(36);
+    wpApply({[id]:{d,c,t,n,s:t===x.t?x.s||"":"",x:0}},!i?"할 일을 추가했어요.":d!==x.d?`${dayName(d)}로 옮겼어요.`:"고쳤어요.");
+    back(d,d.slice(0,7)); window.scrollTo(0,0);
+  };
+  if(i){
+    $("#we-push").onclick=()=>{wpApply(wpShift(x.d,[x.c]),`${WC[x.c]} 일정을 한 번씩 미뤘어요.`);back()};
+    $("#we-del").onclick=()=>{wpApply({[i]:{x:1}},"한 줄을 삭제했어요.");back()};
+  }
+  window.scrollTo(0,0);
+}
+/* 아이: 단어 줄에 클래스카드 점수 적기 */
+function planScore(i,back){
+  const x=wpItems().find(v=>v.i===i); if(!x)return back();
+  const k=S.wp.k[i], had=k&&k[3], prev=Object.values(S.wp.k).filter(a=>a[3]).sort((a,b)=>b[0]-a[0])[0];
+  abar.hidden=true;
+  app.innerHTML=`<div class="lesson-top"><button class="x" id="close" aria-label="뒤로">${ICON.back}</button><h1 style="font-size:26px">${esc(x.t)}</h1></div>
+  <section class="card"><h2>클래스카드 점수</h2><p class="sub">클래스카드 시험에서 맞힌 개수를 적어요.</p>
+    <div class="score"><input class="field" id="ws-t" inputmode="numeric" maxlength="3" aria-label="전체 단어 수" value="${had?k[3]:prev?prev[3]:60}">개 중 <input class="field" id="ws-n" inputmode="numeric" maxlength="3" aria-label="맞힌 단어 수" value="${had?k[2]:""}">개</div>
+    <button class="btn flame" id="ws-ok">저장하고 체크하기</button><p class="sub" id="ws-msg" role="status"></p></section>`;
+  $("#close").onclick=back;
+  $("#ws-ok").onclick=()=>{
+    const n=$("#ws-n").value.trim(), t=$("#ws-t").value.trim();
+    if(!/^\d+$/.test(n)||!/^\d+$/.test(t)||+t<1||+n>+t){$("#ws-msg").textContent="전체 개수와 맞힌 개수를 다시 확인해 주세요.";return}
+    wpCheck(i,true,+n,+t); back();
+  };
+  window.scrollTo(0,0);
+}
+/* ---------- 홈의 가운데와 아래 칸 ---------- */
+const zone=(title,body)=>`<section class="zone"><h2 class="zone-h">${title}</h2>${body}</section>`;
+/* 학습 내용: TOPICS에 있는 단어·문법. 선생님 화면에서는 아이 진도를 보여줘요 */
+function studyCards(R){
+  const T=window.PARENT_MODE, list=s=>TOPICS.filter(t=>t.s===s).map(t=>{
+    const n=partsDone(t,R), all=n===t.p.length, inner=`<span class="mk">${all?ICON.check:""}</span><span class="nm"><b>${t.s==="g"?t.no+". ":""}${esc(t.name)}</b></span><span class="sc">${all?"완료":`${n}/${t.p.length} 스텝`}</span>`;
+    return T?`<div class="hw-item ${all?"done":""}">${inner}</div>`:`<button class="hw-item ${all?"done":""}" data-t="${t.id}">${inner}</button>`}).join("");
+  const words=list("v"), have=new Set(TOPICS.filter(t=>t.s==="g").map(t=>t.no)), wait=GRAMMAR.map((g,i)=>[i+1,g]).filter(([n])=>!have.has(n));
+  const vs=wpItems().filter(x=>x.c==="v"), vd=vs.filter(x=>wpDone(x.i)).length;
+  // 오늘 단어는 '계획'에 이미 있어서, 여기에는 최근에 한 단어 3개와 점수를 보여줘요
+  const t0=today(), wl=vs.filter(x=>wpDone(x.i)&&x.d<t0).slice(-3).reverse();
+  return `<section class="card"><div class="hw-top"><h3>단어</h3>${vs.length?`<span class="sub">${vs.length}번 중 ${vd}번 함</span>`:""}</div>
+    <p class="sub">클래스카드로 외우고, 했는지와 점수를 ${T?"아이가 ":""}적어요.</p>${wl.length?`<div class="hw-items">${wl.map(x=>wpRow(x,x.d===t0?"":dayName(x.d))).join("")}</div>`:""}${words?`<div class="hw-items">${words}</div>`:""}</section>
+  <section class="card"><h3>문법</h3><div class="hw-items">${list("g")}</div>
+    ${wait.length?`<details class="fold"><summary>준비 중인 단원 ${wait.length}개</summary><ul class="wait">${wait.map(([n,g])=>`<li><span>${n}. ${esc(g)}</span><span>준비 중</span></li>`).join("")}</ul></details>`:""}</section>`;
+}
+/* 오답 노트: 복습을 마친 문제도 계속 볼 수 있어요. 노트에 옮겨 적기 좋게 보기, 쓴 답, 정답, 해설을 모두 보여줘요 */
+const noteIds=R=>Object.keys(R.wl).filter(id=>qById(id)).sort((a,b)=>R.wl[b][0]-R.wl[a][0]||a.localeCompare(b,"en",{numeric:true}));
+function noteCard(R){
+  const all=noteIds(R), left=all.filter(id=>R.wrong[id]).length, T=window.PARENT_MODE;
+  return all.length?`<section class="card"><div class="hw-top"><h3>오답 노트</h3><span class="sub">모두 ${all.length}문제 · 복습할 문제 ${left}개</span></div>
+    <div class="row">${left&&!T?`<button class="btn flame" id="go-review">오답 복습</button>`:""}<button class="btn ghost" id="go-note">틀린 문제 모두 보기</button></div></section>`:"";
+}
+/* 문제 한 개: 보기, 쓴 답, 정답, 해설까지. mine이 null이면 맞힌 문제 */
+function qCard(n,id,mine,ok,label){
+  const x=qById(id); if(!x)return `<div class="w"><p class="sub">${n}. 지금은 볼 수 없는 문제예요.</p></div>`;
+  const q=x.q, place=id.startsWith("lt."), no=place?`종합 ${+id.slice(3)+1}번`:`${esc(x.t.name)} 스텝 ${x.pi+1}`;
+  return `<div class="w ${ok?"ok":""}"><div class="h">${n}. ${no}<span>${label}</span></div>${x.k?`<p class="sub">${esc(x.k.replace("종합 · ",""))}</p>`:""}
+    ${x.p?`<details><summary>지문 보기</summary><p class="en">${esc(x.p)}</p></details>`:""}<p class="qq ${q[0]==="a"?"":"en"}">${esc(q[1])}</p>
+    ${q[4]?`<ul class="opts en">${q[4].map(o=>`<li>${esc(o)}</li>`).join("")}</ul>`:""}
+    ${mine===null?"":`<p>쓴 답: <span class="mine en">${mine?esc(mine):place?"모르겠어요":"기록 없음"}</span></p>`}<p>정답: <span class="right en">${esc([].concat(q[2]).join(" / "))}</span></p><p class="sub">${esc(q[3])}</p></div>`;
+}
+/* 푼 문제 기록: 날짜별 목록과, 누르면 그때 푼 문제 전부 */
+const solvedName=x=>{if(x.m==="p")return "종합 레벨 테스트";if(x.m==="r")return "오답 복습";const [tid,pi]=String(x.k).split("."), t=topicOf(tid);return t?`${t.name} · 스텝 ${+pi+1}`:"지난 단원"};
+const solvedOk=x=>x.a.filter(v=>typeof v==="string").length;
+function solvedPage(R,back,at){
+  const list=R.sl.slice().reverse(), x=at?R.sl.find(v=>v.d===at):null;
+  abar.hidden=true;
+  app.innerHTML=`<div class="lesson-top"><button class="x" id="close" aria-label="뒤로">${ICON.back}</button><h1 style="font-size:26px">${x?esc(solvedName(x)):"푼 문제 기록"}</h1></div>`+(x
+    ?`<p class="sub">${fmtDay(x.d)} · ${x.a.length<x.n?`${x.n}문제 중 ${x.a.length}문제를 풀고 `:""}${x.a.length}문제 중 ${solvedOk(x)}문제를 처음에 맞혔어요.</p><section class="wrongs">${x.a.map((v,i)=>typeof v==="string"?qCard(i+1,v,null,true,"맞음"):qCard(i+1,v[0],v[1],false,"틀림")).join("")}</section>`
+    :`<p class="sub">푼 문제는 맞힌 것까지 모두 남아요. 누르면 문제와 답을 다시 볼 수 있어요.</p><div class="hw-items">${list.map(v=>`<button class="hw-item" data-sl="${v.d}"><span class="nm"><b>${esc(solvedName(v))}</b><br><span class="sub">${fmtDay(v.d)}${v.a.length<v.n?" · 풀다가 멈춤":""}</span></span><span class="sc">${solvedOk(v)}/${v.a.length}</span></button>`).join("")||`<p class="sub">아직 푼 문제가 없어요.</p>`}</div>`);
+  $("#close").onclick=x?()=>solvedPage(R,back):back;
+  app.querySelectorAll("[data-sl]").forEach(b=>b.onclick=()=>solvedPage(R,back,+b.dataset.sl));
+  window.scrollTo(0,0);
+}
+function notePage(R,back,only){
+  const all=noteIds(R), list=only?all.filter(id=>R.wrong[id]):all;
+  abar.hidden=true;
+  app.innerHTML=`<div class="lesson-top"><button class="x" id="close" aria-label="뒤로">${ICON.back}</button><h1 style="font-size:26px">오답 노트</h1></div>
+  <p class="sub">복습해서 맞힌 문제도 사라지지 않고 여기에 남아요.</p>
+  <div class="wtools"><button class="btn ghost ${only?"":"on"}" id="nt-all">모두 ${all.length}개</button><button class="btn ghost ${only?"on":""}" id="nt-left">복습할 문제 ${all.filter(id=>R.wrong[id]).length}개</button></div>
+  <section class="wrongs">${list.map((id,n)=>qCard(n+1,id,R.wl[id][1],!R.wrong[id],R.wrong[id]?"복습할 문제":"복습 완료")).join("")||`<div class="allgood">복습할 문제가 없어요!</div>`}</section>`;
+  $("#close").onclick=back; $("#nt-all").onclick=()=>notePage(R,back,false); $("#nt-left").onclick=()=>notePage(R,back,true);
+  window.scrollTo(0,0);
+}
+/* 성적: 학교 시험(직접 적음), 종합 테스트, 단어 점수, 최근에 푼 문제 */
+function gradeCards(R){
+  const T=window.PARENT_MODE, st=(R.last===today()||R.last===daysAgo(1))?R.streak:0; let week="";
+  for(let i=6;i>=0;i--){const k=daysAgo(i),on=(R.days||[]).includes(k);
+    week+=`<div>${DAYS[dayObj(k).getDay()]}<div class="dot ${on?"on":""} ${i===0?"today":""}">${on?ICON.check:""}</div></div>`}
+  const cls=(a,b)=>a/b>=.8?"good":a/b>=.5?"mid":"low", k=wp().k;
+  const vs=wpItems().filter(x=>x.c==="v"&&wpDone(x.i)&&k[x.i][3]).reverse().slice(0,5);
+  const avg=vs.length?Math.round(vs.reduce((a,x)=>a+k[x.i][2]/k[x.i][3],0)/vs.length*100):0;
+  const hist=(R.hist||[]).slice(-8).reverse().map(h=>{
+    let what="오답 복습";
+    if(h[1]==="t")what="레벨 테스트"; else if(h[1]==="p")what="종합 레벨 테스트";
+    else if(h[1]==="l"){const [tid,pi]=String(h[2]).split("."), t=topicOf(tid);what=t?`${esc(t.name)} · 스텝 ${+pi+1}`:"지난 중1 단원"}
+    return `<li><span class="rd">${fmtDay(h[0])}</span><span class="rw">${what}</span><span class="rs ${cls(h[3],h[4])}">${h[3]}/${h[4]}</span></li>`}).join("");
+  const gs=memoList("g");
+  return `<section class="card"><h3>시험 성적</h3>${gs.length?gs.map(memoRow).join(""):`<p class="sub">아직 적은 시험 성적이 없어요.</p>`}${T?`<button class="btn ghost" data-mnew="g">시험 성적 적기</button>`:""}</section>
+  ${placeReport(R)}
+  <section class="card"><h3>공부 기록</h3><p class="sub">연속 ${st}일 · 모두 ${(R.days||[]).length}일 공부했어요.</p><div class="week">${week}</div>
+    ${vs.length?`<p><b>단어 점수</b> 최근 ${vs.length}번 평균 <b class="rs ${cls(avg,100)}">${avg}점</b> <span class="sub">(100점 기준)</span></p>`:""}
+    ${hist?`<details class="fold"><summary>최근에 푼 문제</summary><ul class="recent">${hist}</ul><p class="sub">처음에 맞힌 문제 수예요.</p></details>`:""}
+    <button class="btn ghost" id="go-solved">푼 문제 다시 보기</button></section>`;
+}
+/* 메모와 시험 성적은 두 폰이 함께 봐요. 메모는 둘 다 쓰고, 시험 성적은 선생님만 적어요 */
+const MEMO_MAX=60;
+const memoList=k=>Object.entries(wp().n).filter(([,a])=>a.k===k&&!a.x).map(([i,a])=>Object.assign({i},a)).sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:b.m-a.m);
+const memoMine=a=>window.PARENT_MODE||(a.k==="n"&&a.w==="S");
+const memoRow=a=>`<div class="memo"><div><p>${esc(a.t)}</p><span class="sub">${dayName(a.d)}${a.k==="n"?a.w==="T"?" · 선생님":" · 아이":""}</span></div>${a.k==="g"?`<b class="pt">${esc(a.s)}</b>`:""}${memoMine(a)?`<button class="wp-b" data-medit="${a.i}">수정</button>`:""}</div>`;
+function memoCard(){
+  const all=memoList("n"), row=l=>l.map(memoRow).join("");
+  return `<section class="card"><h3>메모</h3>${all.length?row(all.slice(0,5)):`<p class="sub">선생님과 아이가 함께 보는 메모예요.</p>`}
+    ${all.length>5?`<details class="fold"><summary>지난 메모 ${all.length-5}개</summary><div class="hw-items">${row(all.slice(5))}</div></details>`:""}
+    <button class="btn ghost" data-mnew="n">메모 쓰기</button></section>`;
+}
+function wireMemo(){
+  app.querySelectorAll("[data-mnew]").forEach(b=>b.onclick=()=>memoEdit(b.dataset.mnew,null));
+  app.querySelectorAll("[data-medit]").forEach(b=>b.onclick=()=>memoEdit(null,b.dataset.medit));
+}
+function memoEdit(kind,i){
+  const a=i?wp().n[i]:{k:kind,d:today(),t:"",s:""}, g=a.k==="g", back=window.PARENT_MODE?report:home;
+  abar.hidden=true;
+  app.innerHTML=`<div class="lesson-top"><button class="x" id="close" aria-label="뒤로">${ICON.back}</button><h1 style="font-size:26px">${g?"시험 성적":"메모"}</h1></div>
+  <section class="card"><label class="lab">날짜<input class="field" type="date" id="me-d" value="${a.d}"></label>
+    ${g?`<label class="lab">시험 이름<input class="field" id="me-t" maxlength="200" placeholder="예: 1학기 중간고사 영어" value="${esc(a.t)}"></label><label class="lab">점수<input class="field" id="me-s" maxlength="20" placeholder="예: 92점" value="${esc(a.s)}"></label>`
+      :`<label class="lab">내용<textarea class="field" id="me-t" maxlength="200" rows="5">${esc(a.t)}</textarea></label>`}
+    <p class="sub" id="me-msg" role="status" style="color:var(--bad)"></p>
+    <button class="btn flame" id="me-ok">저장</button>${i?`<button class="btn ghost" id="me-del" style="color:var(--bad)">삭제</button>
+    <div class="confirm" id="me-conf" hidden><b>삭제하면 두 폰에서 모두 사라져요.</b><div class="row"><button class="btn" id="me-del2">삭제하기</button><button class="btn ghost" id="me-del0">취소</button></div></div>`:""}</section>`;
+  const put=o=>{
+    const id=i||"n"+Date.now().toString(36)+Math.floor(Math.random()*1296).toString(36);
+    wp().n[id]=Object.assign({},a,{w:a.w||(window.PARENT_MODE?"T":"S")},o,{m:Math.max(Date.now(),(a.m||0)+1)});
+    wpSave(); back(); window.scrollTo(0,document.body.scrollHeight);
+  };
+  $("#close").onclick=back;
+  $("#me-ok").onclick=()=>{
+    const d=$("#me-d").value, t=$("#me-t").value.trim(), s=g?$("#me-s").value.trim():"", msg=$("#me-msg");
+    if(!d||!t||(g&&!s)){msg.textContent="빈칸을 모두 채워 주세요.";return}
+    if(!i&&memoList(a.k).length>=MEMO_MAX){msg.textContent=`${MEMO_MAX}개까지 적을 수 있어요. 지난 것을 지운 뒤 적어 주세요.`;return}
+    put({d,t,s,x:0});
+  };
+  if(i){$("#me-del").onclick=()=>$("#me-conf").hidden=false;$("#me-del0").onclick=()=>$("#me-conf").hidden=true;$("#me-del2").onclick=()=>put({t:"",s:"",x:1})}
+  window.scrollTo(0,0);
 }
 /* 선생님: 매일 단어 숙제 정하기 */
 const VSENT="levelup-voca-sent";
@@ -1179,7 +1129,7 @@ function vocaSetup(back){
   const status=!on?"":(()=>{const n=planEnds(cur);return `<section class="card"><h2>지금 하는 단어 숙제</h2><p><b>${esc(cur.b)}</b><br>${cur.u} ${cur.f}부터 하루 ${cur.c}개 · ${cur.o.length?cur.o.slice().sort().map(i=>DAYS[i]).join(", ")+" 쉼":"쉬는 날 없음"} · ${dayName(cur.s)} 시작${n?` · ${dayName(n.k)} 끝`:""}</p>
     <p class="sub">${got.some(p=>p.id===cur.id)?"아이 앱에 도착했어요.":"아직 아이 앱에서 확인되지 않았어요. 아이가 앱을 열면 도착해요."}</p><button class="btn ghost" id="vs-stop">단어 숙제 그만하기</button>
     <div class="confirm" id="vs-conf" hidden><b>오늘부터 새 단어 숙제가 나오지 않아요. 지난 기록은 남아요.</b><div class="row"><button class="btn" id="vs-stop2">그만하기</button><button class="btn ghost" id="vs-stop0">취소</button></div></div><p class="sub" id="vs-smsg" role="status"></p></section>`})();
-  app.innerHTML=`<div class="lesson-top"><button class="x" id="close" aria-label="뒤로">${ICON.back}</button><h1 style="font-size:26px">매일 단어 숙제</h1></div>${status}
+  app.innerHTML=`<div class="lesson-top"><button class="x" id="close" aria-label="뒤로">${ICON.back}</button><h1 style="font-size:26px">매일 단어 숙제</h1></div>${wpLastVoca()>=t?`<section class="card warn"><p>능률 VOCA는 방학 계획표에 들어 있어서 여기서 보내지 않아도 돼요. 같은 책을 보내면 아이 화면에는 계획표만 보여요.</p></section>`:""}${status}
   <section class="card" id="vs-form"><h2>${on?"바꾸기":"한 번만 정하면 매일 나가요"}</h2>${on?`<p class="sub">책이나 하루 분량을 바꿔서 다시 보내면 새 계획으로 이어져요. 밀린 단어는 사라지니 시작 번호를 확인해 주세요.</p>`:""}
     <label class="lab">책 이름<input class="field" id="vs-b" maxlength="40" value="${esc(v.b)}"></label>
     <div class="two-col"><label>단위<select class="field" id="vs-u"><option ${v.u==="DAY"?"selected":""}>DAY</option><option ${v.u==="Unit"?"selected":""}>Unit</option></select></label>
@@ -1285,11 +1235,24 @@ async function boxPut(rm,box,v){
 }
 const parseList=v=>{try{const a=JSON.parse(v||"[]");return Array.isArray(a)?a:[]}catch(e){return []}};
 /* 학생: 숙제를 받아 오고 내 기록을 보내요. 인터넷이 안 되면 다음에 앱을 열 때 다시 해요. */
-async function syncStudent(){
+let syncing=null, syncAgain=false;
+function syncStudent(){
+  // 연달아 체크해도 예전 기록이 새 기록을 덮지 않게 한 번에 하나씩 보내요
+  if(syncing){syncAgain=true;return syncing}
+  syncing=(async()=>{let ok;do{syncAgain=false;ok=await syncStudentOnce()}while(syncAgain);return ok})().finally(()=>{syncing=null});
+  return syncing;
+}
+async function syncStudentOnce(){
   const rm=room(); if(!rm)return false;
   try{
-    const seen=parseList(getLS(SEEN_KEY)); let got=0;
+    // 앱을 새로 깔아 이 폰이 비어 있으면, 온라인에 있는 기록을 빈 기록으로 덮지 않고 되살려요
+    if(!S.hist.length&&!S.sl.length&&!S.days.length&&!Object.keys(S.done).length){
+      const v=await boxGet(rm,"rp"); let R=null; if(v)try{R=readCode(v)}catch(e){}
+      if(R&&(R.hist.length||R.sl.length||R.days.length)&&!S.sl.length){mergeWp(R.wp,S.wp);S=R;save();if($("#plan-card"))redrawHome()}
+    }
+    const seen=parseList(getLS(SEEN_KEY)); let got=0, plan=false;
     for(const o of parseList(await boxGet(rm,"hw"))){
+      if(o&&o.w){plan=mergeWp(S.wp,cleanWp(o.w))||plan;continue}
       let h; try{h=cleanHw(o)}catch(e){continue}
       if(seen.includes(h.id))continue;
       seen.push(h.id);
@@ -1300,9 +1263,15 @@ async function syncStudent(){
     save(); setLS(SEEN_KEY,JSON.stringify(seen.slice(-200)));
     const typing=$("#hw-in")&&($("#hw-in").value||document.activeElement===$("#hw-in"));
     if(got&&$("#bk-home")&&!typing){home();toast("새 숙제가 도착했어요!")}
-    await boxPut(rm,"rp",makeCode());
+    else if(plan)planRefresh();
+    await boxPut(rm,"rp",makeCode(190000));
     return true;
   }catch(e){return false}
+}
+async function pullPlan(){
+  const rm=room(); if(!rm)return; let ch=false;
+  try{for(const o of parseList(await boxGet(rm,"hw")))if(o&&o.w)ch=mergeWp(S.wp,cleanWp(o.w))||ch}catch(e){return}
+  if(ch){save();planRefresh()}
 }
 function joinRoom(text){
   if(!syncOn())throw new Error("off");
@@ -1311,16 +1280,31 @@ function joinRoom(text){
   return "연결하는 중이에요…";
 }
 /* 선생님 */
-async function sendHw(h){
-  const rm=room(), list=parseList(await boxGet(rm,"hw")).filter(x=>x.id!==h.id);
-  await boxPut(rm,"hw",JSON.stringify(list.concat([h]).slice(-30)));
+/* 숙제 목록은 읽고 나서 다시 쓰기 때문에 차례대로 해요. 계획표("wplan") 줄은 숙제가 많아져도 밀려나지 않아요. */
+let hwQueue=Promise.resolve();
+function hwWrite(fn){
+  const p=hwQueue.then(async()=>{const rm=room();await boxPut(rm,"hw",JSON.stringify(fn(parseList(await boxGet(rm,"hw")))))});
+  hwQueue=p.catch(()=>{}); return p;
 }
+const sendHw=h=>hwWrite(l=>l.filter(x=>x&&x.w).concat(l.filter(x=>x&&!x.w&&x.id!==h.id).concat([h]).slice(-30)));
+const pushPlan=()=>hwWrite(l=>{
+  for(const x of l)if(x&&x.w)mergeWp(TP,cleanWp(x.w));
+  setLS(TPKEY,JSON.stringify(TP));
+  return [{id:"wplan",w:TP}].concat(l.filter(x=>x&&!x.w));
+});
 async function syncTeacher(){
   const rm=room(); if(!rm)return;
   try{
-    const v=await boxGet(rm,"rp"); if(!v||v===getLS(PKEY))return;
-    readCode(v); setLS(PKEY,v);
-    if($("#rp-in")&&!$("#rp-in").value)report(true);
+    const v=await boxGet(rm,"rp"), sent=freshWp(); let plan=false;
+    const R=v?readCode(v):null;
+    if(R)plan=mergeWp(TP,R.wp);
+    for(const o of parseList(await boxGet(rm,"hw")))if(o&&o.w)mergeWp(sent,cleanWp(o.w));
+    plan=mergeWp(TP,sent)||plan;
+    if(plan)setLS(TPKEY,JSON.stringify(TP));
+    // 인터넷이 안 될 때 고친 일정이 남아 있으면 지금 보내요
+    if(mergeWp(sent,TP))await pushPlan();
+    if(R&&v!==getLS(PKEY)){setLS(PKEY,v);if($("#rp-in")&&!$("#rp-in").value){const y=scrollY;report();window.scrollTo(0,y)}}
+    if(plan)planRefresh();
   }catch(e){const m=$("#link-msg");if(m)m.textContent="지금은 새 결과를 받아 오지 못했어요. 인터넷 연결을 확인해 주세요."}
 }
 function linkCard(){
@@ -1349,8 +1333,8 @@ function assign(back){
   abar.hidden=true;
   const box=(k,label)=>`<label><input type="checkbox" value="${k}"><span>${esc(label)}</span></label>`;
   app.innerHTML=`<div class="lesson-top"><button class="x" id="close" aria-label="뒤로">${ICON.back}</button><h1 style="font-size:26px">숙제 내기</h1></div>
-  <section class="card"><h2>1. 숙제 고르기</h2><div class="pick">${box("rv","오답 복습 (최대 10문제)")}${box("test","레벨 테스트 (문법 12문제)")}${box("place","종합 레벨 테스트 (40문제, 약 40분)")}
-    ${UNITS.map(u=>`<details><summary>${u.n}단원 · ${esc(u.title)}</summary>${TOPICS.filter(t=>t.u===u.n).map(t=>`<h3>${esc(t.name)}</h3>${t.p.map((p,i)=>box(partKey(t,i),`스텝 ${i+1} ${p.h} (${p.q.length}문제)`)).join("")}`).join("")}</details>`).join("")}</div></section>
+  <section class="card"><h2>1. 숙제 고르기</h2><div class="pick">${box("rv","오답 복습 (최대 10문제)")}${box("place","종합 레벨 테스트 (40문제, 약 40분)")}
+    ${TOPICS.map(t=>`<details><summary>${topicLabel(t)} · ${esc(t.name)}</summary>${t.p.map((p,i)=>box(partKey(t,i),`스텝 ${i+1} ${p.h} (${p.q.length}문제)`)).join("")}</details>`).join("")}</div></section>
   <section class="card"><h2>2. 언제까지, 한마디</h2><label class="sub" for="hw-d">마감일</label><input class="field" type="date" id="hw-d" value="${today()}" min="${today()}">
     <label class="sub" for="hw-n">아이에게 한마디 (안 써도 돼요)</label><input class="field" id="hw-n" maxlength="200" placeholder="예: 개념 먼저 읽고 풀기!"></section>
   <section class="card"><h2>3. 보내기</h2><p class="sub" id="hw-count">숙제를 하나 이상 골라 주세요.</p>
@@ -1390,85 +1374,41 @@ window.addEventListener("appinstalled",()=>{installEvt=null;const c=$("#install"
 function wireInstall(){const g=$("#install-go");if(g)g.onclick=()=>{const e=installEvt;if(!e)return;installEvt=null;e.prompt();$("#install").hidden=true}}
 function installCard(){
   if(isApp())return "";
-  if(isIOS)return `<section class="card" id="install"><h2>앱으로 설치하기</h2><p class="sub">Safari 아래쪽 공유 버튼을 누르고 '홈 화면에 추가'를 고르세요. 아이폰은 설치한 앱에 기록이 따로 저장돼요. ${window.PARENT_MODE?"":"이미 공부한 기록이 있으면 먼저 맨 아래 '진도 코드 복사'를 누르고, 설치한 앱에서 불러와 주세요."}</p></section>`;
+  if(isIOS)return `<section class="card" id="install"><h2>앱으로 설치하기</h2><p class="sub">Safari 아래쪽 공유 버튼을 누르고 '홈 화면에 추가'를 고르세요. 아이폰은 설치한 앱에 기록이 따로 저장돼요. ${window.PARENT_MODE?"":"이미 공부한 기록이 있으면 먼저 맨 아래 '설정'의 '진도 코드 복사'를 누르고, 설치한 앱에서 불러와 주세요."}</p></section>`;
   return `<section class="card" id="install" ${installEvt?"":"hidden"}><h2>앱으로 설치하기</h2><p class="sub">홈 화면에 아이콘이 생겨요. 지금까지의 기록은 그대로 이어져요.</p><button class="btn" id="install-go">설치</button></section>`;
 }
 
 /* ---------- 홈 ---------- */
 let homeDay="";
 function home(){
-  abar.hidden=true;
-  const st=curStreak(), studiedToday=S.last===today();
-  const labels=["일","월","화","수","목","금","토"];
-  let week="";
-  for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=ymd(d);const on=S.days.includes(k);
-    week+=`<div>${labels[d.getDay()]}<div class="dot ${on?"on":""} ${i===0?"today":""}">${on?ICON.check:""}</div></div>`}
-  const wrongN=Object.keys(S.wrong).length;
-  const recLeft=S.rec.filter(id=>!topicDone(topicOf(id)));
-  let nextId=recLeft[0]||null;
-  if(!nextId)for(const tp of TOPICS){if(unitOpen(tp.u)&&!topicDone(tp)){nextId=tp.id;break}}
-
-  let html=`<header class="top"><div class="brand">레벨업</div>
+  abar.hidden=true; homeDay=today(); wpImport();
+  const st=curStreak();
+  app.innerHTML=`<header class="top"><div class="brand">레벨업</div>
     <span class="pill flame" aria-label="연속 학습 ${st}일">${ICON.flame}${st}</span></header>
-  <section class="streak"><div class="streak-head"><div class="streak-num">${st}일</div>
-    <p class="streak-msg">${studiedToday?"오늘 공부 완료! 내일도 이어가요.":st>0?"오늘 스텝 하나만 풀면 연속 기록이 이어져요.":"스텝 하나를 끝내면 연속 학습이 시작돼요."}</p></div>
-    <div class="week">${week}</div></section>`;
-
-  html+=`<div class="toast" id="toast" hidden role="status">진도를 불러왔어요!</div>`;
-  homeDay=today();
-  html+=vocaCard()+hwCards()+installCard();
-  if(!STORE_OK){
-    html+=`<section class="card warn"><h2>자동 저장이 안 되는 화면이에요</h2><p class="sub">공부가 끝나면 맨 아래 '진도 코드 복사'로 기록을 보관해 주세요. 다음에 '진도 코드 불러오기'로 이어서 할 수 있어요.</p></section>`;
-  }
-  if(!hasProgress()){
-    html+=`<section class="card"><h2>전에 공부한 기록이 있나요?</h2><p class="sub">복사해 둔 진도 코드가 있으면 불러와서 이어서 할 수 있어요.</p><button class="btn ghost" id="bk-top">진도 코드 불러오기</button></section>`;
-  }
-  if(!S.placed){
-    html+=`<section class="card"><h2>먼저 레벨 테스트를 볼까요?</h2>
-      <p class="sub">문법 12개 주제를 한 문제씩 확인해요. 끝나면 틀린 문제와 해설을 보여주고, 모든 단원이 열려요. 틀린 주제는 주황색 '추천'으로 표시돼요.</p>
-      <div class="row"><button class="btn" id="go-test">레벨 테스트 시작</button><button class="btn ghost" id="skip-test">1단원부터 차례로</button></div></section>`;
-  }else if(recLeft.length){
-    html+=`<section class="card"><h2>추천 주제 ${recLeft.length}개</h2>
-      <p class="sub">레벨 테스트에서 틀린 문제와 이어진 주제예요: ${recLeft.map(id=>esc(topicOf(id).name)).join(", ")}</p>
-      <button class="btn flame" id="go-rec">추천 주제 공부하기</button></section>`;
-  }
-  if(wrongN>0){
-    html+=`<section class="card review-card"><div class="num">${wrongN}</div><div class="txt"><h2>오답 복습</h2>
-      <p class="sub">처음 시도에 맞히면 목록에서 빠져요.</p></div><button class="btn flame" id="go-review">복습</button></section>`;
-  }
-  html+=`<div class="path">`;
-  for(const u of UNITS){
-    const open=unitOpen(u.n);
-    html+=`<section class="unit ${open?"":"locked"}"><div class="unit-head"><span class="unit-no">${u.n}단원</span><span class="unit-title">${esc(u.title)}</span></div><div class="stops">`;
-    for(const tp of TOPICS.filter(x=>x.u===u.n)){
-      const done=topicDone(tp), n=partsDone(tp), rec=!done&&S.rec.includes(tp.id);
-      const cls=done?"done":rec?"rec":open?"":"locked";
-      const sub=done?"완료 · 다시 보기":!open?"앞 단원을 끝내면 열려요":(rec?"추천 · ":"")+"스텝 "+n+"/"+tp.p.length+" · "+(tp.rg||"기본~중3");
-      html+=`<button class="stop ${cls} ${tp.id===nextId?"next":""}" data-t="${tp.id}" ${open?"":'aria-disabled="true"'}>
-        <span class="node">${done?ICON.check:open?ICON.star:ICON.lock}</span>
-        <span class="lbl"><b>${esc(tp.name)}</b><span>${sub}</span></span></button>`;
-    }
-    html+=`</div></section>`;
-  }
-  html+=`</div><section class="card"><h2>숙제 받기</h2><p class="sub">${room()?"선생님과 연결돼 있어서 숙제가 자동으로 와요. 카톡으로 받은 숙제도 넣을 수 있어요.":syncOn()?"카톡으로 받은 연결 메시지나 숙제 메시지를 붙여넣으세요.":"카톡으로 받은 숙제 메시지를 붙여넣으세요."}</p>
-    <textarea class="field" id="hw-in" rows="2" aria-label="숙제 메시지 붙여넣기" placeholder="숙제 메시지 전체를 붙여넣기"></textarea><button class="btn flame" id="hw-add">숙제 받기</button><p class="sub" id="hw-err" role="status"></p></section>${backupBox("bk-home")}<footer class="foot">${S.placed?'<button class="link" id="retest">레벨 테스트 다시 보기</button>':""}<button class="link" id="go-report">내 학습 리포트 보기</button><button class="link" id="go-reset">기록 초기화</button></footer>`;
-  app.innerHTML=html;
+  <div class="toast" id="toast" hidden role="status">진도를 불러왔어요!</div>
+  ${STORE_OK?"":`<section class="card warn"><h2>자동 저장이 안 되는 화면이에요</h2><p class="sub">공부가 끝나면 맨 아래 '설정'의 '진도 코드 복사'로 기록을 보관해 주세요.</p></section>`}
+  ${hasProgress()?"":`<section class="card"><h2>전에 공부한 기록이 있나요?</h2><p class="sub">복사해 둔 진도 코드가 있으면 불러와서 이어서 할 수 있어요.</p><button class="btn ghost" id="bk-top">진도 코드 불러오기</button></section>`}
+  ${zone("계획",`<div id="plan-card">${planCard()}</div>`)}
+  ${zone("학습 내용",`${vocaCard()}${hwCards()}${noteCard(S)}${studyCards(S)}`)}
+  ${zone("성적과 메모",gradeCards(S)+memoCard())}
+  ${installCard()}
+  <details class="fold settings" id="settings"><summary>설정 (숙제 받기, 진도 코드)</summary>
+    <section class="card"><h2>숙제 받기</h2><p class="sub">${room()?"선생님과 연결돼 있어서 숙제가 자동으로 와요. 카톡으로 받은 숙제도 넣을 수 있어요.":syncOn()?"카톡으로 받은 연결 메시지나 숙제 메시지를 붙여넣으세요.":"카톡으로 받은 숙제 메시지를 붙여넣으세요."}</p>
+    <textarea class="field" id="hw-in" rows="2" aria-label="숙제 메시지 붙여넣기" placeholder="숙제 메시지 전체를 붙여넣기"></textarea><button class="btn flame" id="hw-add">숙제 받기</button><p class="sub" id="hw-err" role="status"></p></section>
+    ${backupBox("bk-home")}<footer class="foot"><button class="link" id="go-reset">기록 초기화</button></footer></details>`;
   window.scrollTo(0,0);
-  const b=id=>document.getElementById(id);
-  b("go-test")&&(b("go-test").onclick=startTest);
-  b("retest")&&(b("retest").onclick=startTest);
-  b("skip-test")&&(b("skip-test").onclick=()=>{S.placed=true;S.allOpen=false;save();home()});
-  b("go-rec")&&(b("go-rec").onclick=()=>topicPage(topicOf(recLeft[0])));
-  b("go-review")&&(b("go-review").onclick=startReview);
-  b("hw-add").onclick=()=>{try{const m=addHw(b("hw-in").value);home();toast(m)}catch(e){b("hw-err").textContent="숙제를 읽지 못했어요. 카톡 메시지 전체를 복사했는지 확인해 주세요."}};
+  // 아직 연결 전이면 연결 메시지를 붙여넣을 칸이 바로 보이게 열어 둬요
+  if(!room())$("#settings").open=true;
+  if($("#go-note"))$("#go-note").onclick=()=>notePage(S,home,false);
+  $("#go-solved").onclick=()=>solvedPage(S,home);
+  if($("#go-review"))$("#go-review").onclick=()=>startReview();
+  $("#hw-add").onclick=()=>{try{const m=addHw($("#hw-in").value);home();toast(m)}catch(e){$("#hw-err").textContent="숙제를 읽지 못했어요. 카톡 메시지 전체를 복사했는지 확인해 주세요."}};
   app.querySelectorAll("[data-vo]").forEach(el=>el.onclick=()=>vocaPage(el.dataset.vo));
   app.querySelectorAll("[data-hw]").forEach(el=>el.onclick=()=>openHw(el.dataset.hw));
-  wireInstall();
-  b("go-reset").onclick=resetPage;
-  b("go-report").onclick=()=>report(false);
-  wireBackup("bk-home");
-  b("bk-top")&&(b("bk-top").onclick=()=>document.getElementById("bk-home").scrollIntoView({block:"center"}));
-  app.querySelectorAll(".stop").forEach(el=>el.onclick=()=>{const tp=topicOf(el.dataset.t);if(unitOpen(tp.u))topicPage(tp)});
+  app.querySelectorAll("[data-t]").forEach(el=>el.onclick=()=>topicPage(topicOf(el.dataset.t)));
+  wirePlanCard(); wireMemo(); wireInstall(); wireBackup("bk-home");
+  $("#go-reset").onclick=resetPage;
+  if($("#bk-top"))$("#bk-top").onclick=()=>{$("#settings").open=true;$("#bk-home").scrollIntoView({block:"center"})};
 }
 
 /* ---------- 주제 페이지: 스텝별 개념 + 문제 풀기 ---------- */
@@ -1477,8 +1417,10 @@ function topicPage(tp,focus){
   const nextPi=tp.p.findIndex((_,i)=>!S.done[partKey(tp,i)]);
   let html=`<div class="lesson-top"><button class="x" id="close" aria-label="홈으로">${ICON.back}</button>
     <div class="steps-mini" style="flex:1">${tp.p.map((_,i)=>`<i class="${S.done[partKey(tp,i)]?"on":""}"></i>`).join("")}</div></div>
-    <div class="topic-head"><span class="tag">${tp.u}단원 · ${esc(UNITS[tp.u-1].title)}</span><h1>${esc(tp.name)}</h1>
-    <p class="sub">${tp.intro?esc(tp.intro):`개념을 읽고 스텝마다 ${tp.p[0].q.length}문제씩 풀어요. 기본부터 중3 개념까지 차례로 올라가요.`}</p></div>`;
+    <div class="topic-head"><span class="tag">${topicLabel(tp)}</span><h1>${esc(tp.name)}</h1>
+    <p class="sub">${tp.intro?esc(tp.intro):`개념을 읽고 스텝마다 ${tp.p[0].q.length}문제씩 풀어요. 쉬운 것부터 차례로 올라가요.`}</p></div>`;
+  const wr=wrongOf(tp);
+  if(wr.length)html+=`<section class="card review-card"><div class="num">${wr.length}</div><div class="txt"><h3>이 단원 오답</h3><p class="sub">처음 시도에 맞히면 목록에서 빠져요.</p></div><button class="btn flame" id="tp-again">다시 풀기</button></section>`;
   if(tp.rel)html+=`<section class="part"><div class="part-top"><span class="part-no">한눈에 보기</span><h2>유의어 · 반의어 · 파생어</h2></div>
     <div class="relbox">${tp.rel.map(r=>`<div><b>${esc(r[0])}</b><span class="en">${esc(r[1])}</span></div>`).join("")}</div></section>`;
   if(tp.p.some(p=>p.w))html+=`<div class="wtools"><button class="btn ghost" data-hide="ko">한글 뜻 가리기</button><button class="btn ghost" data-hide="en">영영풀이 가리기</button></div>
@@ -1494,11 +1436,12 @@ function topicPage(tp,focus){
   });
   app.innerHTML=html;
   $("#close").onclick=home;
+  if(wr.length)$("#tp-again").onclick=()=>startReview(wr);
   app.querySelectorAll("[data-pi]").forEach(b=>b.onclick=()=>startLesson(tp,+b.dataset.pi));
   app.querySelectorAll("[data-hide]").forEach(b=>b.onclick=()=>{const on=!b.classList.contains("on");b.classList.toggle("on",on);
     app.querySelectorAll(".wlist").forEach(l=>{l.classList.toggle("hide-"+b.dataset.hide,on);l.querySelectorAll(".wd").forEach(c=>c.classList.remove("show"))})});
   app.querySelectorAll(".wd").forEach(c=>c.onclick=()=>c.classList.toggle("show"));
-  const f=focus!=null?focus:(nextPi>0?nextPi:null);
+  const f=focus!=null?focus:(nextPi>0&&!wr.length?nextPi:null);
   if(f!=null&&document.getElementById("part"+f))document.getElementById("part"+f).scrollIntoView({block:"start"});
   else window.scrollTo(0,0);
 }
@@ -1511,14 +1454,12 @@ function startLesson(tp,pi){
   SS=newSession("lesson",p.q.map((q,i)=>({id:tp.id+"."+pi+"."+i,no:i+1,q,tag:tp.name+" · 스텝 "+(pi+1)+" "+p.h})),{tp,pi});
   next();
 }
-function startReview(){
-  const ids=shuffle(Object.keys(S.wrong).filter(id=>qById(id))).slice(0,10);
-  if(!ids.length){S.wrong={};save();home();return}
-  SS=newSession("review",ids.map((id,k)=>{const r=qById(id);return {id,no:k+1,q:r.q,p:r.p,tag:"오답 복습 · "+(r.k||r.t.name)}}));
-  next();
-}
-function startTest(){
-  SS=newSession("test",TEST.map((t,i)=>({id:"test."+i,no:i+1,q:t.q,t:t.t,tag:"레벨 테스트 · "+topicOf(t.t).u+"단원 "+topicOf(t.t).name})));
+/* only를 주면 그 문제들만 다시 풀어요(단원별, 방금 틀린 문제). 없으면 전체 오답에서 10문제 */
+const wrongOf=tp=>Object.keys(S.wrong).filter(id=>id.startsWith(tp.id+".")&&qById(id));
+function startReview(only){
+  const pool=Object.keys(S.wrong).filter(id=>qById(id)&&(!only||only.includes(id))), ids=only?shuffle(pool):shuffle(pool).slice(0,10);
+  if(!ids.length)return home();
+  SS=newSession("review",ids.map((id,k)=>{const r=qById(id);return {id,no:k+1,q:r.q,p:r.p,tag:"오답 복습 · "+(r.k||r.t.name)}}),{only:!!only});
   next();
 }
 function leave(){if(SS&&SS.mode==="lesson")topicPage(SS.tp,SS.pi);else home()}
@@ -1652,22 +1593,22 @@ function check(){
   }
   if(SS.mode==="place"){placeAnswer(mine,ok);return}
   const first=!SS.seen[it.id]; SS.seen[it.id]=true;
-  if(first)SS.log.push({it,ok,mine});
+  if(first){SS.log.push({it,ok,mine});logSolved(it,mine,ok)}
   if(ok){
     if(first)SS.firstTry++;
     SS.doneN++; SS.queue.shift();
-    if(SS.mode==="review"&&!SS.missed[it.id])delete S.wrong[it.id];
+    if(SS.mode==="review"&&!SS.missed[it.id]){delete S.wrong[it.id];if(S.wl[it.id])S.wl[it.id][3]=Date.now()}
   }else{
+    if(!SS.missed[it.id])noteWrong(it.id,mine);
     SS.missed[it.id]=true;
     S.wrong[it.id]={n:((S.wrong[it.id]||{}).n||0)+1};
-    if(SS.mode==="test"){SS.doneN++;SS.queue.shift()}
-    else SS.queue.push(SS.queue.shift()); // 끝에서 다시 풀기
+    SS.queue.push(SS.queue.shift()); // 끝에서 다시 풀기
   }
   save();
   const praise=["정답이에요!","잘했어요!","맞았어요!","완벽해요!"][Math.floor(Math.random()*4)];
   showBar(`<p class="fb-title">${ok?praise:"아쉬워요"}</p>
     ${ok?"":`<p class="fb-ans en">정답: ${esc(shown)}</p>`}
-    <p class="fb-exp">${esc(q[3])}${!ok&&SS.mode!=="test"?" 이 문제는 끝에서 한 번 더 나와요.":""}</p>
+    <p class="fb-exp">${esc(q[3])}${!ok?" 이 문제는 끝에서 한 번 더 나와요.":""}</p>
     <button class="btn" id="cont">계속</button>`, ok?"good":"bad");
   const c=$("#cont"); c.onclick=next; c.focus();
 }
@@ -1677,7 +1618,7 @@ function wrongList(){
   if(!w.length)return `<div class="allgood">틀린 문제 없이 모두 맞혔어요!</div>`;
   return `<section class="wrongs"><h2>틀린 문제 ${w.length}개</h2>${w.map(x=>{
     const q=x.it.q, r=qById(x.it.id), t=r.t;
-    const where=r.k?esc(r.k):r.pi!=null?`${esc(t.name)} · 스텝 ${r.pi+1}`:`${t.u}단원 · ${esc(t.name)}`;
+    const where=r.k?esc(r.k):r.pi!=null?`${esc(t.name)} · 스텝 ${r.pi+1}`:esc(t.name);
     const prompt=q[0]!=="a"?`<span class="en">${esc(q[1])}</span>`:esc(q[1]);
     return `<div class="w"><div class="h">${x.it.no}번<span>${where}</span></div>
       ${x.it.p?`<details><summary>지문 보기</summary><p class="en">${esc(x.it.p)}</p></details>`:""}<p class="qq">${prompt}</p>
@@ -1690,18 +1631,12 @@ function wrongList(){
 function finish(){
   abar.hidden=true;
   const extended=markStudied();
-  let title,extra="",bar=`<button class="btn" id="home">홈으로</button>`;
-  if(SS.mode==="test"){
-    const wrongTopics=[...new Set(SS.log.filter(x=>!x.ok).map(x=>x.it.t))];
-    S.placed=true; S.allOpen=true; S.rec=TOPICS.map(t=>t.id).filter(id=>wrongTopics.includes(id));
-    title=wrongTopics.length?"레벨 테스트 결과":"전부 맞혔어요!";
-    extra=`<p class="sub">모든 단원이 열렸어요. ${wrongTopics.length?"틀린 "+wrongTopics.length+"개 주제는 홈에서 주황색 '추천'으로 표시돼요.":"원하는 주제를 골라 중2·중3 스텝까지 도전해 보세요."}</p>`;
-  }else if(SS.mode==="place"){
+  const now=Date.now(); let title,extra="",bar=`<button class="btn" id="home">홈으로</button>`;
+  if(SS.mode==="place"){
     const res=SS.log.map(x=>x.ok?"1":"0").join(""), st=placeStat(res);
-    S.place=(Array.isArray(S.place)?S.place:[]).concat([{d:Date.now(),ms:S.pt.ms,r:res,a:SS.log.map(x=>x.ok?"":String(x.mine||"").slice(0,120))}]).slice(-10); S.pt=null;
-    SS.log.filter(x=>!x.ok).forEach(x=>{S.wrong[x.it.id]={n:((S.wrong[x.it.id]||{}).n||0)+1}});
-    const ts=new Set(S.rec.concat(SS.log.filter(x=>!x.ok&&x.it.t).map(x=>x.it.t)));
-    S.placed=true; S.rec=TOPICS.map(t=>t.id).filter(id=>ts.has(id));
+    S.place=(Array.isArray(S.place)?S.place:[]).concat([{d:now,ms:S.pt.ms,r:res,a:SS.log.map(x=>x.ok?"":String(x.mine||"").slice(0,120))}]).slice(-10); S.pt=null; fillNote(S);
+    SS.log.filter(x=>!x.ok).forEach(x=>{noteWrong(x.it.id,x.mine);S.wrong[x.it.id]={n:((S.wrong[x.it.id]||{}).n||0)+1}});
+    S.placed=true;
     title="추천 수준: "+st.name;
     extra=`<p class="sub">${st.tip}</p>${placeBars(st)}`;
   }else if(SS.mode==="lesson"){
@@ -1713,16 +1648,18 @@ function finish(){
              :`<div class="row"><button class="btn" id="home">${esc(tp.name)} 완료! 홈으로</button></div>`;
     SS.np=np;
   }else title="복습 완료!";
-  S.hist=(S.hist||[]).concat([[Date.now(),SS.mode==="test"?"t":SS.mode==="place"?"p":SS.mode==="lesson"?"l":"r",SS.mode==="lesson"?partKey(SS.tp,SS.pi):SS.mode==="test"?(SS.log.filter(x=>!x.ok).map(x=>x.it.t).join(",")):"",SS.firstTry,SS.total]]).slice(-200);
-  markHw(SS.mode==="lesson"?partKey(SS.tp,SS.pi):SS.mode==="test"?"test":SS.mode==="place"?"place":"rv",SS.firstTry,SS.total);
+  S.hist=(S.hist||[]).concat([[SS.rec?SS.rec.d:now,SS.mode==="place"?"p":SS.mode==="lesson"?"l":"r",SS.mode==="lesson"?partKey(SS.tp,SS.pi):"",SS.firstTry,SS.total]]).slice(-1000);
+  if(!SS.only)markHw(SS.mode==="lesson"?partKey(SS.tp,SS.pi):SS.mode==="place"?"place":"rv",SS.firstTry,SS.total);
   save(); syncStudent();
-  const left=Object.keys(S.wrong).length;
+  const left=Object.keys(S.wrong).length, again=SS.log.filter(x=>!x.ok).map(x=>x.it.id).filter(id=>S.wrong[id]);
   app.innerHTML=`<section class="card result pop"><p class="big">${SS.firstTry}/${SS.total}</p><h2>${esc(title)}</h2>${extra}
     <div class="stats"><div class="stat"><b style="color:var(--flame)">${curStreak()}일</b><span>${extended?"연속 학습 +1":"연속 학습"}</span></div>
-    <div class="stat"><b style="color:var(--bad)">${left}</b><span>오답 노트에 남은 문제</span></div></div></section>
+    <div class="stat"><b style="color:var(--bad)">${left}</b><span>오답 노트에 남은 문제</span></div></div>
+    ${again.length?`<button class="btn flame" id="again" style="width:100%">틀린 문제 ${again.length}개 다시 풀기</button>`:""}</section>
     ${wrongList()}${backupBox("bk-res")}`;
   showBar(bar);
   $("#home").onclick=home;
+  if(again.length)$("#again").onclick=()=>startReview(again);
   wireBackup("bk-res");
   const ns=$("#nextstep"); if(ns){const tp=SS.tp,np=SS.np;ns.onclick=()=>topicPage(tp,np)}
   window.scrollTo(0,0);
@@ -1734,93 +1671,62 @@ function parent(){
   let html=`<div class="lesson-top"><button class="x" id="close" aria-label="닫기">${ICON.x}</button><h2 style="font-size:22px">전체 문제와 정답</h2></div>
   <p class="sub">문제를 검수할 때 쓰세요. 고칠 문제가 있으면 주제, 스텝, 번호를 알려주시면 돼요.</p><div class="plist">`;
   for(const tp of TOPICS){
-    html+=`<section><h3>${tp.u}단원 · ${esc(tp.name)}</h3>${tp.p.map((p,pi)=>`<p style="font-weight:700;font-size:14px">스텝 ${pi+1} ${lvTag(p.lv)} ${esc(p.h)}</p><ol>${p.q.map(q=>`<li>${q[0]==="b"?`<span class="en">${esc(q[1])}</span> → <span class="a">${esc([].concat(q[2]).join(" / "))}</span>`:`${esc(q[1])} → <span class="a en">${esc(q[2])}</span>`}</li>`).join("")}</ol>`).join("")}</section>`;
+    html+=`<section><h3>${topicLabel(tp)} · ${esc(tp.name)}</h3>${tp.p.map((p,pi)=>`<p style="font-weight:700;font-size:14px">스텝 ${pi+1} ${lvTag(p.lv)} ${esc(p.h)}</p><ol>${p.q.map(q=>`<li>${q[0]==="b"?`<span class="en">${esc(q[1])}</span> → <span class="a">${esc([].concat(q[2]).join(" / "))}</span>`:`${esc(q[1])} → <span class="a en">${esc(q[2])}</span>`}</li>`).join("")}</ol>`).join("")}</section>`;
   }
-  html+=`<section><h3>레벨 테스트</h3><ol>${TEST.map(t=>`<li>${topicOf(t.t).u}단원 ${esc(topicOf(t.t).name)}: <span class="en">${esc(t.q[1])}</span> → <span class="a">${esc(t.q[2])}</span></li>`).join("")}</ol></section>
-  <section><h3>종합 레벨 테스트</h3>${Object.values(PSG).map(p=>`<p class="en" style="font-size:14px">${esc(p)}</p>`).join("")}<ol>${PLACE.map(x=>`<li>${PLACE_AREAS[x.a]} · ${PLACE_LV[x.lv]} · ${esc(x.k)}: <span class="en" style="white-space:pre-line">${esc(x.q[1])}</span> → <span class="a en" style="white-space:pre-line">${esc([].concat(x.q[2]).join(" / "))}</span></li>`).join("")}</ol></section>
+  html+=`  <section><h3>종합 레벨 테스트</h3>${Object.values(PSG).map(p=>`<p class="en" style="font-size:14px">${esc(p)}</p>`).join("")}<ol>${PLACE.map(x=>`<li>${PLACE_AREAS[x.a]} · ${PLACE_LV[x.lv]} · ${esc(x.k)}: <span class="en" style="white-space:pre-line">${esc(x.q[1])}</span> → <span class="a en" style="white-space:pre-line">${esc([].concat(x.q[2]).join(" / "))}</span></li>`).join("")}</ol></section>
 </div>`;
   app.innerHTML=html;
-  $("#close").onclick=()=>report(true);
+  $("#close").onclick=report;
   window.scrollTo(0,0);
 }
 /* 학생용: 기록 초기화 */
 function resetPage(){
   abar.hidden=true;
   app.innerHTML=`<div class="lesson-top"><button class="x" id="close" aria-label="닫기">${ICON.x}</button></div><div class="plist">
-  <section><h3>기록 초기화</h3><p style="font-size:14px">연속 학습일, 진도, 오답 노트를 모두 지우고 레벨 테스트부터 다시 시작해요.</p>
-  <button class="btn ghost" id="reset1">기록 초기화</button><div class="confirm" id="conf" hidden><b>정말 모두 지울까요? 되돌릴 수 없어요.</b>
-  <div class="row"><button class="btn" id="reset2" style="background:var(--bad);color:#fff;box-shadow:none">모두 지우기</button><button class="btn ghost" id="reset0">취소</button></div></div></section></div>`;
+  <section><h3>기록 초기화</h3><p style="font-size:14px">연속 학습일, 스텝 진도, 숙제를 지워요. 푼 문제 기록, 오답 노트, 점수, 계획표, 메모는 남아요.</p>
+  <button class="btn ghost" id="reset1">기록 초기화</button><div class="confirm" id="conf" hidden><b>정말 지울까요? 되돌릴 수 없어요.</b>
+  <div class="row"><button class="btn" id="reset2" style="background:var(--bad);color:#fff;box-shadow:none">지우기</button><button class="btn ghost" id="reset0">취소</button></div></div></section></div>`;
   $("#close").onclick=home;
   $("#reset1").onclick=()=>$("#conf").hidden=false;
   $("#reset0").onclick=()=>$("#conf").hidden=true;
-  $("#reset2").onclick=()=>{S=fresh();save();home()};
+  $("#reset2").onclick=()=>{const o=S;S=fresh();for(const k of ["wp","wrong","wl","sl","place","hist"])S[k]=o[k];save();home()};
   window.scrollTo(0,0);
 }
 
 /* ---------- 학습 리포트와 선생님용 첫 화면 ---------- */
 const PKEY="grammar-step-parent";
 const fmtDay=ms=>{const d=new Date(ms);return (d.getMonth()+1)+"/"+d.getDate()+" "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")};
-function reportHTML(R,label){
-  const totalSteps=TOPICS.reduce((a,t)=>a+t.p.length,0);
-  const doneSteps=Object.keys(R.done||{}).filter(k=>R.done[k]).length;
-  const hist=R.hist||[];
-  const sumS=hist.filter(h=>h[1]!=="t"&&h[1]!=="p").reduce((a,h)=>a+h[3],0), sumN=hist.filter(h=>h[1]!=="t"&&h[1]!=="p").reduce((a,h)=>a+h[4],0);
-  const acc=sumN?Math.round(sumS/sumN*100):null;
-  const st=(R.last===today()||R.last===daysAgo(1))?R.streak:0;
-  const labels=["일","월","화","수","목","금","토"]; let week="";
-  for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const on=(R.days||[]).includes(ymd(d));
-    week+=`<div>${labels[d.getDay()]}<div class="dot ${on?"on":""} ${i===0?"today":""}">${on?ICON.check:""}</div></div>`}
-  const tests=hist.filter(h=>h[1]==="t"); const lt=tests[tests.length-1];
-  const ltWrong=lt?lt[2].split(",").filter(Boolean).map(id=>topicOf(id)).filter(Boolean):[];
-  // 약한 주제: 오답 노트를 주제별로
-  const weak={}; Object.keys(R.wrong||{}).forEach(id=>{const k=id.split(".")[0];const t=k==="test"?(TEST[+id.split(".")[1]]||{}).t:k==="lt"?(PLACE[+id.split(".")[1]]||{}).t:k;if(t)weak[t]=(weak[t]||0)+1});
-  const weakList=Object.entries(weak).sort((a,b)=>b[1]-a[1]).slice(0,5);
-  const unitRows=UNITS.map(u=>{const ts=TOPICS.filter(t=>t.u===u.n);const tot=ts.reduce((a,t)=>a+t.p.length,0);const dn=ts.reduce((a,t)=>a+t.p.filter((_,i)=>R.done&&R.done[partKey(t,i)]).length,0);
-    return `<div class="urow"><span class="un">${u.n}단원</span><span class="ubar"><i style="width:${Math.round(dn/tot*100)}%"></i></span><span class="uv">${dn}/${tot}</span></div>`}).join("");
-  const recent=hist.slice(-15).reverse().map(h=>{
-    let what="오답 복습";
-    if(h[1]==="t")what="레벨 테스트";
-    else if(h[1]==="p")what="종합 레벨 테스트";
-    else if(h[1]==="l"){const [tid,pi]=h[2].split(".");const t=topicOf(tid);what=t?`${esc(t.name)} · 스텝 ${+pi+1}`:"레슨"}
-    const pct=Math.round(h[3]/h[4]*100), c=pct>=80?"good":pct>=50?"mid":"low";
-    return `<li><span class="rd">${fmtDay(h[0])}</span><span class="rw">${what}</span><span class="rs ${c}">${h[3]}/${h[4]}</span></li>`}).join("");
-  return `<section class="card"><p class="sub">${label}</p>
-    <div class="stats"><div class="stat"><b style="color:var(--flame)">${st}일</b><span>연속 학습</span></div>
-    <div class="stat"><b>${(R.days||[]).length}일</b><span>총 공부한 날</span></div>
-    <div class="stat"><b style="color:var(--accent)">${doneSteps}/${totalSteps}</b><span>완료한 스텝</span></div>
-    <div class="stat"><b style="color:${acc==null?"var(--muted)":acc>=80?"var(--good)":acc>=50?"var(--flame)":"var(--bad)"}">${acc==null?"-":acc+"%"}</b><span>첫 시도 정답률</span></div></div>
-    <div class="week">${week}</div>
-    <p class="sub">마지막 공부: ${R.last||"아직 없음"}</p></section>
-  ${vocaReport(R)}
-  ${hwList(R).length?`<section class="card"><h2>숙제</h2>${hwList(R).slice(-5).reverse().map(h=>`<div class="hw-top"><b>${h.k.filter(k=>h.done[k]).length}/${h.k.length} 완료</b>${hwDue(h)}</div>
-    <ul class="recent">${h.k.map(k=>`<li><span class="rd">${h.done[k]?fmtDay(h.done[k][0]):"아직"}</span><span class="rw">${esc(hwName(k)||"")}</span><span class="rs">${hwScore(h.done[k])}</span></li>`).join("")}</ul>`).join("")}</section>`:""}
-  ${placeReport(R)}
-  <section class="card"><h2>레벨 테스트</h2>${lt?`<p><b class="big2">${lt[3]}/${lt[4]}</b> <span class="sub">${fmtDay(lt[0])}</span></p><p class="sub">${ltWrong.length?"틀린 주제: "+ltWrong.map(t=>t.u+"단원 "+esc(t.name)).join(", "):"모두 맞혔어요."}</p>`:`<p class="sub">${R.placed?"레벨 테스트 기록이 없어요. (이번 업데이트 전에 본 테스트는 점수가 남지 않아요)":"아직 레벨 테스트를 보지 않았어요."}</p>`}</section>
-  <section class="card"><h2>단원별 진도</h2><div class="urows">${unitRows}</div></section>
-  <section class="card"><h2>약한 주제</h2>${weakList.length?`<ol class="weak">${weakList.map(([t,n])=>`<li>${topicOf(t).u}단원 ${esc(topicOf(t).name)} <span class="sub">오답 ${n}문제</span></li>`).join("")}</ol>`:`<p class="sub">오답 노트가 비어 있어요.</p>`}<p class="sub">오답 노트에 남은 문제: ${Object.keys(R.wrong||{}).length}개</p></section>
-  <section class="card"><h2>최근 기록</h2>${recent?`<ul class="recent">${recent}</ul>`:`<p class="sub">아직 기록이 없어요.</p>`}<p class="sub">점수는 처음 시도에 맞힌 문제 수예요.</p></section>`;
+function hwReport(R){
+  return hwList(R).length?`<section class="card"><h3>보낸 숙제</h3>${hwList(R).slice(-5).reverse().map(h=>`<div class="hw-top"><b>${h.k.filter(k=>h.done[k]).length}/${h.k.length} 완료</b>${hwDue(h)}</div>
+    <ul class="recent">${h.k.map(k=>`<li><span class="rd">${h.done[k]?fmtDay(h.done[k][0]):"아직"}</span><span class="rw">${esc(hwName(k)||"")}</span><span class="rs">${hwScore(h.done[k])}</span></li>`).join("")}</ul>`).join("")}</section>`:"";
 }
-function report(parentOnly){
+/* 선생님용 첫 화면. 아이 홈과 같은 순서: 계획, 학습 내용, 성적과 메모 */
+function report(){
   abar.hidden=true;
-  let saved=null; try{saved=localStorage.getItem(PKEY)}catch(e){}
-  let R=null,label="";
-  if(saved){try{R=readCode(saved);label="아이가 보낸 코드 기준 · "+(R.ex?fmtDay(R.ex)+"에 만든 리포트":"")}catch(e){R=null}}
-  if(!R&&!parentOnly){R=S;label="이 폰에 저장된 기록 기준"}
-  app.innerHTML=`<div class="lesson-top">${parentOnly?"":`<button class="x" id="close" aria-label="닫기">${ICON.x}</button>`}<h1 style="font-size:26px">${parentOnly?"레벨업 선생님":"내 학습 리포트"}</h1></div>
-    ${parentOnly?`${installCard()}${linkCard()}<div class="row"><button class="btn flame" id="rp-hw">숙제 내기</button><button class="btn flame" id="rp-vo">매일 단어 숙제</button><button class="btn ghost" id="rp-all">전체 문제와 정답</button></div>`:""}
-    ${R?reportHTML(R,label):`<section class="card"><h2>아이의 학습 리포트 코드를 붙여넣어 주세요</h2><p class="sub">아이 폰의 앱에서 맨 아래 '선생님에게 학습 리포트 보내기'를 누르면 카톡으로 코드를 보낼 수 있어요. 받은 메시지 전체를 복사해서 아래에 붙여넣으면 돼요.</p></section>`}
-    <section class="card"><h2>${R&&saved?"새 리포트 불러오기":"리포트 코드 붙여넣기"}</h2>
-    <textarea class="code in" id="rp-in" placeholder="아이가 보낸 메시지나 GS1-로 시작하는 코드를 붙여넣으세요" aria-label="리포트 코드" style="width:100%;box-sizing:border-box;min-height:84px;font:13px/1.4 ui-monospace,Menlo,monospace;padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)"></textarea>
-    <button class="btn" id="rp-go">리포트 보기</button><p class="msg" id="rp-msg" hidden style="color:var(--bad);font-weight:700;font-size:14px"></p>
-    ${saved&&!parentOnly?`<button class="link" id="rp-mine">이 폰의 기록으로 보기</button>`:""}</section>`;
-  const c=$("#close"); if(c)c.onclick=home;
-  if(parentOnly){$("#rp-hw").onclick=()=>assign(()=>report(true));$("#rp-vo").onclick=()=>vocaSetup(()=>report(true));$("#rp-all").onclick=parent;wireInstall();wireLink()}
+  const saved=getLS(PKEY); let R=null; if(saved)try{R=readCode(saved)}catch(e){}
+  const D0=R||fresh(), on=!!room();
+  app.innerHTML=`<header class="top"><h1 style="font-size:26px">레벨업 선생님</h1></header>
+  <div class="toast" id="toast" hidden role="status"></div>
+  ${installCard()}${on?"":linkCard()}
+  <p class="sub">${R?`아이 기록: ${R.ex?fmtDay(R.ex)+"에 받음":"받음"}`:"아직 아이 기록을 받지 못했어요. 아이 폰과 연결하면 여기에 나타나요."}</p>
+  ${zone("계획",`<div id="plan-card">${planCard()}</div>`)}
+  ${zone("학습 내용",`<div class="row"><button class="btn flame" id="rp-hw">숙제 내기</button><button class="btn flame" id="rp-vo">매일 단어 숙제</button></div>
+    ${hwReport(D0)}${vocaReport(D0)}${noteCard(D0)}${studyCards(D0)}
+    <button class="btn ghost" id="rp-all">전체 문제와 정답</button>`)}
+  ${zone("성적과 메모",gradeCards(D0)+memoCard())}
+  <details class="fold settings"><summary>설정 (아이 폰 연결, 리포트 코드)</summary>${on?linkCard():""}
+    <section class="card"><h2>리포트 코드 붙여넣기</h2><p class="sub">자동 연결이 안 될 때, 아이가 카톡으로 보낸 학습 리포트 메시지를 붙여넣으세요.</p>
+    <textarea class="field" id="rp-in" rows="3" placeholder="GS1-로 시작하는 코드" aria-label="리포트 코드"></textarea>
+    <button class="btn" id="rp-go">리포트 보기</button><p class="msg" id="rp-msg" hidden style="color:var(--bad);font-weight:700;font-size:14px"></p></section></details>`;
+  $("#rp-hw").onclick=()=>assign(report); $("#rp-vo").onclick=()=>vocaSetup(report); $("#rp-all").onclick=parent;
+  if($("#go-note"))$("#go-note").onclick=()=>notePage(D0,report,false);
+  $("#go-solved").onclick=()=>solvedPage(D0,report);
+  wireInstall(); wireLink(); wirePlanCard(); wireMemo();
   $("#rp-go").onclick=()=>{
     const m=$("#rp-in").value.match(/GS1-[A-Za-z0-9+\/=\s]+/);
-    try{if(!m)throw 0;const r=readCode(m[0]);try{localStorage.setItem(PKEY,m[0].replace(/\s+/g,""))}catch(e){}report(parentOnly)}
+    try{if(!m)throw 0;const r=readCode(m[0]);setLS(PKEY,m[0].replace(/\s+/g,""));if(mergeWp(TP,r.wp))setLS(TPKEY,JSON.stringify(TP));report()}
     catch(e){const g=$("#rp-msg");g.textContent="코드를 읽지 못했어요. 아이가 보낸 메시지 전체를 다시 복사해서 붙여넣어 주세요.";g.hidden=false}
   };
-  const mine=$("#rp-mine"); if(mine)mine.onclick=()=>{try{localStorage.removeItem(PKEY)}catch(e){}report(false)};
   window.scrollTo(0,0);
 }
 
@@ -1830,9 +1736,13 @@ function wake(){
   syncStudent();
 }
 load();
-if(window.PARENT_MODE){report(true);syncTeacher()}
+if(window.PARENT_MODE){try{TP=cleanWp(JSON.parse(getLS(TPKEY)))}catch(e){}
+  report();syncTeacher()}
 else{if(!takeHwLink())home();window.addEventListener("hashchange",takeHwLink);syncStudent()}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")window.PARENT_MODE?syncTeacher():wake()});
+
+/* 계획표를 보고 있는 동안에는 다른 폰에서 바뀐 내용을 30초마다 받아 와요 */
+setInterval(()=>{if(document.visibilityState==="visible"&&($("#plan-page")||$("#wp-open"))){if(window.PARENT_MODE)syncTeacher();else pullPlan()}},30000);
 
 /* 앱 설치(PWA)와 저장 공간 보호 */
 if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})})}
