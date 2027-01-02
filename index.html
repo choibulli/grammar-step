@@ -274,6 +274,13 @@ img{max-width:100%}
 .pick h3{font-size:16px;margin-top:8px}
 .pick label{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px}
 .pick input{width:20px;height:20px;flex:none;accent-color:var(--accent)}
+/* 개념 빈칸 */
+.fill{font-size:18px;line-height:2.5;word-break:keep-all;overflow-wrap:anywhere}
+.fb{display:inline-block;vertical-align:middle;box-sizing:border-box;width:112px;height:40px;padding:0 6px;text-align:center;font-family:var(--f-en);font-weight:800;font-size:17px;line-height:36px;border:2px dashed var(--accent);border-radius:10px;background:var(--bg);color:var(--ink);opacity:1;white-space:nowrap}
+.fb::placeholder{color:var(--muted);font-weight:600;font-size:13px}
+button.fb.on{border-style:solid;background:var(--accent-soft)}
+.fb.ok{border:2px solid var(--good);background:var(--good-soft);color:var(--good)}
+.fb.no{border:2px solid var(--bad);background:var(--bad-soft);color:var(--bad)}
 /* 방학 계획표 */
 :root{--pv:#FFE27A;--pr:#BDEAF2;--pg:#FFCFC2;--px:#DDE3E8}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--pv:#5E4C0C;--pr:#0F5163;--pg:#6E3022;--px:#33424F}}
@@ -342,10 +349,36 @@ img{max-width:100%}
    스텝 {h 제목, lv 1~3, c 개념, ex 예문, w 단어 카드, q 문제}
    b = 빈칸 채우기 [b, 문장(___ 포함), 정답(문자열 또는 배열), 해설]
    a = 문장 배열   [a, 우리말, 영어 정답 문장, 해설]
-   m = 고르기     [m, 질문, 정답, 해설, [보기]] */
+   m = 고르기     [m, 질문, 정답, 해설, [보기]]
+   f = 개념 빈칸  [f, 개념 문장, "", 해설, [골라 넣기에 섞을 오답]]  단원마다 id를 g1c, g2c처럼 짓고 문제 주제보다 앞에 둬요
+       빈칸은 {정답}, 다른 답도 맞으면 {정답|다른 답}, 순서가 상관없는 빈칸끼리는 {1:make}{1:have}처럼 같은 번호를 붙여요.
+       스텝을 풀면 모든 문장을 '골라 넣기'로 한 번, '안 보고 쓰기'로 한 번 해요. 점수와 오답은 쓰기만 남겨요. 개념 목록(c)은 문장에서 저절로 만들어져요. */
 const SUBJ={v:"단어",g:"문법"};
 const GRAMMAR="문장의 형식,시제,부정사(1),부정사(2),동명사,분사,조동사,관계사,수동태와 능동태,가정법,비교구문,대명사와 수일치,형용사와 명사의 수량표현,접속사(1),접속사(2),부가의문문과 간접의문문".split(",");
 const TOPICS=[
+{id:"g1c",s:"g",no:1,name:"문장의 형식 개념 빈칸",intro:"개념을 읽고, 골라 넣은 다음, 안 보고 써 봐요.",p:[
+ {h:"1·2·3형식과 감각동사",lv:1,q:[
+  ["f","목적어가 필요 없는 동사는 {자동사}, 목적어가 꼭 필요한 동사는 {타동사}예요.","","1·2형식은 자동사, 3·4·5형식은 타동사예요.",["수동태"]],
+  ["f","1형식은 주어 + 동사, 2형식은 주어 + 동사 + {주격보어|보어}, 3형식은 주어 + 동사 + {목적어}예요.","","2형식은 '주어 = 보어'예요. 3형식은 '~을/를'이 있어요.",["목적격보어","부사"]],
+  ["f","문장의 형식을 셀 때 {1:부사}와 {1:전치사구|전명구}는 빼고 세요.","","The cat sleeps on the sofa.에서 on the sofa를 빼면 1형식이에요.",["목적어","보어"]],
+  ["f","감각동사 5개: {1:look}, {1:sound}, {1:smell}, {1:taste}, {1:feel}","","보다, 듣다, 냄새 맡다, 맛보다, 느끼다. 눈, 귀, 코, 입, 손을 차례로 떠올려 보세요.",["hear","watch"]],
+  ["f","감각동사(~해 보이다, ~하게 들리다) 바로 뒤에는 {형용사}를 써요. 우리말이 '~하게'라도 {부사}는 쓰지 않아요.","","sound beautiful ○, sound beautifully ✕",["명사","동사원형"]],
+  ["f","'~처럼 보이다'는 look {like} + {명사}예요.","","look like a cat. 뒤에 명사가 오면 like가 꼭 필요해요.",["to","형용사"]]]},
+ {h:"4형식을 3형식으로 바꾸기",lv:1,q:[
+  ["f","4형식의 순서: 주어 + 동사 + {간접목적어}(~에게) + {직접목적어}(~을)","","I gave her a book. her가 간접목적어, a book이 직접목적어예요.",["주격보어","목적격보어"]],
+  ["f","3형식으로 바꾸기: 주어 + 동사 + {직접목적어}(~을) + {전치사} + 간접목적어(~에게)","","순서를 바꾸고 전치사를 넣어요. I gave a book to her.",["접속사","부사"]],
+  ["f","3형식으로 바꿀 때 전치사: give, send, show는 {to}, buy, make, cook은 {for}, ask는 {of}","","건네주면 to, 상대를 위해 마련해 주면 for, 물어보면 of예요.",["with","at"]],
+  ["f","3형식에서 전치사 to를 쓰는 동사: {give}(주다), {send}(보내다), {show}(보여 주다), {teach}(가르치다)","","tell, write, bring, lend도 to를 써요.",["buy","make"]],
+  ["f","3형식에서 전치사 for를 쓰는 동사: {buy}(사다), {make}(만들다), {cook}(요리하다), {find}(찾다)","","get(구해 주다)도 for를 써요.",["give","send"]],
+  ["f","Dad made us pasta. = Dad made pasta {for} {us}.","","make는 for를 써요. 전치사 뒤에 '~에게'를 넣으면 돼요.",["to","we"]]]},
+ {h:"5형식, 사역동사와 지각동사",lv:2,q:[
+  ["f","5형식의 순서: 주어 + 동사 + {목적어} + {목적격보어|목적보어}","","You make me happy. me = happy예요.",["주격보어","간접목적어"]],
+  ["f","사역동사 {1:make}, {1:have}, {1:let}은 목적격보어로 {동사원형|원형부정사|원형}을 써요.","","'~하게 하다, 시키다'라는 뜻이에요. made me clean ○, made me to clean ✕",["to부정사","want"]],
+  ["f","지각동사 {1:see}, {1:watch}, {1:hear}, {1:feel|notice}, {1:smell|look at|listen to}은 {2:동사원형|원형부정사|원형} 또는 {2:-ing|동사원형ing|현재분사}를 목적격보어로 써요.","","saw him dance ○, saw him dancing ○, saw him to dance ✕, saw him danced ✕",["to부정사","과거형"]],
+  ["f","help는 목적격보어로 {1:동사원형|원형부정사|원형}과 {1:to부정사|투부정사|to+동사원형}를 둘 다 쓸 수 있어요.","","helped me study ○, helped me to study ○",["-ing","과거형"]],
+  ["f","{want}(원하다), {ask}(부탁하다), {tell}(말하다), {allow}(허락하다) + 목적어 + {to부정사|투부정사|to+동사원형}","","order(명령하다), expect(기대하다), advise(충고하다)도 to부정사를 써요.",["동사원형","make"]],
+  ["f","'~에게 ~하지 말라고 말하다'는 tell + 목적어 + {not} + {to} + 동사원형이에요.","","Mom told me not to run. not은 to 바로 앞에 와요.",["don't","for"]],
+  ["f","make, keep, find + 목적어 뒤의 '~하게' 자리에는 부사가 아니라 {형용사}를 써요.","","keep us warm ○, keep us warmly ✕",["동명사","전치사"]]]}]},
 {id:"g1a",s:"g",no:1,name:"문장의 형식",intro:"개념을 읽고 스텝마다 5문제씩, 모두 15문제를 풀어요.",relT:"문장의 5가지 형식",rel:[
  ["1형식: 주어 + 동사","The baby smiled."],
  ["2형식: 주어 + 동사 + 주격보어 (주어 = 보어)","The baby is cute."],
@@ -390,6 +423,30 @@ const TOPICS=[
      ["b","나는 그 지도가 유용하다는 것을 알게 되었다. I found the map ___. (useful / usefully)","useful","the map = useful이라서 목적격보어 자리예요. 이 자리에는 부사가 아니라 형용사를 써요."],
      ["m","어법상 옳은 문장은?","She looks like a very kind neighbor.","look like + a + very + 형용사 + 명사 순서예요. '~해 보이다, ~한 맛이 나다'처럼 상태를 나타낼 때는 진행형을 쓰지 않아서 look the same, tastes salty가 맞아요. friendly a person은 a friendly person으로 고쳐요.",["She looks like a very kind neighbor.","He looks like friendly a person.","Those two cars are looking the same.","This soup is tasting salty."]],
      ["m","빈칸에 알맞은 것은?\n\nGrandpa ___ some fresh peaches to us last weekend.","brought","뒤에 to us가 있으니 to를 쓰는 bring의 과거형이 맞아요. buy, cook, find는 for를 써요.",["brought","bought","cooked","found"]]]}]},
+{id:"g2c",s:"g",no:2,name:"시제 개념 빈칸",intro:"개념을 읽고, 골라 넣은 다음, 안 보고 써 봐요.",p:[
+ {h:"진행시제",lv:1,q:[
+  ["f","진행시제의 모양은 {be동사|be} + {-ing|동사원형ing|현재분사}예요.","","시제는 be동사로 나타내요: is sleeping, was sleeping",["have","과거분사"]],
+  ["f","현재진행은 {1:am}, {1:are}, {1:is} + -ing, 과거진행은 {2:was}, {2:were} + -ing예요.","","be동사를 과거형으로 바꾸면 '~하고 있었다'가 돼요.",["been","did"]],
+  ["f","미래진행(~하고 있을 것이다)은 {will} + {be} + -ing예요.","","will 뒤는 동사원형이라 is, are가 아니라 be를 써요.",["is","have"]],
+  ["f","상태나 감정을 나타내서 진행형으로 쓰지 않는 동사: {know}(알다), {like}(좋아하다), {want}(원하다), {need}(필요하다)","","hate(싫어하다), belong(속하다)도 진행형으로 쓰지 않아요.",["run","eat"]],
+  ["f","'가지고 있다'는 뜻의 {have}는 진행형으로 쓰지 않아요. 하지만 '먹다'라는 뜻일 때는 진행형으로 쓸 수 있어요.","","She has a car. ○ / She is having a car. ✕ / She is having lunch. ○",["make","take"]],
+  ["f","-ing가 '~하는 것'이라는 뜻이면 진행형이 아니라 {동명사}예요.","","My hobby is drawing. 취미가 '그리고 있는' 게 아니라 '그리는 것'이에요.",["과거분사","형용사"]]]},
+ {h:"현재완료의 네 가지 뜻",lv:1,q:[
+  ["f","현재완료의 모양: 주어가 I, you, we, they면 {have}, he, she, it이면 {has} + {과거분사|p.p.|과거분사(p.p.)}","","과거의 일이 지금과 이어질 때 써요: I have seen, she has seen",["had","-ing"]],
+  ["f","현재완료의 네 가지 뜻: {1:경험}, {1:완료}, {1:계속}, {1:결과}","","해 본 적 있다(경험), 막 끝냈다(완료), 쭉 해 왔다(계속), 그래서 지금은 ~하다(결과)",["미래","명령"]],
+  ["f","계속을 나타낼 때 '~ 동안'(기간) 앞에는 {for}, '~부터'(시작한 때) 앞에는 {since}를 써요.","","for three years / since 2024",["during","from"]],
+  ["f","완료와 함께 쓰는 말: {just}(방금, 막), {already}(이미, 벌써), {yet}(부정문에서 아직)","","I haven't finished yet. yet은 문장 끝에 써요.",["ago","since"]],
+  ["f","경험과 함께 쓰는 말: {never}(한 번도 ~ 않다), {before}(전에), {once}(한 번), {twice}(두 번)","","묻는 말에는 ever를 써요: Have you ever tried it?",["ago","yet"]],
+  ["f","'~에 가 본 적이 있다'는 have {been} to, '~에 가고 지금 여기 없다'는 have {gone} to예요.","","have gone to는 그 사람이 지금 그곳에 가 있다는 뜻이에요.",["went","be"]],
+  ["f","과거분사 외우기: eat - ate - {eaten}, see - saw - {seen}, take - took - {taken}","","have 뒤에는 세 번째 모양을 써요.",["ate","saw"]],
+  ["f","과거분사 외우기: ride - rode - {ridden}, break - broke - {broken}, write - wrote - {written}","","ridden은 d가 두 개, written은 t가 두 개예요.",["rode","wrote"]]]},
+ {h:"현재완료의 부정문, 의문문과 과거시제",lv:2,q:[
+  ["f","현재완료의 부정문: have/has + {not|never} + {과거분사|p.p.|과거분사(p.p.)}","","I have not seen it. '한 번도 ~ 않다'면 not 자리에 never를 써요.",["don't","동사원형"]],
+  ["f","현재완료의 의문문: {1:Have} 또는 {1:Has} + {주어} + 과거분사 ~?","","Has she finished it? Do나 Did를 쓰지 않아요.",["Did","목적어"]],
+  ["f","얼마나 오래 해 왔는지 물을 때: {How} {long} have you lived here?","","답은 for나 since로 해요: For five years.",["What","many"]],
+  ["f","yesterday, last week, ~ ago처럼 끝난 과거의 때가 나오면 현재완료를 쓰지 않고 {과거|과거시제|단순과거} 시제를 써요.","","I met him yesterday. ○ / I have met him yesterday. ✕",["미래","진행"]],
+  ["f","I lost my bag.은 {과거}의 일만 말해요. I have lost my bag.은 {현재|지금}도 가방이 없다는 것까지 말해요.","","현재완료에는 늘 '지금'이 들어 있어요.",["미래"]],
+  ["f","She started piano lessons two years ago. She still takes them. = She {has} {taken} piano lessons {for} two years.","","2년 전에 시작해서 지금도 하니까 has + 과거분사 + for + 기간이에요.",["took","since"]]]}]},
 {id:"g2a",s:"g",no:2,name:"시제",intro:"개념을 읽고 스텝마다 5문제씩, 모두 15문제를 풀어요.",relT:"시제 한눈에 보기",rel:[
  ["현재진행: am/is/are + -ing (~하고 있다)","The baby is sleeping."],
  ["과거진행: was/were + -ing (~하고 있었다)","The baby was sleeping at noon."],
@@ -651,6 +708,20 @@ const ICON={
  x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
  back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>'
 };
+/* 개념 빈칸 문장 읽기: 글자는 문자열, 빈칸은 {g 순서 상관없는 묶음 번호, a 맞는 답들} */
+const fillParts=q=>q[1].split(/(\{[^}]*\})/).filter(Boolean).map(x=>{const m=x.match(/^\{(?:(\d):)?(.*)\}$/);return m?{g:m[1]||"",a:m[2].split("|")}:x});
+const fillBlanks=q=>fillParts(q).filter(x=>x.a);
+const fillNorm=s=>norm(s).replace(/[\s.~\-()]/g,"");
+/* 빈칸마다 맞았는지. 같은 묶음끼리는 순서가 달라도 되지만 같은 답을 두 번 쓰면 한 번만 맞아요 */
+function fillCheck(q,got){
+  const bl=fillBlanks(q), used=new Set();
+  return bl.map((b,i)=>{const v=fillNorm(got[i]||""); if(!v)return false;
+    const j=bl.findIndex((x,n)=>!used.has(n)&&(b.g?x.g===b.g:n===i)&&x.a.some(a=>fillNorm(a)===v));
+    if(j<0)return false; used.add(j); return true});
+}
+const fillDone=q=>fillParts(q).map(x=>x.a?`<b class="mark">${esc(x.a[0])}</b>`:esc(x)).join("");
+const qText=q=>q[0]==="f"?fillParts(q).map(x=>x.a?"(\u00a0\u00a0\u00a0\u00a0\u00a0)":x).join(""):q[1];
+const qAns=q=>q[0]==="f"?fillBlanks(q).map(b=>b.a[0]).join(", "):[].concat(q[2]).join(" / ");
 const topicOf=id=>TOPICS.find(x=>x.id===id)||OLD.find(x=>x.id===id);
 const partKey=(tp,pi)=>tp.id+"."+pi;
 const partsDone=(tp,R)=>tp.p.filter((_,i)=>R.done&&R.done[partKey(tp,i)]).length;
@@ -1093,9 +1164,9 @@ function qCard(n,id,mine,ok,label){
   const x=qById(id); if(!x)return `<div class="w"><p class="sub">${n}. 지금은 볼 수 없는 문제예요.</p></div>`;
   const q=x.q, place=id.startsWith("lt."), no=place?`종합 ${+id.slice(3)+1}번`:`${esc(x.t.name)} 스텝 ${x.pi+1}`;
   return `<div class="w ${ok?"ok":""}"><div class="h">${n}. ${no}<span>${label}</span></div>${x.k?`<p class="sub">${esc(x.k.replace("종합 · ",""))}</p>`:""}
-    ${x.p?`<details><summary>지문 보기</summary><p class="en">${esc(x.p)}</p></details>`:""}<p class="qq ${q[0]==="a"?"":"en"}">${esc(q[1])}</p>
-    ${q[4]?`<ul class="opts en">${q[4].map(o=>`<li>${esc(o)}</li>`).join("")}</ul>`:""}
-    ${mine===null?"":`<p>쓴 답: <span class="mine en">${mine?esc(mine):place?"모르겠어요":"기록 없음"}</span></p>`}<p>정답: <span class="right en">${esc([].concat(q[2]).join(" / "))}</span></p><p class="sub">${esc(q[3])}</p></div>`;
+    ${x.p?`<details><summary>지문 보기</summary><p class="en">${esc(x.p)}</p></details>`:""}<p class="qq ${q[0]==="a"?"":"en"}">${esc(qText(q))}</p>
+    ${q[0]==="m"?`<ul class="opts en">${q[4].map(o=>`<li>${esc(o)}</li>`).join("")}</ul>`:""}
+    ${mine===null?"":`<p>쓴 답: <span class="mine en">${mine?esc(mine):place?"모르겠어요":"기록 없음"}</span></p>`}<p>정답: <span class="right en">${esc(qAns(q))}</span></p><p class="sub">${esc(q[3])}</p></div>`;
 }
 /* 푼 문제 기록: 날짜별 목록과, 누르면 그때 푼 문제 전부 */
 const solvedName=x=>{if(x.m==="p")return "종합 레벨 테스트";if(x.m==="r")return "오답 복습";const [tid,pi]=String(x.k).split("."), t=topicOf(tid);return t?`${t.name} · 스텝 ${+pi+1}`:"지난 단원"};
@@ -1505,7 +1576,7 @@ function topicPage(tp,focus){
   tp.p.forEach((p,i)=>{
     const done=S.done[partKey(tp,i)];
     html+=`<section class="part ${i===nextPi?"next":""}" id="part${i}"><div class="part-top"><span class="part-no">스텝 ${i+1}</span>${lvTag(p.lv)}<h2>${esc(p.h)}</h2></div>
-      ${p.c?`<ul>${p.c.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}
+      ${(c=>c?`<ul>${c.map(x=>`<li>${x}</li>`).join("")}</ul>`:"")(p.c||(p.q[0][0]==="f"?p.q.map(fillDone):null))}
       ${p.w?`<div class="wlist">${p.w.map(w=>`<button class="wd"><span class="wd-top"><b>${esc(w[0])}</b>${w[1].split("·").map(x=>`<span class="pos p-${x}">${x}</span>`).join("")}${w[5]?'<span class="tb">교과서</span>':""}</span>
         <span class="wd-ko">${esc(w[2])}</span><span class="wd-en en">${esc(w[3])}</span>${w[4]?`<span class="wd-rel en">${esc(w[4])}</span>`:""}</button>`).join("")}</div>`:""}
       ${p.ex?`<div class="ex">${p.ex.map(e=>`<div><span class="en">${e[0]}</span>${e[1]?`<span>${esc(e[1])}</span>`:""}</div>`).join("")}</div>`:""}
@@ -1529,6 +1600,9 @@ const newSession=(mode,items,extra)=>Object.assign({mode,queue:items,total:items
 function startLesson(tp,pi){
   const p=tp.p[pi];
   SS=newSession("lesson",p.q.map((q,i)=>({id:tp.id+"."+pi+"."+i,no:i+1,q,tag:tp.name+" · 스텝 "+(pi+1)+" "+p.h})),{tp,pi});
+  // 개념 빈칸은 쓰기 전에 골라 넣기로 한 바퀴 먼저 돌아요(warm). 점수와 기록에는 넣지 않아요
+  const warm=SS.queue.filter(it=>it.q[0]==="f").map(it=>Object.assign({},it,{warm:true}));
+  SS.queue=warm.concat(SS.queue); SS.all=SS.queue.length;
   next();
 }
 /* only를 주면 그 문제들만 다시 풀어요(단원별, 방금 틀린 문제). 없으면 전체 오답에서 10문제 */
@@ -1544,7 +1618,7 @@ function leave(){if(SS&&SS.mode==="lesson")topicPage(SS.tp,SS.pi);else home()}
 function next(){
   if(!SS.queue.length){finish();return}
   const it=SS.queue[0]; SS.cur=it; SS.picked=[]; SS.lock=false;
-  const pct=Math.round(SS.doneN/SS.total*100);
+  const pct=Math.round(SS.doneN/(SS.all||SS.total)*100);
   let body="";
   if(it.q[0]==="b"){
     const parts=esc(it.q[1]).split("___");
@@ -1552,6 +1626,16 @@ function next(){
     <p class="sentence en">${parts[0]}<span class="blank">?</span>${parts[1]||""}</p>
     <input class="answer-input" id="ans" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="여기에 입력">
     <p class="note">두 단어 이상이 들어갈 수도 있어요.</p>`;
+  }else if(it.q[0]==="f"){
+    let n=0; const bl=fillBlanks(it.q); SS.fill=bl.map(()=>-1);
+    const free=new Set(bl.map(b=>b.g).filter(Boolean)).size;
+    const sent=fillParts(it.q).map(x=>!x.a?esc(x):it.warm?`<button class="fb" data-fi="${n}" aria-label="빈칸 ${++n}"></button>`
+      :`<input class="fb" data-fi="${n}" aria-label="빈칸 ${++n}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="${n<bl.length?"next":"done"}" placeholder="${/[가-힣]/.test(x.a[0])?"한글":"영어"}">`).join("");
+    if(it.warm)SS.bank=shuffle(bl.map(b=>b.a[0]).concat(it.q[4]||[]));
+    body=`<p class="q-guide">${it.warm?"알맞은 말을 골라 넣으세요":"이번에는 안 보고 써 보세요"}</p>
+    <p class="sentence fill">${sent}</p>
+    ${it.warm?`<div class="bank" id="bank">${SS.bank.map((w,i)=>`<button class="chip" data-bi="${i}">${esc(w)}</button>`).join("")}</div>`:""}
+    <p class="note">${free?"여러 개를 나란히 쓰는 빈칸은 순서가 달라도 맞아요. ":""}${it.warm?"넣은 말을 누르면 빠져요.":"모르면 빈칸으로 두고 눌러도 돼요."}</p>`;
   }else if(it.q[0]==="m"){
     SS.opts=it.q[4].every(o=>/^([ⓐ-ⓩ]|\d개)$/.test(o))?it.q[4].slice():shuffle(it.q[4]); SS.choice=null;
     body=`<p class="q-guide">알맞은 것을 고르세요</p>
@@ -1577,6 +1661,19 @@ function next(){
     const inp=$("#ans"); inp.oninput=()=>chk.disabled=!inp.value.trim();
     inp.onkeydown=e=>{if(e.key==="Enter"&&inp.value.trim())check()};
     setTimeout(()=>inp.focus(),50);
+  }else if(it.q[0]==="f"&&it.warm){
+    const slots=[...app.querySelectorAll(".fb")], chips=[...app.querySelectorAll("#bank .chip")];
+    const draw=()=>{slots.forEach((b,i)=>{const v=SS.fill[i];b.textContent=v<0?"":SS.bank[v];b.classList.toggle("on",v>=0)});
+      chips.forEach((c,i)=>c.classList.toggle("used",SS.fill.includes(i)));chk.disabled=SS.fill.includes(-1)};
+    chips.forEach((c,i)=>c.onclick=()=>{const k=SS.fill.indexOf(-1);if(SS.lock||k<0)return;SS.fill[k]=i;draw()});
+    slots.forEach((b,i)=>b.onclick=()=>{if(SS.lock)return;SS.fill[i]=-1;draw()});
+  }else if(it.q[0]==="f"){
+    const inps=[...app.querySelectorAll(".fb")], label=()=>chk.textContent=inps.some(x=>x.value.trim())?"확인":"모르겠어요";
+    chk.disabled=false; label();
+    inps.forEach((x,i)=>{x.oninput=label;x.onkeydown=e=>{
+      if(e.key!=="Enter"||e.isComposing)return; e.preventDefault();
+      if(inps[i+1])inps[i+1].focus();else if(inps.some(v=>v.value.trim()))check()}});
+    setTimeout(()=>inps[0].focus({preventScroll:true}),50);
   }else if(it.q[0]==="m"){
     app.querySelectorAll(".choice").forEach(b=>b.onclick=()=>{if(SS.lock)return;SS.choice=SS.opts[+b.dataset.ci];
       app.querySelectorAll(".choice").forEach(x=>x.classList.toggle("on",x===b));chk.disabled=false});
@@ -1656,6 +1753,10 @@ function check(){
     mine=$("#ans").value.trim(); const ans=[].concat(q[2]);
     ok=ans.some(a=>norm(a)===norm(mine)); shown=ans.join(" / ");
     $("#ans").disabled=true;
+  }else if(q[0]==="f"){
+    const el=[...app.querySelectorAll(".fb")], got=el.map((x,i)=>it.warm?SS.bank[SS.fill[i]]:x.value.trim()), res=fillCheck(q,got);
+    SS.lock=true; ok=res.every(Boolean); shown=qAns(q); mine=got.some(Boolean)?got.map(v=>v||"(빈칸)").join(", "):"모르겠어요";
+    el.forEach((x,i)=>{x.disabled=true;x.classList.add(res[i]?"ok":"no")});
   }else if(q[0]==="m"){
     mine=SS.choice; ok=mine===q[2]; shown=q[2]; SS.lock=true;
     app.querySelectorAll(".choice").forEach(b=>{const o=SS.opts[+b.dataset.ci];b.disabled=true;
@@ -1666,6 +1767,11 @@ function check(){
     mine=got.join(" ")+end;
     ok=got.join(" ")===words.join(" "); shown=q[2];
     SS.lock=true;
+  }
+  if(it.warm){
+    SS.queue.shift(); if(ok)SS.doneN++;
+    else{const k=SS.queue.findIndex(x=>!x.warm);SS.queue.splice(k<0?SS.queue.length:k,0,it)} // 쓰기 전에 다시 나와요
+    return answered(ok,shown,q," 이 문장은 조금 뒤에 다시 나와요.");
   }
   const first=!SS.seen[it.id]; SS.seen[it.id]=true;
   if(first){SS.log.push({it,ok,mine});logSolved(it,mine,ok)}
@@ -1679,11 +1785,13 @@ function check(){
     S.wrong[it.id]={n:((S.wrong[it.id]||{}).n||0)+1};
     SS.queue.push(SS.queue.shift()); // 끝에서 다시 풀기
   }
-  save();
+  save(); answered(ok,shown,q," 이 문제는 끝에서 한 번 더 나와요.");
+}
+function answered(ok,shown,q,again){
   const praise=["정답이에요!","잘했어요!","맞았어요!","완벽해요!"][Math.floor(Math.random()*4)];
   showBar(`<p class="fb-title">${ok?praise:"아쉬워요"}</p>
     ${ok?"":`<p class="fb-ans en">정답: ${esc(shown)}</p>`}
-    <p class="fb-exp">${esc(q[3])}${!ok?" 이 문제는 끝에서 한 번 더 나와요.":""}</p>
+    <p class="fb-exp">${esc(q[3])}${ok?"":again}</p>
     <button class="btn" id="cont">계속</button>`, ok?"good":"bad");
   const c=$("#cont"); c.onclick=next; c.focus();
 }
@@ -1694,11 +1802,11 @@ function wrongList(){
   return `<section class="wrongs"><h2>틀린 문제 ${w.length}개</h2>${w.map(x=>{
     const q=x.it.q, r=qById(x.it.id), t=r.t;
     const where=r.k?esc(r.k):r.pi!=null?`${esc(t.name)} · 스텝 ${r.pi+1}`:esc(t.name);
-    const prompt=q[0]!=="a"?`<span class="en">${esc(q[1])}</span>`:esc(q[1]);
+    const prompt=q[0]!=="a"?`<span class="en">${esc(qText(q))}</span>`:esc(q[1]);
     return `<div class="w"><div class="h">${x.it.no}번<span>${where}</span></div>
       ${x.it.p?`<details><summary>지문 보기</summary><p class="en">${esc(x.it.p)}</p></details>`:""}<p class="qq">${prompt}</p>
       <p>내 답: <span class="mine en">${esc(x.mine||"(빈칸)")}</span></p>
-      <p>정답: <span class="right en">${esc([].concat(q[2]).join(" / "))}</span></p>
+      <p>정답: <span class="right en">${esc(qAns(q))}</span></p>
       <p class="sub">${esc(q[3])}</p></div>`}).join("")}
     <p class="sub">틀린 문제는 오답 노트에 저장됐어요.</p></section>`;
 }
@@ -1739,7 +1847,7 @@ function parent(){
   let html=`<div class="lesson-top"><button class="x" id="close" aria-label="닫기">${ICON.x}</button><h2 style="font-size:22px">전체 문제와 정답</h2></div>
   <p class="sub">문제를 검수할 때 쓰세요. 고칠 문제가 있으면 주제, 스텝, 번호를 알려주시면 돼요.</p><div class="plist">`;
   for(const tp of TOPICS){
-    html+=`<section><h3>${topicLabel(tp)} · ${esc(tp.name)}</h3>${tp.p.map((p,pi)=>`<p style="font-weight:700;font-size:14px">스텝 ${pi+1} ${lvTag(p.lv)} ${esc(p.h)}</p><div class="wrongs">${p.q.map((q,n)=>qCard(n+1,`${partKey(tp,pi)}.${n}`,null,true,{b:"빈칸",a:"배열",m:"고르기"}[q[0]])).join("")}</div>`).join("")}</section>`;
+    html+=`<section><h3>${topicLabel(tp)} · ${esc(tp.name)}</h3>${tp.p.map((p,pi)=>`<p style="font-weight:700;font-size:14px">스텝 ${pi+1} ${lvTag(p.lv)} ${esc(p.h)}</p><div class="wrongs">${p.q.map((q,n)=>qCard(n+1,`${partKey(tp,pi)}.${n}`,null,true,{b:"빈칸",a:"배열",m:"고르기",f:"개념 빈칸"}[q[0]])).join("")}</div>`).join("")}</section>`;
   }
   html+=`  <section><h3>종합 레벨 테스트</h3>${Object.values(PSG).map(p=>`<p class="en" style="font-size:14px">${esc(p)}</p>`).join("")}<ol>${PLACE.map(x=>`<li>${PLACE_AREAS[x.a]} · ${PLACE_LV[x.lv]} · ${esc(x.k)}: <span class="en" style="white-space:pre-line">${esc(x.q[1])}</span> → <span class="a en" style="white-space:pre-line">${esc([].concat(x.q[2]).join(" / "))}</span></li>`).join("")}</ol></section>
 </div>`;
